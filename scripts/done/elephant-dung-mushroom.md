@@ -1,6 +1,6 @@
 # हात्तीको गोबरको च्याउ (The Mushroom in Elephant Dung): fact / warning
 
-Status (2026-11-27): script final, awaiting voiceover `inbox/elephant-dung-mushroom.mp3`. Length: ~66 words ≈ 33 s (Nepali ≈ 2 words/s; the real voice file rules).
+Status (2026-11-27): DONE, rendered from `inbox/magicmush.wav` (29.7 s) → `reels/elephant-dung-mushroom/out/Elephant-Dung-Mushroom.mp4`. Length: ~66 words ≈ 33 s (Nepali ≈ 2 words/s; the real voice file rules).
 Emotion: curiosity → gross-out → "oh no" → dark laugh. Twist: many wild mushrooms in Nepal are poisonous and some look exactly like these, so chasing "another world" can send you to the next one. Loop ending: no; ends on a tag CTA.
 
 **Language: Nepali (Devanagari).** For Instagram / TikTok / Facebook. Register is "तपाईं" throughout (tag line uses "गर्नुस्").

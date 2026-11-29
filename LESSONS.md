@@ -4,7 +4,12 @@ Distilled from 25 reels. Full per-reel history is in `docs/lessons-archive.md` (
 **After each reel:** add 2-6 bullets under "Newest" (only what is NEW and general, no build diary). When "Newest" passes ~12 bullets, fold them into the sections below and move the detail to the archive.
 
 ## Newest
-- (empty; add dated bullets here)
+- 2026-11-28 honey: tabletop macro scale (cm props, camera 0.2-0.6 m) needs a per-shot shadow box (`shadowSize(f)`: 0.9 m box, sun 8 m, near/far 4/12, bias -0.0003, normalBias 0.0012); the default 68 m box gives blocky shadows.
+- 2026-11-28 honey: bean-head MCUs need the camera 1.3-1.5 m away, looking ~0.15 m below the face, or the face sits in the caption band. Add face proxies only in shots where that face is on screen; protect only the small part of a big hero prop.
+- 2026-11-28 honey: DOF chips go on the focus plane (0.22 m in front of the lens they vanish). Dark fly-throughs cap at k 0.86 or finish.sh's blackdetect trips.
+- 2026-11-28 honey: a brief can live only on a remote branch (`git show origin/<branch>:scripts/<slug>.md`). Drop overlays the facts contradict (no WATER = 0: honey is ~17 % water).
+- 2026-11-27 mushroom: a diagram card in 9:16 must be portrait (1600 x 2900, drawing in the middle band), start wide, push in; keep it above ground. Stubby tapered stems read as mushrooms, tall thin ones as stools.
+- 2026-11-27 mushroom: line-ups and crowds go in camera space (forward distance + lateral fraction of frame), rack focus per name. Additive fx cards stay behind the subject in close shots. Time-lapse = `mixL` through light presets in one shot.
 
 ## User decisions (they override defaults; the latest instruction always wins, flag a conflict once)
 - Standard = `example/meat-shower/`. Length 30-60 s, set by the story. Music cinematic, never a happy loop; SFX soft; no dead air.
