@@ -1,0 +1,86 @@
+{
+ "blur": [
+  {
+   "from": 48,
+   "to": 66,
+   "n": 8,
+   "shutter": 0.8
+  },
+  {
+   "from": 108,
+   "to": 121,
+   "n": 10,
+   "shutter": 0.9
+  },
+  {
+   "from": 176,
+   "to": 189,
+   "n": 10,
+   "shutter": 0.9
+  },
+  {
+   "from": 234,
+   "to": 247,
+   "n": 10,
+   "shutter": 0.9
+  },
+  {
+   "from": 266,
+   "to": 275,
+   "n": 8,
+   "shutter": 0.5
+  },
+  {
+   "from": 300,
+   "to": 314,
+   "n": 8,
+   "shutter": 0.8
+  },
+  {
+   "from": 386,
+   "to": 398,
+   "n": 8,
+   "shutter": 0.6
+  },
+  {
+   "from": 96,
+   "to": 108,
+   "n": 8,
+   "shutter": 0.6
+  },
+  {
+   "from": 818,
+   "to": 837,
+   "n": 10,
+   "shutter": 0.9
+  }
+ ],
+ "glow": [
+  {
+   "from": 0,
+   "to": 99999,
+   "amount": 0.22
+  },
+  {
+   "from": 277,
+   "to": 314,
+   "amount": 0.5,
+   "radius": 26,
+   "threshold": 0.6
+  },
+  {
+   "from": 578,
+   "to": 622,
+   "amount": 0.4,
+   "radius": 26,
+   "threshold": 0.55
+  },
+  {
+   "from": 314,
+   "to": 432,
+   "amount": 0.32,
+   "radius": 22,
+   "threshold": 0.6
+  }
+ ]
+}

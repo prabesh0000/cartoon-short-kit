@@ -247,7 +247,8 @@ const FACE                                                                      
   smile_closed: { eye: ["happy", "happy"], brow: [0, -1], mouth: "smile" },
   lick: { eye: ["dot", "dot"], brow: [0, -1], mouth: "lick" },
 };
-const halfLid = (k      )       => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
+let EYE_RED = 0;
+const halfLid = (k      )       => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k === "wideR" ? "wideRHalf" : k);
 const eyeKind = (k      , lid        )       =>
   lid >= 1 && k !== "happy" && k !== "squeeze" && k !== "spiral" ? "dash" : lid > 0 ? halfLid(k) : k;
 const lidOf = (b                              ) => (b === true ? 1 : Number(b) || 0);
@@ -262,6 +263,16 @@ const eye = (p     , kind      , x        , ey        , u        , side        ,
     case "happy": p.arc(x, ey + 3 * u, 8 * u, 6 * u, 200, 340, lw); break;
     case "dash": p.stroke([[x - 8.5 * u, ey], [x + 8.5 * u, ey]], lw); break;
     case "squeeze": p.stroke([[x + 6 * u * side, ey - 5 * u], [x - 6 * u * side, ey], [x + 6 * u * side, ey + 5 * u]], lw); break;
+    case "wideR": case "wideRHalf": { // thc: wide eyes whose whites go red (EYE_RED 0..1), veins from the rim
+      const r = 12 * u, k = EYE_RED;
+      p.ell(x, ey, r, r, mix(WHITE, "#ff7f86", 0.72 * k), 2.6 * u);
+      if (k > 0.02) { const g = p.g; g.save(); g.globalAlpha = Math.min(1, 0.35 + 0.75 * k);
+        for (let i = 0; i < 6; i++) { const a = i * 1.047 + 0.5 + side * 0.3, len = 0.4 + 0.18 * k * ((i * 7) % 3) / 2, pts = []; for (let j = 0; j <= 6; j++) { const rr = r * (0.95 - len * j / 6), aa = a + 0.1 * Math.sin(j * 1.2 + i * 2); pts.push([x + rr * Math.cos(aa), ey + rr * Math.sin(aa)]); }
+          p.stroke(pts, (0.55 + 0.35 * k) * u, "#cc1e2c"); const m = pts[3], ab = a + (i % 2 ? 0.5 : -0.5); p.stroke([m, [m[0] - 0.22 * r * Math.cos(ab), m[1] - 0.22 * r * Math.sin(ab)]], 0.45 * u, "#cc1e2c"); }
+        g.restore(); }
+      p.dot(lx - side * 1.2 * u, ey + 1.2 * u, 3.4 * u);
+      if (kind === "wideRHalf") { p.ell(x, ey, r, r, skin, 0, 180, 360); p.stroke([[x - r, ey], [x + r, ey]], 2.6 * u); }
+      break; }
     case "shock": case "shockHalf":
       p.ell(x, ey, 11 * u, 11 * u, WHITE, 2.6 * u); p.dot(lx - side * 1.5 * u, ey + 1.5 * u, 3 * u);
       if (kind === "shockHalf") { p.ell(x, ey, 11 * u, 11 * u, skin, 0, 180, 360); p.stroke([[x - 11 * u, ey], [x + 11 * u, ey]], 2.6 * u); }
@@ -315,7 +326,7 @@ const faceFront = (p     , cx        , cy        , W        , expr      , facing
     eye(p, kind, x, ey, u, side, look, skin);
     const [dI, dO] = F.brow, by = ey - (brim ? 17 : 20) * u;
     if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
-    else taper(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], 5 * u, 2.5 * u);
+    else taper(p, [x - side * 8.5 * u, by + dI * u - (kind.startsWith("wideR") ? 3 * u : 0)], [x + side * 8.5 * u, by + dO * u - (kind.startsWith("wideR") ? 3 * u : 0)], 5 * u, 2.5 * u);
   }
   const mx = cx + 8 * u * facing, my = cy + 20 * u;
   mouth(p, F.mouth, mx, my, u);
@@ -378,7 +389,7 @@ const hatOn = (p     , o        , hp      , H      , cx        , hc        , lig
       p.ell(tx, ty, 7 * u, 7 * u, "#2b7a4b", 2.5 * u); // green tuft
     }
   } else if (o.hat === "cap" || o.hat === "hair") {
-    const cut = crown + (o.hat === "cap" ? 0.3 : 0.42) * HH;
+    const cut = crown + (o.hairCut ?? (o.hat === "cap" ? 0.3 : 0.42)) * HH;
     const keep = (x        , y        ) => y < cut || (side && o.hat === "hair" && x < cx - 6 * u && y < hc + 0.42 * H.b);
     // start the arc at the first kept point after a dropped one, so the kept run is contiguous and the cut closes it
     const n = hp.length, startIdx = Math.max(0, hp.findIndex(([x, y], i) => keep(x, y) && !keep(hp[(i + n - 1) % n][0], hp[(i + n - 1) % n][1])));

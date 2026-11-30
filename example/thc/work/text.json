@@ -1,0 +1,46 @@
+{
+ "overlays": [
+  {
+   "id": "hook",
+   "kind": "hook",
+   "from": 0,
+   "to": 100,
+   "text": "आँखा रातो किन?",
+   "accent": "रातो",
+   "y": 380
+  },
+  {
+   "id": "smoke",
+   "kind": "beat",
+   "from": 236,
+   "to": 266,
+   "text": "धुवाँ होइन",
+   "accent": "धुवाँ",
+   "y": 1400
+  },
+  {
+   "id": "open",
+   "kind": "beat",
+   "from": 346,
+   "to": 382,
+   "text": "रगतका नली खुला",
+   "accent": "खुला"
+  },
+  {
+   "id": "bp",
+   "kind": "beat",
+   "from": 401,
+   "to": 431,
+   "text": "रक्तचाप घट्छ",
+   "accent": "घट्छ"
+  },
+  {
+   "id": "inside",
+   "kind": "beat",
+   "from": 690,
+   "to": 746,
+   "text": "भित्रको कुरा बाहिर",
+   "accent": "बाहिर"
+  }
+ ]
+}
