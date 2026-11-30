@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#7a6a5a"><div id="w" style="display:flex;flex-wrap:wrap;align-items:flex-start"></div>
+<script type="module">
+import * as T from "./toon.js";
+const add = (w, h, fn, s = 0.3) => { const c = document.createElement("canvas"); c.width = w; c.height = h; c.style.width = w * s + "px"; c.style.flexShrink = 0; const g = c.getContext("2d"); g.lineJoin = g.lineCap = "round"; fn(new T.Pen(g)); document.getElementById("w").appendChild(c); };
+const L = [
+[600, 1000, (p) => T.drawFriendC(p, "a", { pose: ["cigLowC", "raiseC", 1], expr: "pointC", glass: 0.8, steam: 0.3, cig: 0.6 })],
+[600, 1000, (p) => T.drawFriendC(p, "a", { mode: "stand", pose: ["flickC", "glassC", 1], expr: "grin", glass: 0.5, tilt: -6 })],
+[600, 1000, (p) => T.drawFriendC(p, "b", { pose: ["cigLowC", "glassC", 1], expr: "laugh", glass: 0.7, cig: 0.6 })],
+[600, 1000, (p) => T.drawFriendC(p, "b", { mode: "stand", pose: ["point", "glassC", 1], expr: "sly", glass: 0.7 })],
+[600, 1000, (p) => T.drawOwnerC(p, { pour: 0.5 })],
+[600, 1000, (p) => T.drawFriendC(p, "a", { mode: "walk", phase: 0.3, pose: ["hang", "phoneOutC", 1], expr: "pointC", phone: "SEND" })]];
+L.forEach(([w, h, fn], i) => { try { add(w, h, fn); } catch (e) { console.log("ERR item " + i + " " + e.message); } });
+window.done = true;
+</script></body></html>

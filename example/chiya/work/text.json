@@ -1,0 +1,53 @@
+{
+ "overlays": [
+  {
+   "id": "hook",
+   "kind": "hook",
+   "from": 4,
+   "to": 126,
+   "text": "चिया + सुट्टा = परफेक्ट?",
+   "accent": "परफेक्ट?",
+   "y": 380
+  },
+  {
+   "id": "saved",
+   "kind": "beat",
+   "from": 262,
+   "to": 277,
+   "text": "SAVED ✔",
+   "accent": "✔"
+  },
+  {
+   "id": "turbo",
+   "kind": "beat",
+   "from": 556,
+   "to": 600,
+   "text": "TURBO ON",
+   "accent": "ON"
+  },
+  {
+   "id": "turbooff",
+   "kind": "beat",
+   "from": 1082,
+   "to": 1126,
+   "text": "TURBO OFF",
+   "accent": "OFF"
+  },
+  {
+   "id": "half",
+   "kind": "beat",
+   "from": 1548,
+   "to": 1590,
+   "text": "आधा चिया",
+   "accent": "आधा"
+  },
+  {
+   "id": "handle",
+   "kind": "beat",
+   "from": 1742,
+   "to": 1767,
+   "text": "@thecuriousmanche",
+   "accent": "@thecuriousmanche"
+  }
+ ]
+}
