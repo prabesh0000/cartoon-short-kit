@@ -31,6 +31,14 @@ Distilled from 25 reels. Full per-reel history is in `docs/lessons-archive.md` (
 - 2026-11-30 rabbits: a doorway painted on a solid wall hides everyone "in" it: build the wall as three boxes around a real opening with a passage behind. A faint backwards reads with a `fixed` card tipped by `rotX` (main.js now applies rotY, rotX, rotZ in that order) about its sole.
 - 2026-11-30 rabbits: an overlay at frame 0 is invisible (6-frame fade-in): a cover overlay needs `from` < 0. Write cover/text JSON with Python, not `echo` (zsh turns `\n` into a newline and breaks the JSON).
 
+- 2026-12-01 agoo: reference-style heads are ~0.6 m wide: an MCU at fov 26 needs d ≈ 4 m (head ≈ 55 % of the frame width); the first pass at 3.3 m showed only a face. Scale every planned distance by ~1.4 before the first stills.
+- 2026-12-01 agoo: a smoke/steam stream aimed at a face hides it: end the stream ~0.3 m BEHIND the head (away from the camera) and toward its source, so the head card occludes the last puffs; add 2 alpha wisps in front for "in the face"; halve puff opacity past mid-path in close-ups.
+- 2026-12-01 agoo: campfire night = warm/cool only if the fire point light is short (d ≈ 6.5) and the additive glow card ≤ 0.4; at d 11 + glow 0.85 the whole frame (trees, sky) went orange. Moon fill: hemiSky #4a62b8 at 0.8.
+- 2026-12-01 agoo: seats under billboarded sitters (stumps) move each frame 0.24 m away from the camera in applyWorld, so the seat never covers the legs from any angle. Generic whip between far-apart cameras: yaw-turn camera A ±22° (easeIn), cut at mid, yaw-turn B in (easeOut) (`WHIPS` in reels/agoo story.js); blending positions smeared through the set.
+- 2026-12-01 agoo: `audit.py`/`sfx_check.py` load `voice.mp3` by name: with a .wav voice, point them at it. A turning camera before a dive needs its own blur range (framediff flagged 459-464).
+- 2026-12-01 mosquito: a whip into a "crane down from the sky" shot must land on scenery (rooftops, lit windows), never pure sky: a sky-only whip frame reads as the void. Steady lateral tracks over fine brick spike framediff: keep them ≤ 0.06 m/frame.
+- 2026-12-01 mosquito: with English captions, don't mark a full-frame board `protect` (every slot blocks); protect faces and small hero props (a tag-sized proxy on a jar label). A standing prop card on a desk seen ~25° from above lands "behind" a flat card at the same point: move it ~0.2 m toward the camera.
+
 ## User decisions (they override defaults; the latest instruction always wins, flag a conflict once)
 - Standard = `example/meat-shower/`. Length 30-60 s, set by the story. Music cinematic, never a happy loop; SFX soft; no dead air.
 - English (YouTube): word-by-word captions, no hook title overlay, frame 0 is pure action. Nepali: style A key-phrase overlays; the hook may be a designed title card shown after the first action beat.
