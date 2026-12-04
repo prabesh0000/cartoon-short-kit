@@ -4,6 +4,9 @@ Distilled from 25 reels. Full per-reel history is in `docs/lessons-archive.md` (
 **After each reel:** add 2-6 bullets under "Newest" (only what is NEW and general, no build diary). When "Newest" passes ~12 bullets, fold them into the sections below and move the detail to the archive.
 
 ## Newest
+- 2026-12-04 bus (first comedy skit, script stage): comedy scripts follow `guides/comedy-style.md`; still ONE story (believe → enter → escalate → escape → realize → twist), not a joke list (user: "disconnected", "boring"). Check the logic of every quoted line and gag ("अगाडि खाली छ, पछाडि सर्नुस्" was nonsense; real line: "पछाडि खाली छ").
+- 2026-12-04 bus: comedy pictures: the gag image lands 0-3 f before its word, then an 8-15 f reaction hold; draw metaphors literally (nose resigns and walks off); one signature pose + SFX motif per archetype, reused in the callback shot from CAM0 (`guides/comedy-style.md` §12).
+- 2026-12-04 bus: voice for skits = energetic, fast (v3, speed 1.1-1.15), generated line by line with gaps trimmed; a slow one-paragraph take sounded flat. No "part 2" CTA without a real series: tag-a-friend + a comment question with a stake.
 - 2026-11-28 honey: tabletop macro scale (cm props, camera 0.2-0.6 m) needs a per-shot shadow box (`shadowSize(f)`: 0.9 m box, sun 8 m, near/far 4/12, bias -0.0003, normalBias 0.0012); the default 68 m box gives blocky shadows.
 - 2026-11-28 honey: bean-head MCUs need the camera 1.3-1.5 m away, looking ~0.15 m below the face, or the face sits in the caption band. Add face proxies only in shots where that face is on screen; protect only the small part of a big hero prop.
 - 2026-11-28 honey: DOF chips go on the focus plane (0.22 m in front of the lens they vanish). Dark fly-throughs cap at k 0.86 or finish.sh's blackdetect trips.

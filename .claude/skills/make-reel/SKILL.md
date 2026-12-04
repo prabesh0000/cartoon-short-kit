@@ -5,7 +5,7 @@ description: Make a vertical animated reel for The Curious Manche (stories, lege
 
 # make-reel: idea → script → voiceover → finished MP4 (local, on the user's Mac)
 
-The repo is the kit; `CLAUDE.md` (brand, preferences) is loaded. **Read `LESSONS.md` and `guides/editing-grammar.md` before starting.** **The standard is `example/meat-shower/`**: read its README and start every reel from its `web/` and `audio.py`. Never rebuild the engine from memory.
+The repo is the kit; `CLAUDE.md` (brand, preferences) is loaded. **Read `LESSONS.md` and `guides/editing-grammar.md` before starting** (comedy/skit briefs: also `guides/comedy-style.md` §12). **The standard is `example/meat-shower/`**: read its README and start every reel from its `web/` and `audio.py`. Never rebuild the engine from memory.
 
 Look: flat 2D bean-head cards (plum outlines) in a colourful 3D world with black ink outlines, painted textures, depth of field, gliding cameras. Output 1080x1920, 30 fps, exactly as long as the voiceover. The voice is never edited. Music is synthesized at 50 % of the voice level (-6 dB), SFX soft at -12 dB.
 

@@ -10,6 +10,7 @@ Audio in, finished vertical cartoon short out. 2D bean-head cards in an inked, p
   frozen spans), sheet.py (contact sheets), mix.py (level-locked mix), finish.sh (loudness + encode + QA).
 - `engine/fx.js` sparks, glitter, lightning and glint effect cards; `engine/motion.js` also has whip(), followCam(), crowd().
 - `guides/editing-grammar.md` the pacing / transition / look rules from the reference shorts (every reel).
+- `guides/comedy-style.md` comedy/roast scripts (Format A roast, Format B clueless narrator) and the comedy visual grammar (§12) for Instagram/TikTok/Facebook skits.
 - `vendor/` three.js r160 module build and toon.ts (both MIT, licenses alongside), so setup needs no network.
 
 **New here? Start with `SETUP.md`** (one-time Mac setup), then `PROMPTS.md` (what to type to Claude Code). `CLAUDE.md` is the project memory Claude Code loads every session, and `.claude/skills/make-reel/` is the reel workflow (`/make-reel`).
