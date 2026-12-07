@@ -21,12 +21,14 @@ import numpy as np
 
 SR = 48000
 
-def load(path):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+def load(path, ch=1):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-af", "aresample=filter_size=64:phase_shift=10:cutoff=0.97", "-ac", str(ch), "-ar", str(SR), "-f", "f32le", "-"],
                          capture_output=True, check=True).stdout
-    return np.frombuffer(raw, np.float32).astype(np.float64)
+    x = np.frombuffer(raw, np.float32).astype(np.float64)
+    return x if ch == 1 else x.reshape(-1, 2).T          # stereo stems -> (2, n); levels are measured on the mono sum
 
 def fit(x, n):
+    if x.ndim == 2: out = np.zeros((2, n)); out[:, :min(n, x.shape[1])] = x[:, :n]; return out
     out = np.zeros(n); out[:min(n, len(x))] = x[:n]; return out
 
 def gated_rms(x, block=0.4, hop=0.1, abs_db=-70.0, rel_db=-10.0):
@@ -43,9 +45,9 @@ def gated_rms(x, block=0.4, hop=0.1, abs_db=-70.0, rel_db=-10.0):
 db = lambda r: 20 * np.log10(max(r, 1e-12))
 
 def write_wav(path, x):
-    pcm = (np.clip(x, -1, 1) * 32767).astype(np.int16)
+    x = np.atleast_2d(x); pcm = (np.clip(x.T, -1, 1) * 32767).astype("<i2")
     with wave.open(path, "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+        w.setnchannels(x.shape[0]); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
 
 def main():
     ap = argparse.ArgumentParser()
@@ -57,7 +59,8 @@ def main():
     a = ap.parse_args()
 
     v = load(a.voice); N = len(v)
-    m = fit(load(a.music), N); s = fit(load(a.sfx), N)
+    m2 = fit(load(a.music, 2), N); s2 = fit(load(a.sfx, 2), N)   # stereo stems; the voice sits dead centre
+    m, s = m2.mean(0), s2.mean(0)
     Rv, Pv = gated_rms(v), float(np.abs(v).max())
     if Rv == 0: sys.exit("voice is silent")
     Rm, Rs = gated_rms(m), gated_rms(s)
@@ -65,11 +68,11 @@ def main():
     gm = a.music_lvl * Rv / Rm if Rm > 0 else 0.0
     gs = a.sfx_lvl * Rv / Rs if Rs > 0 else 0.0
     capped = False
-    Ps = float(np.abs(s).max())
+    Ps = float(np.abs(s2).max())
     if gs > 0 and gs * Ps > a.sfx_peak * Pv:
         gs = a.sfx_peak * Pv / Ps; capped = True
 
-    mix = v + gm * m + gs * s
+    mix = v[None, :] + gm * m2 + gs * s2
     pk = float(np.abs(mix).max()); g = 0.98 / pk if pk > 0.98 else 1.0   # one linear gain, ratios unchanged
     mix *= g
     write_wav(a.out, mix)
