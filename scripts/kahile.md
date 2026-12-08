@@ -35,7 +35,7 @@ Plain text (timing source):
 पढ्दा "पढाइ सकाऊ", सकेपछि "जागिर खाऊ", जागिर पाएपछि "अब त उमेर गइसक्यो नि!"
 पच्चीस नाघेपछि त आन्टीको आँखा सीसीटीभीभन्दा तेज हुन्छ।
 म खानाको लाइनमा बसेँ… पछाडि फर्केँ, आन्टी प्लेट होइन, केटाको बायोडाटा लिएर उभिनुहुन्छ।
-अनि सुरु भयो: "अमेरिकामा छ, ग्रिनकार्ड छ, कपाल अलिकति कम छ।"
+अनि सुरु भयो: "अमेरिकामा छ, ग्रिनकार्ड छ… तर… कपाल अलिकति…"
 दस वर्षपछि, अर्को मंसिर।
 आज म आफैँ आन्टी… बहिनीलाई देखेँ, अनि मुखबाट आफैँ निस्कियो — "तिम्रो चाहिँ कहिले?"
 ```
@@ -45,11 +45,11 @@ Eleven v4 tagged take:
 [fast, mocking tone] पढ्दा "पढाइ सकाऊ", सकेपछि "जागिर खाऊ"… [exaggerated shocked aunty voice] जागिर पाएपछि "अब त उमेर गइसक्यो नि!"
 [flat, deadpan voice] पच्चीस नाघेपछि त आन्टीको आँखा सीसीटीभीभन्दा तेज हुन्छ।
 [casual, relaxed voice] म खानाको लाइनमा बसेँ… [startled gasp] पछाडि फर्केँ, [disbelieving voice] आन्टी प्लेट होइन, केटाको बायोडाटा लिएर उभिनुहुन्छ।
-[dry, flat voice] अनि सुरु भयो… [excited, sing-song aunty voice] "अमेरिकामा छ, ग्रिनकार्ड छ… [quickly, casually] कपाल अलिकति कम छ।"
+[dry, flat voice] अनि सुरु भयो… [excited, sing-song aunty voice] "अमेरिकामा छ, ग्रिनकार्ड छ… [hesitant, awkward voice] तर… [quietly, trailing off] कपाल अलिकति…"
 [slow, dramatic narrator voice] दस वर्षपछि… अर्को मंसिर।
 [sighs] आज म आफैँ आन्टी… [mischievous, smiling voice] बहिनीलाई देखेँ, अनि मुखबाट आफैँ निस्कियो… [sing-song nosy aunty voice] "तिम्रो चाहिँ कहिले?"
 ```
-- Strip tags before timing. Keep the pause before "पछाडि फर्केँ" (set-up beat) and before the last "तिम्रो चाहिँ कहिले?" (the laugh).
+- Strip tags before timing. Keep the pause before "पछाडि फर्केँ" (set-up beat), the hesitation on "तर…" (the aunty trails off; the forehead glint finishes her sentence) and the pause before the last "तिम्रो चाहिँ कहिले?" (the laugh).
 - If the take differs from this text, time to what was said and tell the user. Never re-time the voice.
 
 ## Characters
@@ -57,7 +57,7 @@ Eleven v4 tagged take:
 |---|---|---|
 | Narrator ("म"), ~25 | Young woman, kurta + light shawl, small earrings, hair in a loose braid | Side-eyes the camera after each aunty line; at the twist she wears the aunty's shawl + glasses |
 | The aunty | Round, bright sari + shawl, big handbag, reading glasses on a chain | The motif pose (head tilt, finger point, glasses slide) + "ting"; handbag holds a thick folder of biodatas |
-| The boy (biodata photo) | Shiny forehead, comb-over, proud stiff studio pose | Forehead glints on "कपाल अलिकति कम" |
+| The boy (biodata photo) | Shiny forehead, comb-over, proud stiff studio pose | Forehead glints on "कपाल अलिकति…" |
 | बहिनी (cousin), ~22 | Fresh graduate, bright kurta, phone in hand | Freezes mid-bite exactly like the narrator in frame 0 |
 
 ## Visual journey
@@ -70,7 +70,7 @@ Eleven v4 tagged take:
 | 3 "सीसीटीभीभन्दा तेज" | ECU → WS | Aunty's glasses lens turns into a CCTV camera with a red REC dot; WS of the tent, a red scan beam sweeping the guests and locking onto the narrator | Lens push-in, then pull out to WS on the beam |
 | 4a "खानाको लाइनमा बसेँ…" | MS | Narrator in the buffet queue, plate in hand, relaxed, sneaking a sel roti | Gentle drift (hold the set-up through the pause) |
 | 4b "पछाडि फर्केँ… बायोडाटा" | MCU two-shot | She turns: the aunty stands right behind, holding up a thick biodata folder instead of a plate | Whip driven by the head turn; Dutch tilt 5°; 10-15 f reaction hold (narrator deadpan) |
-| 5 "अमेरिकामा छ… कपाल अलिकति कम छ" | Insert → CU | Biodata page: the boy's photo, a tiny US-style skyline sticker, a green card icon; on "कपाल" the camera tilts up to his shining forehead (glint) | Slow push; glint lands 0-3 f before "कपाल"; cut to the narrator's flat face |
+| 5 "अमेरिकामा छ… तर… कपाल अलिकति…" | Insert → CU | Biodata page: the boy's photo, a tiny US-style skyline sticker, a green card icon; on "तर…" the aunty's thumb slides off the top of the photo; on "कपाल अलिकति…" the camera tilts up to his shining forehead (glint). The picture finishes the sentence she trails off | Slow push; music rests on "तर…"; glint lands 0-3 f before "कपाल"; 10-15 f hold on the narrator's flat face |
 | 6 "दस वर्षपछि, अर्को मंसिर" | WS | White 6-frame flash; same tent, new year, marigolds again; time-skip card | Flash + slow crane down |
 | 7 "आज म आफैँ आन्टी…" | MS → MCU | The narrator, now in the aunty's shawl + glasses, spots बहिनी mid-bite; she does the motif pose + ting | Reuse the frame-0 camera (CAM0) with roles swapped; hold 0.6 s on the last frame for the loop |
 
