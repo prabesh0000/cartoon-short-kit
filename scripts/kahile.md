@@ -1,6 +1,6 @@
 # "तिम्रो चाहिँ कहिले?" (The "When's yours?" aunty): Nepali comedy reel, Instagram/TikTok
 
-Status: script final, **voiceover pending** → `inbox/kahile.*` (ElevenLabs **v4**, tagged take, young female voice; optional second older female voice for the aunty lines). Slug: `kahile`. Length: about 70 words ≈ 30-32 s (measure the real file; it rules).
+Status: script final, **voiceover recorded** → saved as `inbox/magnsir.*` (the user's file name; if it isn't there, look for `mangsir.*` and ask the user). ElevenLabs **v4**, tagged take, young female voice. Slug: `kahile` (build in `reels/kahile/`). Length: about 68 words ≈ 30 s (measure the real file; it rules).
 Platform: **Instagram + TikTok (Nepali)**, Facebook can reuse it. On-screen text Nepali, style A.
 Format: **comedy, Format A "roast a type"** (`guides/comedy-style.md`), told from a young woman's side. The target is the habit (the marriage question every woman hears after studies / 25), never aunties as people.
 Emotion: knowing smirk (hook) → eye-roll (rule of three) → paranoia (CCTV eyes) → ambushed (biodata) → cringe (the boy) → time jump → mischievous self-aware twist.
