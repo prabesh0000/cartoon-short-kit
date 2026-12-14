@@ -1,6 +1,7 @@
 # <Nepali title> (<English title>): <format: legend / myth-buster / news / fact>
 
 Status: <script final / voiceover ready>, voiceover `inbox/<slug>.mp3`. Length: <words> words ≈ <s> s (30-60 s, set by the story).
+Platform + style: <Instagram/TikTok/Facebook = comedy style, Format A (roast) or B (clueless narrator), `guides/comedy-style.md` / YouTube = English storytelling>.
 Emotion: <one emotion, start → end>. Twist: <one line>. Loop ending: <yes/no, how>.
 
 ## Rules for this reel
@@ -11,6 +12,13 @@ Emotion: <one emotion, start → end>. Twist: <one line>. Loop ending: <yes/no, 
 - **Spoken line:** line 1
 - **Overlay:** <Nepali: 2-5 Devanagari words carrying the other half of the question / English: none, the word captions carry the hook>
 - **Beat overlays:** <words> (line n), <words> (line n)
+
+## Hook options considered
+1. <chosen, with the reason>
+2-5. <alternatives>
+
+## Comedy check (§11 of `guides/comedy-style.md`; Instagram/TikTok/Facebook)
+- Format: <A/B> · beats: <label / image / number / twist per line> · callback: <hook word that returns> · CTA: <one comment question>
 
 ## Narration (record exactly this)
 ```

@@ -83,6 +83,7 @@ Rules:
 | Trending news and info | Format A. Label the players, absurd image of the situation, numbers, personal twist |
 | Legends and lore | Format B. The mascot asks the "wait, what?" question; escalate with rule of three |
 | Money, prices and "should I buy or wait" | Format B. The narrator as the confused buyer; numbers do the comedy |
+| Daily Nepal problems (roads, water, gas, traffic, offices, network) | Format A, roasting the system or the habit. Open with the §14 rant line; rule of three on the repeat offenders; end on a literal-logic image and loop back to the hook |
 
 Each reel must come from your own research and your own jokes, written in this rhythm.
 
@@ -174,3 +175,10 @@ The script techniques above only land if the picture times them. Use this on top
 - **Sarcasm aims at the habit, not the person** (hit the khalasi's lie, not his job or class).
 - A "part 2" CTA needs a real series; for a one-off skit use tag-a-friend + a comment question with a stake (your route, your worst micro).
 - Voice: energetic, fast (speed 1.1-1.15), generated line by line with dead air trimmed to ~0.2 s; v3 tags for each beat. A slow, single-paragraph take sounded flat.
+
+## 14. Daily-Nepal-problem rant (user's opener, 2026-12-14)
+- **Open like a fed-up friend mid-rant:** "हैन यो नेपालमा, …" followed straight away by the problem as one concrete, drawable before/after ("हिजो पिच गरेको रोड आज फेरि भत्काउँछन्"). No setup line before it.
+- **Then the cycle:** rule of three on who keeps causing it (third = the twist, often "nobody even knows why"), one character-ified object (the road with stitches, the tired tanker), one personal literal-logic image (a pothole fish pond), and an ending that restarts the cycle so the last line loops into "हैन यो नेपालमा…".
+- **Roast the system or the habit, never a named party, office, minister or real person.** Generic crews ("पानीवाला", "बिजुलीवाला") are fine; no real logos or plates.
+- CTA: one local, easy comment question ("तिम्रो टोलको सडक कति पटक खनियो?").
+- Voice: exasperated, fast, sarcastic; a sigh or a beat before the twist.

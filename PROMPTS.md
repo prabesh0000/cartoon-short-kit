@@ -31,6 +31,9 @@ cinematic score with soft SFX on key cuts and actions, show me the stills sheet 
 
 ## Get a script
 ```
+I pick idea [3]. Write it in the comedy style (guides/comedy-style.md) for Instagram, TikTok and Facebook, about 30 seconds.
+```
+```
 I pick idea [3]. Write the Nepali script, about 30 seconds.
 ```
 ```
