@@ -4,7 +4,7 @@ import sys, json, numpy as np
 sys.path.insert(0, '.'); import mix as M
 from scipy.signal import butter, sosfilt
 v = M.load('voice.mp3'); n = len(v); mu = M.fit(M.load('music.wav'), n); sx = M.fit(M.load('sfx.wav'), n); SR = M.SR
-gv = M.gated_rms(v); mu *= 0.5 * gv / M.gated_rms(mu); sx *= 0.25 * gv / M.gated_rms(sx); sx *= min(1, 0.4 * np.abs(v).max() / np.abs(sx).max())
+gv = M.gated_rms(v); mu *= 0.5 * gv / M.gated_rms(mu); sx *= (float(sys.argv[1]) if len(sys.argv) > 1 else 0.25) * gv / M.gated_rms(sx); sx *= min(1, 0.4 * np.abs(v).max() / np.abs(sx).max())
 sos = butter(4, [300 / (SR / 2), 4000 / (SR / 2)], 'band', output='sos'); vb, sb = sosfilt(sos, v), sosfilt(sos, sx)
 rms = lambda x: np.sqrt(np.mean(x ** 2)) + 1e-12
 print(f"{'cue':34s} {'frame':>5s} {'voice?':>6s} {'band vs voice':>13s} {'peak/voicepk':>12s}  verdict")
