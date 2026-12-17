@@ -1,9 +1,9 @@
 # "दशैँको पैसा कहाँ गयो?" (Where did my Dashain money go?): Nepali comedy skit, Instagram/TikTok/Facebook
 
-Status: **script final**, voiceover next (ElevenLabs v3, tagged take below). Slug: `dashain-paisa`. Length: about 76 words ≈ 38-40 s (measure the real file; it rules).
+Status: **script final**, voiceover next (ElevenLabs v3, tagged take below). Slug: `dashain-paisa`. Length: about 85 words ≈ 42-44 s (measure the real file; it rules).
 Platform + style: **Instagram + TikTok (Nepali)**, Facebook reuses it. Comedy style, **Format B: clueless narrator** (`guides/comedy-style.md`); he is the victim, mom is the "bank". On-screen text Nepali, style A.
 Emotion: curious/suspicious (hook) → excited (the cash) → betrayed (purse, cousin) → hopeful (asks at 20) → stunned (fees + interest) → nostalgic deadpan (grown up, no money either way) → casual CTA.
-Twist: the money "went on your school fees", and now he owes interest. Ending: now that he's grown, he neither gets money nor does mom ask for it (user's line; funny-sad, no spoken loop). Visual bookend: last shot = this year's tika in the same framing as frame 0, but his palm is empty.
+Twist: the money "went on your school fees", and mom's calculator says he still owes her (food, clothes, tuition). Ending: now that he's grown, nobody gives money and mom no longer says "ल्याऊ"; "that bank has closed too" (callback to the line-4 bank label). Visual bookend: last shot = this year's tika in the same framing as frame 0, but his palm is empty.
 
 ## Rules for this reel
 - **Read `guides/comedy-style.md` §12 before planning shots** (punchline frame 0-3 f before its word, 8-15 f reaction holds, literal gags).
@@ -16,7 +16,7 @@ Twist: the money "went on your school fees", and now he owes interest. Ending: n
 - **First frame:** Dashain tika close-up: red tika and jamara on the narrator's (Curious Manche mascot, dhaka topi) forehead, a ₹1000 note just placed in his hand, eyes sparkling, and mom's hand already sliding into frame toward the note. Works on mute.
 - **Spoken line:** line 1.
 - **Overlay:** `आमाको बैंक 🔒` (accent: बैंक).
-- **Beat overlays:** `₹५०० → फुपूको छोरा` (line 5, accent: फुपूको छोरा; a walking-note gag in the scene is better if it reads), `+ ब्याज` (line 8, accent: ब्याज).
+- **Beat overlays:** `₹५०० → फुपूको छोरा` (line 5, accent: फुपूको छोरा; a walking-note gag in the scene is better if it reads), `ऋण = तेरै बाँकी` (line 8, accent: ऋण).
 
 ## Hook options considered
 1. **दशैँको टीकामा पाएको पैसा कहाँ गयो? आमाले "राखिदिन्छु" भन्नुभएको थियो।** (chosen: the universal question, held open until the twist)
@@ -26,8 +26,8 @@ Twist: the money "went on your school fees", and now he owes interest. Ending: n
 5. बीस वर्षपछि आमालाई सोधेँ, "मेरो दशैँको पैसा कहाँ छ?"
 
 ## Comedy check (§11)
-- Format B. Beats: hook question → numbers (पाँच सय, हजार) → instant grab ("ल्याऊ, हराउँछ") → label (purse = safest bank, money goes in, never out) → rule of three on the money's path (forehead → purse → cousin's forehead, third = surprise) → twist (school fees, quoted) → escalation (interest) → nostalgic flip (now neither gets nor gives). CTA: one comment question.
-- User edits: line 7 is his wording ("त्यो, तेरो स्कुलको फिस तिर्नु परेन?"), line 9 is his ending, CTA uses "लेखा".
+- Format B. Beats: hook question → numbers (पाँच सय, हजार) → instant grab ("ल्याऊ, हराउँछ") → label (purse = safest bank, money goes in, never out) → rule of three on the money's path (forehead → purse → cousin's forehead, third = surprise) → twist (school fees, quoted) → escalation (mom totals food, clothes, tuition: he owes her) → nostalgic flip + label callback ("त्यो बैंक पनि बन्द भयो"). CTA: one comment question.
+- User edits: line 6 "ठूलो भएपछि सोधेँ" (not "बीस वर्षको"), line 7 is his wording ("त्यो, तेरो स्कुलको फिस तिर्नु परेन?"), line 9 keeps his idea (no money, mom no longer asks) with the bank callback, CTA uses "लेखा".
 
 ## Narration (as to be recorded; `[tags]` are ElevenLabs v3 directions, not spoken)
 ```
@@ -36,13 +36,13 @@ Twist: the money "went on your school fees", and now he owes interest. Ending: n
 [fast] टीका सुक्न नपाउँदै [mimicking, sweet] आमा: "ल्याऊ, हराउँछ।"
 [sarcastic] आमाको पर्स भनेको नेपालको सबैभन्दा सुरक्षित बैंक हो, [deadpan] पैसा जान्छ, फर्किँदैन।
 [shocked] अझ अचम्म त, मेरो पाँच सय सिधै फुपूको छोराको टीकामा पुग्यो।
-[sighs] वर्षौँ पर्खेँ। [hopeful] बीस वर्षको भएपछि सोधेँ, "मेरो दशैँको पैसा?"
+[sighs] वर्षौँ पर्खेँ। [hopeful] ठूलो भएपछि सोधेँ, "मेरो दशैँको पैसा?"
 [mimicking, annoyed] आमा: "त्यो, तेरो स्कुलको फिस तिर्नु परेन?"
-[deadpan] अनि थप्नुभयो, [mimicking, stern] "बरु ब्याज तैँले तिर्नुपर्छ।"
-[nostalgic, deadpan] अहिले त ठूलो भएपछि, न पैसा पाउँछु, [sighs] न आमाले माग्नुहुन्छ।
+[deadpan] अनि क्याल्कुलेटर निकालेर [mimicking, stern] "खाना, लुगा, ट्युसन जोड्दा, ऋण त तेरै बाँकी छ।"
+[nostalgic] अहिले ठूलो भएँ, न कसैले पैसा दिन्छ, न आमा "ल्याऊ" भन्नुहुन्छ। [sighs, deadpan] त्यो बैंक पनि बन्द भयो।
 [casual, upbeat] तिम्रो दशैँको पैसा कहाँ गयो? कमेन्टमा लेखा।
 ```
-Recording: Eleven v3, stability Creative/Natural, speed 1.1-1.15, fast sarcastic young narrator. Mom's lines sweet and innocent, except "ब्याज तैँले तिर्नुपर्छ" (stern) and "फिस तिर्नु परेन?" (mildly annoyed). Generate line by line, trim gaps to ~0.2 s; a beat before line 9. Strip tags before timing. If the take differs, time to what was said and tell the user.
+Recording: Eleven v3, stability Creative/Natural, speed 1.1-1.15, fast sarcastic young narrator. Mom's lines sweet and innocent, except the "ऋण त तेरै बाँकी छ" calculator line (stern) and "फिस तिर्नु परेन?" (mildly annoyed). Generate line by line, trim gaps to ~0.2 s; a beat before line 9. Strip tags before timing. If the take differs, time to what was said and tell the user.
 
 ## Characters
 | Character | Look | Signature / running gag |
@@ -64,8 +64,8 @@ Recording: Eleven v3, stability Creative/Natural, speed 1.1-1.15, fast sarcastic
 | 5 "मेरो पाँच सय… फुपूको छोराको टीकामा" | WS → CU | Inside the "vault", his ₹500 grows legs, walks out across the room and climbs onto the cousin's forehead during mom's tika to him; cousin winks | Follow the walking note (follow cam) |
 | 6 "वर्षौँ पर्खेँ… मेरो दशैँको पैसा?" | MS | Time-lapse: calendar pages fly, narrator grows taller each Dashain, the purse stays shut; at 20 he asks, hopeful | Slow arc as he grows; flash on the age jump |
 | 7 "त्यो, तेरो स्कुलको फिस तिर्नु परेन?" | MCU | Mom pulls an old school-fee receipt (long, like a scroll) from the purse | Rack focus from his hope to the receipt on "फिस" |
-| 8 "बरु ब्याज तैँले तिर्नुपर्छ" | CU | Mom taps a calculator, the screen shows a growing number; his jaw drops | Crash push-in on the calculator, then back to his face |
-| 9 "अहिले त ठूलो भएपछि…" | MS = frame-0 framing | This year's tika: adult narrator holds out an empty palm; mom smiles and puts jamara in it instead | Gentle push-in, warm light; music softens |
+| 8 "क्याल्कुलेटर निकालेर… ऋण त तेरै बाँकी छ" | CU | Mom pulls a calculator from the purse and taps one item per word (खाना, लुगा, ट्युसन: a plate, a shirt, a schoolbag pop up); the total keeps growing; on "तेरै बाँकी" his jaw drops | Crash push-in on the calculator, then back to his face (reaction hold) |
+| 9 "अहिले ठूलो भएँ… त्यो बैंक पनि बन्द भयो" | MS = frame-0 framing | This year's tika: adult narrator holds out an empty palm, no hand reaches in; mom smiles and puts jamara in it. On "बैंक पनि बन्द" the purse on the shelf has a little "बन्द" sign hanging on its clasp | Gentle push-in, warm light; music softens; small rack focus to the purse sign |
 | 10 CTA | MS | He looks at the camera with the jamara in his palm, small shrug | Slight pull-out |
 
 ## Editing specifics
@@ -77,7 +77,7 @@ Recording: Eleven v3, stability Creative/Natural, speed 1.1-1.15, fast sarcastic
 - Cover frame: mom's hand taking the note off his tika; cover text `आमाको बैंक 🔒`.
 
 ## Sound
-Festive Dashain palette with a sly twist: madal + light shehnai/bansuri-style melody, a small brass-band flourish on the cash lines, **rests under punchlines** ("हराउँछ", "फिस", "ब्याज"). Ambience: festive home chatter, kite flutter outside, very low. SFX motif: a cash-register "ka-ching" each time money appears, and a vault "clang" each time the purse closes. Accents: calculator beeps, calendar flips, a soft harmonium chord under line 9. SFX soft: -12 dB, peaks ≤ 0.4x voice.
+Festive Dashain palette with a sly twist: madal + light shehnai/bansuri-style melody, a small brass-band flourish on the cash lines, **rests under punchlines** ("हराउँछ", "फिस", "तेरै बाँकी", "बन्द"). Ambience: festive home chatter, kite flutter outside, very low. SFX motif: a cash-register "ka-ching" each time money appears, and a vault "clang" each time the purse closes. Accents: calculator beeps, calendar flips, a soft harmonium chord under line 9. SFX soft: -12 dB, peaks ≤ 0.4x voice.
 
 ## Reach pack (for the user to post)
 - Caption: "Every Nepali kid's first bank account: mom's purse. Deposits only. 🔒💸"
