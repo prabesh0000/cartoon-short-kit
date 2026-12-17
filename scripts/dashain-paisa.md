@@ -26,7 +26,7 @@ Twist: the money "went on your school fees", and mom's calculator says he still 
 5. बीस वर्षपछि आमालाई सोधेँ, "मेरो दशैँको पैसा कहाँ छ?"
 
 ## Comedy check (§11)
-- Format B. Beats: hook question → numbers (पाँच सय, हजार) → instant grab ("ल्याऊ, हराउँछ") → label (purse = safest bank, money goes in, never out) → rule of three on the money's path (forehead → purse → cousin's forehead, third = surprise) → twist (school fees, quoted) → escalation (mom totals food, clothes, tuition: he owes her) → nostalgic flip + label callback ("त्यो बैंक पनि बन्द भयो"). CTA: one comment question.
+- Format B. Beats: hook question → numbers (पाँच सय, हजार) → instant grab ("ल्याऊ, हराउँछ") → label (purse = safest bank, money goes in, never out) → rule of three on the money's path (forehead → purse → cousin's hand, third = surprise) → twist (school fees, quoted) → escalation (mom totals food, clothes, tuition: he owes her) → nostalgic flip + label callback ("त्यो बैंक पनि बन्द भयो"). CTA: one comment question.
 - User edits: line 6 "ठूलो भएपछि सोधेँ" (not "बीस वर्षको"), line 7 is his wording ("त्यो, तेरो स्कुलको फिस तिर्नु परेन?"), line 9 keeps his idea (no money, mom no longer asks) with the bank callback, CTA uses "लेखा".
 
 ## Narration (as to be recorded; `[tags]` are ElevenLabs v3 directions, not spoken)
@@ -35,7 +35,7 @@ Twist: the money "went on your school fees", and mom's calculator says he still 
 [excited] मामाले पाँच सय, ठूलोबुवाले हजार।
 [fast] टीका सुक्न नपाउँदै [mimicking, sweet] आमा: "ल्याऊ, हराउँछ।"
 [sarcastic] आमाको पर्स भनेको नेपालको सबैभन्दा सुरक्षित बैंक हो, [deadpan] पैसा जान्छ, फर्किँदैन।
-[shocked] अझ अचम्म त, मेरो पाँच सय सिधै फुपूको छोराको टीकामा पुग्यो।
+[shocked] अझ अचम्म त, मेरो पाँच सय सिधै फुपूको छोराको हातमा पुग्यो।
 [sighs] वर्षौँ पर्खेँ। [hopeful] ठूलो भएपछि सोधेँ, "मेरो दशैँको पैसा?"
 [mimicking, annoyed] आमा: "त्यो, तेरो स्कुलको फिस तिर्नु परेन?"
 [deadpan] अनि क्याल्कुलेटर निकालेर [mimicking, stern] "खाना, लुगा, ट्युसन जोड्दा, ऋण त तेरै बाँकी छ।"
@@ -52,7 +52,7 @@ Recording: Eleven v3, stability Creative/Natural, speed 1.1-1.15, fast sarcastic
 | The purse | Big handbag with a brass clasp | Opens like a vault door (dial spin, clang), swallows notes with a gulp |
 | Mama | Daura-suruwal, cheerful | Gives ₹५०० with a big tika |
 | Thulobuwa | Topi, coat, glasses | Gives ₹१०००, slow and ceremonial |
-| Phupu's son | Small cousin, smug grin | Receives "your" ₹५०० on his forehead, winks |
+| Phupu's son | Small cousin, smug grin | Receives "your" ₹५०० in his hand at tika, winks |
 
 ## Visual journey
 | Line | Shot size | Visual | Motion / transition |
@@ -61,7 +61,7 @@ Recording: Eleven v3, stability Creative/Natural, speed 1.1-1.15, fast sarcastic
 | 2 "मामाले पाँच सय, ठूलोबुवाले हजार" | MS two-shots | Mama then Thulobuwa give notes; a diegetic counter on the tika plate rolls up (५०० → १५००) | Whip from Mama to Thulobuwa (post.json blur) |
 | 3 "टीका सुक्न नपाउँदै… ल्याऊ, हराउँछ" | CU | Tika still glistening wet; mom's hand swoops in and takes all the notes | Crash push-in on the hand, 10-frame reaction hold on his face |
 | 4 "आमाको पर्स… फर्किँदैन" | Insert CU | The handbag opens like a bank vault (dial spin, clang), notes slide in, door seals with a 🔒 glint | Push into the purse (carried move) |
-| 5 "मेरो पाँच सय… फुपूको छोराको टीकामा" | WS → CU | Inside the "vault", his ₹500 grows legs, walks out across the room and climbs onto the cousin's forehead during mom's tika to him; cousin winks | Follow the walking note (follow cam) |
+| 5 "मेरो पाँच सय… फुपूको छोराको हातमा" | WS → CU | Inside the "vault", his ₹500 grows legs, walks out across the room and hops into the cousin's open palm as mom gives him tika; cousin winks | Follow the walking note (follow cam) |
 | 6 "वर्षौँ पर्खेँ… मेरो दशैँको पैसा?" | MS | Time-lapse: calendar pages fly, narrator grows taller each Dashain, the purse stays shut; at 20 he asks, hopeful | Slow arc as he grows; flash on the age jump |
 | 7 "त्यो, तेरो स्कुलको फिस तिर्नु परेन?" | MCU | Mom pulls an old school-fee receipt (long, like a scroll) from the purse | Rack focus from his hope to the receipt on "फिस" |
 | 8 "क्याल्कुलेटर निकालेर… ऋण त तेरै बाँकी छ" | CU | Mom pulls a calculator from the purse and taps one item per word (खाना, लुगा, ट्युसन: a plate, a shirt, a schoolbag pop up); the total keeps growing; on "तेरै बाँकी" his jaw drops | Crash push-in on the calculator, then back to his face (reaction hold) |
