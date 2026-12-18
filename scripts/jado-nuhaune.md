@@ -1,6 +1,6 @@
 # "आमालाई कसरी झुक्याउने?" (How to fake a winter bath): Nepali comedy skit, Instagram/TikTok/Facebook
 
-Status: **script final**, voiceover next (ElevenLabs v3, tagged take below). Slug: `jado-nuhaune`. Length: about 70 words ≈ 35-38 s (measure the real file; it rules).
+Status: **script final**, voiceover next (ElevenLabs v3, tagged take below). Slug: `jado-nuhaune`. Length: about 70 words ≈ 30-33 s at the faster read (measure the real file; it rules).
 Platform + style: **Instagram + TikTok (Nepali)**, Facebook reuses it. Comedy style, **Format B: clueless narrator** (`guides/comedy-style.md`), told as a fake "tutorial". Timely: post in December-January (Kathmandu winter). On-screen text Nepali, style A.
 Emotion: sneaky (hook) → confident expert (three hacks) → proud (three winters survived) → dread (mom watches reels now) → panic (CTA).
 Twist: the danger is not the cold, it is mom watching this very reel. CTA is a **share** prompt: "send this to a friend, not to your mom".
@@ -29,16 +29,17 @@ Twist: the danger is not the cold, it is mom watching this very reel. CTA is a *
 - User choices: "fool mom" angle after rejecting the generic versions; picked ending A (mom watches reels → send to a friend, not mom).
 
 ## Narration (as to be recorded; `[tags]` are ElevenLabs v3 directions, not spoken)
+User: "तँ" tone (not "तिमी"), fast-paced and catchy.
 ```
-[sneaky] जाडोमा ननुहाईकन, आमालाई "नुहाएँ" भनेर कसरी पत्याउने? [smug] सुन।
-[confident] पहिलो, बाथरुम पस, धारा खोल, अनि दश मिनेट फोन चलाऊ। [mock-serious] पानीको आवाज नै प्रमाण हो।
-[sneaky] दोस्रो, टाउकोमा दुई थोपा पानी छर्क। [smug] भिजेको कपाल देखेपछि आमा खुसी।
-[proud] तेस्रो, डियो यति छर्क कि कोठामा कुहिरो लागोस्।
-[proud] यही ट्रिकले मैले तीनवटा जाडो काटेँ।
-[smug] समस्या एउटै छ, [deadpan] अब आमा पनि रिल हेर्नुहुन्छ।
-[panicked, fast] त्यसैले यो भिडियो आमालाई होइन, साथीलाई पठाऊ।
+[sneaky, fast] जाडोमा ननुहाईकन, आमालाई "नुहाएँ" भनेर कसरी पत्याउने? [smug] सुन्।
+[confident, fast] पहिलो, बाथरुम पस्, धारा खोल्, अनि दश मिनेट फोन चला। [mock-serious] पानीको आवाज नै प्रमाण हो।
+[sneaky, fast] दोस्रो, टाउकोमा दुई थोपा पानी छर्क्। [smug] भिजेको कपाल देखेपछि आमा खुसी।
+[excited, fast] तेस्रो, डियो यति छर्क् कि कोठामा कुहिरो लागोस्।
+[proud, fast] यही ट्रिकले मैले तीनवटा जाडो काटेँ।
+[smug] समस्या एउटै छ, [short pause] [deadpan] अब आमा पनि रिल हेर्नुहुन्छ।
+[panicked, very fast] त्यसैले यो भिडियो आमालाई होइन, साथीलाई पठा।
 ```
-Recording: Eleven v3, stability Creative/Natural, speed 1.1-1.15. Sneaky-confident "expert" voice (energetic, not a whisper), a real beat before "अब आमा पनि रिल हेर्नुहुन्छ", genuine panic and speed on the last line. Generate line by line, trim gaps to ~0.2 s. Strip tags before timing. If the take differs, time to what was said and tell the user.
+Recording: Eleven v3, stability Creative, speed 1.15-1.2 (fast, punchy, catchy rhythm), energetic sneaky "expert" (not a whisper). Hit "पहिलो / दोस्रो / तेस्रो" hard like a countdown. Only slow down for the beat before "अब आमा पनि रिल हेर्नुहुन्छ", then the last line as fast as possible. Generate line by line, trim gaps to ~0.1-0.15 s (tighter than usual). Strip tags before timing. If the take differs, time to what was said and tell the user. Edit to the beat: cuts on "पहिलो / दोस्रो / तेस्रो".
 
 ## Characters
 | Character | Look | Signature / running gag |
