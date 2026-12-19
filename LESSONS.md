@@ -4,6 +4,11 @@ Distilled from 25 reels. Full per-reel history is in `docs/lessons-archive.md` (
 **After each reel:** add 2-6 bullets under "Newest" (only what is NEW and general, no build diary). When "Newest" passes ~12 bullets, fold them into the sections below and move the detail to the archive.
 
 ## Newest
+- 2026-12-20 draco-fan-club (English roast, 59 s, Athens + Aegina theatre): a 27-shot reel built on batti's PBR engine with a separate world per location (Athens offset to x -150, the lineup at x +34). Each location sits far enough from the others that their geometry never shows in another shot's background (the first lineup at x A0+14 put Athens buildings behind it).
+- Every card id must be unique within a frame. A helper that reuses one id (`flight()` for flying garments) silently draws only the last card. Build ids from the start frame and the kind.
+- Hand props must stay inside the 600x1000 design canvas: an outstretched grab pose put the cabbage past the edge, so it was clipped and then popped in on the next pose. Test new poses in `cast.html` with the exact `st` the story passes.
+- Narrow insert of a text prop (tablet): keep the prop out of the caption band by framing it in the lower ~70 % (look above its centre), or `text_report` flags the caption.
+- A cue in the near-silence just before a key word ("Nope. ... His fans.") flags in sfx_check even at 0.05. Drop it, and start the brass swell a few frames after the word.
 - 2026-12-19 batti-bida (Nepali rant, bedroom + yard + office): the hook "बत्ती पनि बिदामा" worked as a literal-metaphor gag: the ceiling bulb gets a face, a cap and a "बिदा" suitcase and walks off taking the room light with it (lamp follows its card, light preset lerps warm to dark over 8 f). A stamp thunk on every "मर्मत" (phone, calendar x3, yard) is the motif.
 - Big-headed narrator (BUILD a 140): head centre 1.45 m standing, 1.22 m seated, so an MCU at fov 44 needs ~3.5-3.8 m, not 2.5. The first stills had every head filling the frame; measure head-centre from a still before setting cameras.
 - Lights-out / flicker beats: never strobe per frame (framediff spikes + photosensitivity). Use 2 dips of 3 frames, then fade to black.
