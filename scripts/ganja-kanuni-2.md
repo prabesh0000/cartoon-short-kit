@@ -35,7 +35,7 @@ Twist: the country behind the pressure now has shops in many of its own states. 
 [energetic, rushed] गाँजा नेपालको, पसल नेपालको, लाइसेन्स पनि नेपालकै! [curious] अनि बन्द गराउने दबाब चाहिँ कसको?
 [fast] साठी र सत्तरीको दशकमा काठमाडौँको फ्रिक स्ट्रिटमा हजारौँ हिप्पी आउँथे, [mocking] किनकि पसलको बोर्डमै लेखिन्थ्यो, "हसिस सेन्टर"!
 [serious, fast] यही देखेर अमेरिका डरायो, आफ्नै देशका युवा यहाँ आएर लतमा फस्छन् भनेर।
-[laughs, sarcastic] जबकि नेपालको हसिस अमेरिका पुग्दै थिएन!
+[laughs, sarcastic] जबकि नेपालको हसिस अमेरिका त्यति पुगेकै थिएन!
 [rushed] तैपनि दबाब बढ्यो। [mock-shocked] त्यतिबेलाका अर्थमन्त्रीले पछि भने, सरकार पूरै बन्द गर्न चाहँदैनथ्यो, तर राजाको शासनलाई मान्यता नदिने संकेत आयो!
 [fast] त्यसपछि उन्नाइस सय तिहत्तरमा सबै लाइसेन्स खारेज, किसानले आफ्नै बोट उखेल्नुपर्‍यो।
 [deadpan] तर गाँजा महँगो भएपछि केही प्रयोगकर्ता झन् खतरनाक चक्कीतिर लागे।
@@ -64,7 +64,7 @@ Recording: Eleven v3, stability Creative, speed 1.2, line by line, gaps ~0.1 s. 
 - Cover frame: the shutter and the shadow, cover text `दबाब कसको?`
 
 ## Sound
-Warm plucked 1970s groove, tightening into a suspense pulse from line 3; rests under "पुग्दै थिएन" and "अनि आज?". SFX: shutter down/up (motif), stamp, envelope slide, splash, price ding. Soft: -12 dB, peaks ≤ 0.4x voice.
+Warm plucked 1970s groove, tightening into a suspense pulse from line 3; rests under "पुगेकै थिएन" and "अनि आज?". SFX: shutter down/up (motif), stamp, envelope slide, splash, price ding. Soft: -12 dB, peaks ≤ 0.4x voice.
 
 ## Reach pack (for the user to post)
 - Caption: "You asked why. Kathmandu's licensed cannabis shops closed in 1973, and the push came from far away. Part 1 is on the page. (Cannabis is still banned under national law.)"
