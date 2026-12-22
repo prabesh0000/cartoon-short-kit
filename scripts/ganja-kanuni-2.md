@@ -40,7 +40,7 @@ Twist: the country behind the pressure now has shops in many of its own states. 
 [fast] त्यसपछि उन्नाइस सय तिहत्तरमा सबै लाइसेन्स खारेज, किसानले आफ्नै बोट उखेल्नुपर्‍यो।
 [deadpan] तर गाँजा महँगो भएपछि केही प्रयोगकर्ता झन् खतरनाक चक्कीतिर लागे।
 [sarcastic, fast] अनि आज? [laughs] जसको दबाब थियो, त्यही अमेरिकाका धेरै राज्यमा गाँजाको पसल खुलेका छन्!
-[playful, energetic] अब तिमी भन, नेपालले ठिक गर्‍यो कि दबाबमा झुक्यो? कमेन्टमा लेखा!
+[playful, energetic] अब तिमी भन, नेपालले ठिक गर्‍यो कि बेठिक? कमेन्टमा लेखा!
 ```
 Recording: Eleven v3, stability Creative, speed 1.2, line by line, gaps ~0.1 s. Punch each "नेपालको", then lift on "कसको?". Same voice colour on "कसको?" and "त्यही अमेरिका". Strip tags before timing; if the take differs, time to what was said.
 
@@ -55,7 +55,7 @@ Recording: Eleven v3, stability Creative, speed 1.2, line by line, gaps ~0.1 s. 
 | 6 | MCU → MS | "खारेज" stamp on a wall of licences; farmer pulling up his own plants on a terrace | Stamp kick, dissolve through dust |
 | 7 | MCU | Price tag shoots up; an alley with a rattling unlabelled bottle in shadow | Light drops cold, slow creep |
 | 8 | WS → MS | The same shutter from frame 0 rolls up on a bright modern street, neon leaf sign; the official from line 3 cuts the ribbon | Match cut on the shutter |
-| 9 | MCU | Narrator between two cards, "ठिक" and "झुक्यो" | Quick push-in, hold for comments |
+| 9 | MCU | Narrator between two cards, "ठिक" and "बेठिक" | Quick push-in, hold for comments |
 
 ## Editing specifics
 - New framing every 1.5-2 s; nothing still for 0.4 s; at least 3 carried transitions. Punchline images 0-3 frames before the word.
@@ -69,8 +69,8 @@ Warm plucked 1970s groove, tightening into a suspense pulse from line 3; rests u
 ## Reach pack (for the user to post)
 - Caption: "You asked why. Kathmandu's licensed cannabis shops closed in 1973, and the push came from far away. Part 1 is on the page. (Cannabis is still banned under national law.)"
 - Hashtags (5): #Nepal #NepalHistory #NepaliComedy #FreakStreet #TheCuriousManche
-- Pinned comment: "नेपालले ठिक गर्‍यो कि दबाबमा झुक्यो? 👇 (UN र केही स्थानीयको दबाब पनि थियो भन्ने स्रोत छन्।)"
-- Poll: "१९७३ को निर्णय? A) ठिक B) दबाब"
+- Pinned comment: "नेपालले ठिक गर्‍यो कि बेठिक? 👇 (UN र केही स्थानीयको दबाब पनि थियो भन्ने स्रोत छन्।)"
+- Poll: "१९७३ को निर्णय? A) ठिक B) बेठिक"
 - Reply to Part 1's "किन" comments with this reel.
 
 ## QA before posting
