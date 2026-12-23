@@ -1,6 +1,6 @@
 # "के गाँजा साँच्चै legalize गर्दा देशलाई राम्रो हुन्छ?" (Should Nepal legalise weed?): Nepali comedy debate, Instagram/TikTok/Facebook
 
-Status: **script final (locked 2026-12-22)**, voiceover next (ElevenLabs v3, tagged take below), saved as `inbox/ganja-kanuni.mp3`. Slug: `ganja-kanuni`. Length: about 55 s at speed 1.2 (estimate; the real file rules).
+Status (2026-12-23): DONE, v2 chosen by the user, built from `inbox/legalize.mp3` (47.6 s) → `reels/ganja-kanuni/out/Ganja-Kanuni-v2.mp4`; ready to post. Saved as the standard: `example/ganja-kanuni/`. Slug: `ganja-kanuni`. Length: 47.6 s.
 Platform + style: **Instagram + TikTok (Nepali)**, Facebook reuses it. Comedy style, Format A (`guides/comedy-style.md`), roasting the debate. On-screen text Nepali, style A.
 Emotion: curious (hook) → surprised (licensed shops) → back-and-forth debate → sarcastic (rules) → teasing CTA.
 Twist: the plant doesn't decide it, the rules do, and we are "so good" at following rules. Loop ending: no; it ends on a comment tease ("किन").

@@ -4,7 +4,7 @@ Audio in, finished vertical cartoon short out. 2D bean-head cards in an inked, p
 
 - `engine/` renderer: world helpers, cards, ink pass, lens blur, grade (`main.js`), painted textures (`paint.js`),
   cast drawing (`roman.js` on top of the Pen library from mromidev/claude-animated-shorts), motion helpers (`motion.js`).
-- `example/meat-shower/` the standard: the worked example every new reel starts from (see its README). Other examples (`manjushri`, `yalambar`, `ice-capsule`, `leash-friend`) are for specific techniques.
+- `example/ganja-kanuni/` the standard: the worked example every new reel starts from (see its README). `example/meat-shower/` is the earlier standard, still the model for English captions and loops. Other examples (`manjushri`, `yalambar`, `ice-capsule`, `leash-friend`) are for specific techniques.
 - `tools/` setup.sh (new project), timing.py (word timings), captions.py (English word captions), render.mjs (frames,
   text layer, post layer), post.js (whip motion blur + glow from work/post.json), framediff.py (pops, unplanned whips,
   frozen spans), sheet.py (contact sheets), mix.py (level-locked mix), finish.sh (loudness + encode + QA).

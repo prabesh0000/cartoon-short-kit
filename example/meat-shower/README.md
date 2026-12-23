@@ -1,10 +1,12 @@
-# The reference standard: "The Day It Rained Meat" (2026-11-27)
+# English captions and loop reference: "The Day It Rained Meat" (2026-11-27)
+
+**Since 2026-12-23 new reels start from `example/ganja-kanuni/`.** Use this one for word captions, the loop ending, food and prop actions and thought bubbles.
 
 Mr. P: **"this is the best video till now, from now on every video needs to be created like this."**
 English YouTube fact short, 33.6 s, 16 shots, loops. Built with `guides/editing-grammar.md`. Brief: `scripts/done/kentucky-meat-shower.md`.
 Lessons: the two 2026-11-27 entries for this reel in `LESSONS.md`.
 
-## Start every new reel from here
+## How to run this example
 ```
 bash tools/setup.sh reels/<slug>
 cp example/meat-shower/web/* reels/<slug>/web/          # engine (main/motion/protect/paint) + full cast in toon.js

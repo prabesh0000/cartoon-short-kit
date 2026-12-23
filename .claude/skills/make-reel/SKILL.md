@@ -5,12 +5,12 @@ description: Make a vertical animated reel for The Curious Manche (stories, lege
 
 # make-reel: idea → script → voiceover → finished MP4 (local, on the user's Mac)
 
-The repo is the kit; `CLAUDE.md` (brand, preferences) is loaded. **Read `LESSONS.md` and `guides/editing-grammar.md` before starting** (comedy/skit briefs: also `guides/comedy-style.md` §12). **The standard is `example/meat-shower/`**: read its README and start every reel from its `web/` and `audio.py`. Never rebuild the engine from memory.
+The repo is the kit; `CLAUDE.md` (brand, preferences) is loaded. **Read `LESSONS.md` and `guides/editing-grammar.md` before starting** (comedy/skit briefs: also `guides/comedy-style.md` §12). **The standard is `example/ganja-kanuni/`**: read its README and start every reel from its files. English reels also take captions and the loop ending from `example/meat-shower/` (read its README too). Never rebuild the engine from memory.
 
-Look: flat 2D bean-head cards (plum outlines) in a colourful 3D world with black ink outlines, painted textures, depth of field, gliding cameras. Output 1080x1920, 30 fps, exactly as long as the voiceover. The voice is never edited. Music is synthesized at 50 % of the voice level (-6 dB), SFX soft at -12 dB.
+Look: white-head inked cards for people in a lit 3D world (never 3D mesh people), painted textures, depth of field, gliding cameras. Output 1080x1920, 30 fps, exactly as long as the voiceover. The voice is never edited. Music is synthesized at 50 % of the voice level (-6 dB), SFX soft at -12 dB.
 
 ## Folders
-`inbox/` voiceovers (`.mp3`/`.wav`) and final script text · `reels/<slug>/` one project per reel (`bash tools/setup.sh reels/<slug>`; MP4 in `out/`) · `brand/` profile photos and mascot · `example/` meat-shower (the standard), manjushri / yalambar / ice-capsule (techniques only).
+`inbox/` voiceovers (`.mp3`/`.wav`) and final script text · `reels/<slug>/` one project per reel (`bash tools/setup.sh reels/<slug>`; MP4 in `out/`) · `brand/` profile photos and mascot · `example/` ganja-kanuni (the standard), meat-shower (English captions, loop), manjushri / yalambar / ice-capsule (techniques only).
 
 ## Rules
 - Original stories and shots only; never recreate another creator's video. Verify news and facts: 2+ independent sources from the last few days, dated in the script ("गत हप्ता…"); say plainly if disputed. Diegetic text must not be mirrored.
@@ -38,7 +38,7 @@ Storytelling rules: start from the real story and its tension, never invent fact
 
 ## Stage 4: Build (after the voiceover arrives). Do everything without stopping except the stills check.
 ### 4.0 Project
-`bash tools/setup.sh reels/<slug>`, copy `example/meat-shower/web/*` + `vendor/three.module.js` into `reels/<slug>/web/` and `example/meat-shower/audio.py` into the project (see its README), copy `inbox/<voice>` to `reels/<slug>/voice.mp3` and the narration lines to `work/script.txt`. Work inside `reels/<slug>/`.
+`bash tools/setup.sh reels/<slug>`, copy the `example/ganja-kanuni/` files over it exactly as its README lists (`web/*`, `vendor/three.module.js`, `audio.py`, `post.js`, `textlayer.js`, `sheet2.sh`), copy `inbox/<voice>` to `reels/<slug>/voice.mp3` and the narration lines to `work/script.txt`. Work inside `reels/<slug>/`.
 
 ### 4.1 Timing
 `python3 timing.py voice.mp3 work/script.txt --out work` (whisper/faster-whisper if installed, else silence detection + script alignment). Check `work/phrases.json`: pauses fall at sentence ends. If it misaligns, follow "Timing and voice" in `LESSONS.md` (chunked whisper, `silencedetect`, hand-mapping as in `example/yalambar/phrases.json`). Total frames = round(duration × 30). **English reels: captions now:** `python3 captions.py work/words.json --script work/script.txt --accent "<0-4 key words>"` (or `work/whisper.json`); proofread the printed list against the script.
@@ -55,16 +55,16 @@ One row per shot: frames, words, setting, light, camera move, characters/poses/e
 Primitives with painted canvas textures (`paint.js`), `tbox` for constant texel density, a 2-step toon gradient, fog = horizon colour, far-apart areas per place, flat normals for low-poly rocks/mountains.
 
 ### 4.4 Cast (`web/roman.js`, `nepal.js`, `mascot.js` → `web/toon.js`)
-Rebuild: `cat web/toonbase.js web/roman.js web/nepal.js web/mascot.js web/manjushri.js web/fx.js > web/toon.js` (+ the reel's own cast file last; copy `engine/fx.js` in when starting from an older reel's `web/`), then `node --check web/toon.js`. bodyFront hooks (`tools/patch_toon.py`): `armFn` (POSES + `armBlend`), `behind`, `front`, `headExtra`, `back: true`. Facing vector per card, back-view when the camera is behind. Card keys hold every visual parameter, quantised with `q()`. Render a character test sheet before using new designs.
+Rebuild with `sheet2.sh` (`toon.js` = `toon.base.js` + `draco.js` + the reel's own cast file last; it also runs `node --check` and renders a stills sheet). bodyFront hooks (`tools/patch_toon.py`): `armFn` (POSES + `armBlend`), `behind`, `front`, `headExtra`, `back: true`. Facing vector per card, back-view when the camera is behind. Card keys hold every visual parameter, quantised with `q()`. Render a character test sheet before using new designs.
 
 ### 4.5 Motion
-`camFromKeys` smootherstep glides; holds always creep; kicks on impacts; rolls on drama; continuous moves over cuts except place/time jumps. `motion.js` helpers: `whip(f0, A, B, len)` (camera keys + a `post.json` blur entry: always add it, an unblurred whip strobes), `followCam(posAt, f, {offset, lag, lead, half})`, `crowd(n, {x0, x1, z0, z1})`, `M.inOut`. Characters never freeze; animate actions for real (rules in `LESSONS.md` "Staging"). Something always moves; nothing is still for 0.4 s.
+`camFromKeys` smootherstep glides; holds always creep; kicks on impacts; rolls on drama; continuous moves over cuts except place/time jumps. `motion.js` helpers: `whip(f0, A, B, len)` (camera keys + a `post.json` blur entry: always add it, an unblurred whip strobes; give each entry `lo`/`hi` = its shot's first/last frame so blur never crosses a cut), `followCam(posAt, f, {offset, lag, lead, half})`, `crowd(n, {x0, x1, z0, z1})`, `M.inOut`. Characters never freeze; animate actions for real (rules in `LESSONS.md` "Staging"). Something always moves; nothing is still for 0.4 s.
 
 ### 4.6 Look check (STOP here for the user)
 `node render.mjs stills/a "<mid-frame of each shot>,..."` then `python3 sheet.py stills/a stills/sheet_a.jpg`. Read `work/text_report.json` (no `coversProtected`, no `frameWarnings`, contrast ≥4.5/3). Look at the sheet yourself first and fix: camera inside geometry, faces hidden, characters out of frame, mirrored text, boxed glows, a cause hidden behind its actor. Include a still mid-whip (smoothly blurred) and check the glow (no grey haze on bright skies). English: read the `CAPTIONS` line and `captions.blocked`. Then `open stills/sheet_a.jpg` with a one-line shot list and wait for OK.
 
 ### 4.7 Sound (`audio.py` → stems → `mix.py`)
-Match the score and ambience to each reel's theme, place and mood; written to the beats, cinematic, never a happy loop, never dead air (the bed runs under the whole voice). Code template `example/yalambar/audio.py`; state the palette in the shot plan:
+Match the score and ambience to each reel's theme, place and mood; written to the beats, cinematic, never a happy loop, never dead air (the bed runs under the whole voice). Code template `example/ganja-kanuni/audio.py` (`example/yalambar/audio.py` for war/legend); state the palette in the shot plan:
 - Devotional/festival: drone, bansuri-like flute, tanpura, temple bells, gentle frame drum, no war drums. · War/legend/myth: war drums, braams, brass, choir, ostinato. · History: strings, slow pulse, pads, period instruments. · Trending news: modern tension, low synth pulse, ticking, clean hits. · Facts/science: curious plucks, light percussion, airy pads, reveal sting. · Mystery/horror: low drones, dissonant strings, heartbeat, near-silence.
 - Ambience follows each shot's setting (river lapping, village birds/voices, city hum, night crickets, mountain wind, battlefield crowd), very low.
 - Thriller structure: impact + braam open → drums + ostinato for action → drone/ticking/tremolo under dialogue → riser + reverse cymbal into hits → near-silent drop + heartbeat before the twist → biggest hit on the twist → choir + brass climax → final hit + gong.

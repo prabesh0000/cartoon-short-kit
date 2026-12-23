@@ -1,9 +1,21 @@
 # Lessons: the rules every reel follows (read this whole file before each reel)
 
-Distilled from 25 reels. Full per-reel history is in `docs/lessons-archive.md` (96 KB): never read it whole, run `grep -n -i "<keyword>" docs/lessons-archive.md` and read only that entry.
+Distilled from 25+ reels. Full per-reel history is in `docs/lessons-archive.md` (96 KB): never read it whole, run `grep -n -i "<keyword>" docs/lessons-archive.md` and read only that entry.
 **After each reel:** add 2-6 bullets under "Newest" (only what is NEW and general, no build diary). When "Newest" passes ~12 bullets, fold them into the sections below and move the detail to the archive.
 
 ## Newest
+- 2026-12-23 ganja-kanuni v2 (Nepali debate, 47.6 s, 7 places; user: "liked v2 ... we work with the things from v2 now on"): the new standard, `example/ganja-kanuni/`. White-head inked cards in a lit 3D world; its README lists what to keep.
+- ganja-kanuni: what lifted v2 over v1: a 7 f push to a close-up on the key phrase of each talking shot and a pull back; people in every wide (an empty landscape reads unfinished); a long closing hold split into side move, close-up on the gasp, pull back.
+- ganja-kanuni: a whip that starts on a yaw of 26° opens on an almost empty view. Use about 13° so a person is in frame from the first frame, and check the first 3 frames of every whip in a strip.
+- ganja-kanuni: motion blur sampled across a cut and ghosted the next shot in. Give each `post.json` range `lo`/`hi` (that shot's first/last frame); needs the example's `post.js`, `tools/post.js` ignores them.
+- ganja-kanuni: one loud SFX (book thud) sets the stem's peak, so all other cues go inaudible at -12 dB. Peak-normalise each cue before its own gain.
+- ganja-kanuni: a hand raised near the mouth reads as smoking on a drug topic; keep a gasp pose with the arm down.
+- 2026-12-21 bholi-aaunus (Nepali comedy rant, 42.6 s, office + gate): the first reel with **real 3D mesh characters** (`reels/bholi-aaunus/web/rig.js`). Bodies are lathe torsos, capsule limbs with joints, and mitten hands; heads are bean-shaped with 3D eyes, lids, brows and mouth shapes; poses blend numerically and expressions are presets. The user asked for "3D, proper lighting, not stick men", and this answered it: the PBR office plus a per-frame rim light from the camera gives depth with no cards. **User verdict 2026-12-22: "really bad", "way different than what we created". Do not reuse rig.js: characters stay inked white-head cards (batti/draco cast); 3D is for the world and light only.**
+- If a mesh is listed twice in `worldList`, the normal-pass restore loop leaves it stuck on `normalMat`, so it renders as a rainbow sphere. Restore materials in reverse order (now in main.js) and never register a prop's meshes twice.
+- Pass held-prop inserts through the world, not the hand: put the paper, phone and file at exact world positions (tilt π/2 makes them stand up facing the camera). Hand-held props were blank on the back, covered the face and could not be framed. To check that a stamp, hand and target line up, log `rq(id,"gripR")` with the `#dbg` hash before building the shot.
+- A stamp insert shot from behind the stamper shows only his sleeve; shoot from his side, inside the counter. Shots framed through a service window need the camera ray to clear the ledge and grille (check y at the partition z).
+- When heads fill the frame (two-shot close-ups), no text slot is free. Put the beat overlay on the next insert, and mark background heads `protect: false` there.
+- Brass and timp stings on a stamp that lands on a spoken word (भोलि) need about 0.14 gain or less, or the speech band rises within 3 dB of the voice. `sfx_check` re-normalises SFX to -12 dB, so lowering one cue raises all the others: move a cue that collides (the clock ticks under a laugh) instead of just turning it down.
 - 2026-12-20 draco-fan-club (English roast, 59 s, Athens + Aegina theatre): a 27-shot reel built on batti's PBR engine with a separate world per location (Athens offset to x -150, the lineup at x +34). Each location sits far enough from the others that their geometry never shows in another shot's background (the first lineup at x A0+14 put Athens buildings behind it).
 - Every card id must be unique within a frame. A helper that reuses one id (`flight()` for flying garments) silently draws only the last card. Build ids from the start frame and the kind.
 - Hand props must stay inside the 600x1000 design canvas: an outstretched grab pose put the cabbage past the edge, so it was clipped and then popped in on the next pose. Test new poses in `cast.html` with the exact `st` the story passes.
@@ -93,7 +105,7 @@ Distilled from 25 reels. Full per-reel history is in `docs/lessons-archive.md` (
 - 2026-12-02 milk: in sfx_check, a cue under speech also counts the tail of the cue before it (a flock flutter under a whoosh); lower both. Hits on a spoken word ("both") at more than ~0.25 gain sit 10 dB over the voice in audit.py.
 
 ## User decisions (they override defaults; the latest instruction always wins, flag a conflict once)
-- Standard = `example/meat-shower/`. Length 30-60 s, set by the story. Music cinematic, never a happy loop; SFX soft; no dead air.
+- Standard = `example/ganja-kanuni/` (v2, 2026-12-23) for look, camera, sets and sound; `example/meat-shower/` for English captions and loops. Length 30-60 s, set by the story. Music cinematic, never a happy loop; SFX soft; no dead air.
 - English (YouTube): word-by-word captions, no hook title overlay, frame 0 is pure action. Nepali: style A key-phrase overlays; the hook may be a designed title card shown after the first action beat.
 - The user has overridden the guides when asked (real organs drawn for lungs/brain, recognisable leader characters, an evil-playful girlfriend). Follow it. There is no sensitive-topics guide (removed 2026-11-26).
 - News on real people: every claim from 2+ sources, "आरोप छ" + "दोष प्रमाणित भएको छैन"; legends: never say false, confirm what science confirms, hedge the rest ("सम्भवतः"). Money: no buy/sell advice, "Not financial advice".
@@ -105,7 +117,7 @@ Distilled from 25 reels. Full per-reel history is in `docs/lessons-archive.md` (
 - Render speed: Mac M4 `GL=gpu` stills 0.03-0.1 s/frame, a full 900-1000 frame reel from under a minute to ~8 min. Cloud SwiftShader 2-3.5 s/frame (~45 min for 1150 frames): keep the turn alive with foreground `sleep 580; tail render.log`, `RESUME=1` continues. A background process dies when the reply ends.
 - `node --check web/toon.js` after every rebuild. Cast files are concatenated, so name clashes (`RED`, `drawChart`, `drawBubble`) break it silently in the browser: suffix every new constant/function per reel (`RED2`, `drawThink`).
 - Scripted edits: assert the old text matched before re-rendering. `text.json` is rewritten by `captions.py`: edit it as JSON, not with sed. macOS sed has no `\b` (use `perl -pi -e`). zsh does not word-split (`set -- $r`, loops over "a b"): use Python for frame deletes and chunk loops.
-- `setup.sh`: hides errors (use `bash -x`); its template `main.js` is old. Start from `example/meat-shower/web/` instead. Node 26 only accepts `stripTypeScriptTypes` mode `strip` (setup falls back).
+- `setup.sh`: hides errors (use `bash -x`); its template `main.js` is old. Copy `example/ganja-kanuni/` over it (its README lists the files). Node 26 only accepts `stripTypeScriptTypes` mode `strip` (setup falls back).
 - Cover: rendering with `TEXT=work/cover.json` overwrites `textplan.json`/`text_report.json`: render the cover last, then `REPLAN=1`. A cover overlay needs only frames around the cover frame.
 - Offer a voice + SFX-only export if the user wants trending music in Instagram/TikTok.
 
