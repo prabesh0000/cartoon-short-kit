@@ -4,6 +4,12 @@ Distilled from 25+ reels. Full per-reel history is in `docs/lessons-archive.md` 
 **After each reel:** add 2-6 bullets under "Newest" (only what is NEW and general, no build diary). When "Newest" passes ~12 bullets, fold them into the sections below and move the detail to the archive.
 
 ## Newest
+- 2026-12-24 license-card (Nepali rant, 40 s, 7 places; the user picked all four proposed ideas and asked for new ones on every reel): propose 3-4 concrete ideas tied to script lines before building.
+- license-card, time-lapse in one shot: blend whole LIGHTS entries by key frames (`mixL`), sweep the sun azimuth so shadows wheel, and keep the environment map fixed (`env0` in the project's main.js) or every frame builds a new one. Age one thing per beat (beard, hair, bike rust, vines, receipt).
+- license-card, chase: drive camera, prop and runner from one position function (`CX(f)`); with post blur the runner stays sharp and the street streaks. Keep the opening whip yaw small (5 degrees) so he is in frame at once.
+- license-card: a running background character (the snail courier) that gets closer each scene gives a story thread and an easy loop.
+- license-card: a person beside a wall or counter needs clear depth (0.6 m or more in front), or the wall cuts through the card. Places need 300 m between them: a 60 m gap let another place's grass show through the floor.
+- license-card: overlay timing for covers: end the overlay 5+ frames after the cover frame, or the text is caught fading.
 - 2026-12-24 esewa-dhoka (Nepali rant, 48.2 s, 6 places; user: "the video should relay frustration mainly"): escalate one visible thing per failure. Here his skin reddens in steps (`OUT_GJ.n0..n5`), plus an anger vein and steam, a bigger "डाउन!" stamp and a score that climbs a step.
 - esewa-dhoka: the user chose a green UI with a plain "e" badge for a brand joke (this overrode the brief's "no logo"). Keep it generic: no copied artwork or app screens, a fake QR, and nothing about lost money.
 - esewa-dhoka: check the first frames of every drive-in or walk-in: the taxi started off-screen and left ~8 near-empty frames. Start the subject partly in view.
