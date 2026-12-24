@@ -7,6 +7,7 @@ Twist: he swears off the app, forgets his cash the very next day, and it fails h
 
 ## Rules for this reel
 - The joke is a toxic relationship: "धोका" means the service not working when needed. **Never suggest the company takes or loses money, was hacked, or that wallets are unsafe.**
+- (Changed by the user 2026-12-24: green UI with a plain "e" badge is allowed; still no copied artwork or app screens.)
 - No eSewa logo, app screens, mascot or brand artwork. Use a generic green phone character with a face. No cashback jokes (the user: it doesn't give cashback).
 - Do not put "today" or "all day" on screen: no published report of a 24 Dec outage was found when this was written.
 - The shopkeeper, queue, waiter and driver are likeable bean-heads.

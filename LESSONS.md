@@ -4,6 +4,12 @@ Distilled from 25+ reels. Full per-reel history is in `docs/lessons-archive.md` 
 **After each reel:** add 2-6 bullets under "Newest" (only what is NEW and general, no build diary). When "Newest" passes ~12 bullets, fold them into the sections below and move the detail to the archive.
 
 ## Newest
+- 2026-12-24 esewa-dhoka (Nepali rant, 48.2 s, 6 places; user: "the video should relay frustration mainly"): escalate one visible thing per failure. Here his skin reddens in steps (`OUT_GJ.n0..n5`), plus an anger vein and steam, a bigger "डाउन!" stamp and a score that climbs a step.
+- esewa-dhoka: the user chose a green UI with a plain "e" badge for a brand joke (this overrode the brief's "no logo"). Keep it generic: no copied artwork or app screens, a fake QR, and nothing about lost money.
+- esewa-dhoka: check the first frames of every drive-in or walk-in: the taxi started off-screen and left ~8 near-empty frames. Start the subject partly in view.
+- esewa-dhoka: a kneeling person = the card sunk 0.42 m into the floor with knees drawn at the torso base; in bed = the card behind a blanket box. No new leg rig needed.
+- 2026-12-24 ganja-kanuni-2: a neighbour's raised hand or a guitar neck beside a face also reads as smoking in crowds; lower the hands and check crowd frames up close.
+- ganja-kanuni-2: get `post.json` blur ranges from the real camera speed (px/frame per shot, with `lo`/`hi`) instead of by hand, and render the frames in 3 parallel ranges (~1,450-1,530 frames in a few minutes).
 - 2026-12-23 ganja-kanuni v2 (Nepali debate, 47.6 s, 7 places; user: "liked v2 ... we work with the things from v2 now on"): the new standard, `example/ganja-kanuni/`. White-head inked cards in a lit 3D world; its README lists what to keep.
 - ganja-kanuni: what lifted v2 over v1: a 7 f push to a close-up on the key phrase of each talking shot and a pull back; people in every wide (an empty landscape reads unfinished); a long closing hold split into side move, close-up on the gasp, pull back.
 - ganja-kanuni: a whip that starts on a yaw of 26° opens on an almost empty view. Use about 13° so a person is in frame from the first frame, and check the first 3 frames of every whip in a strip.
