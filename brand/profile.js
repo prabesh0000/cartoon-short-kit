@@ -53,7 +53,7 @@ const BACK = {
 export const SETS = Object.fromEntries(Object.keys(BACK).map((k) => [k, 1]));
 const EDGE = { profile_orange: "#fff0cc", profile_blue: "#fff0cc", profile_yellow: "#fff8e6" };
 export const paint = (cv, name) => { const g = cv.getContext("2d"); cv.width = cv.height = N; g.clearRect(0, 0, N, N); if (BACK[name]) { BACK[name](g); grain(g); }
-  const p = pose({ yaw: 10, lean: -1, hd: { y: 6, p: 5, r: 3 }, f: { ...MOODS.wry, lidA: 0.24, lidB: 0.2, bA: -0.05, bB: 0.75, aB: 0.1, gx: -0.05, gy: 0.05, pu: 1.12, ms: 0.45, mk: 0.7, mw: 19 }, A: { x: -104, y: 200, b: 1 }, B: { x: 104, y: 200, b: -1 } });
+  const p = pose({ yaw: 10, lean: -1, hd: { y: 6, p: 5, r: 3 }, f: { ...MOODS.wry, lidA: 0.3, lidB: 0.27, bA: -0.05, bB: 0.75, aB: 0.1, gx: -0.05, gy: 0.05, pu: 1.12, ms: 0.45, mk: 0.7, mw: 19 }, A: { x: -104, y: 200, b: 1 }, B: { x: 104, y: 200, b: -1 } });
   const t = document.createElement("canvas"); t.width = t.height = N; draw(t.getContext("2d"), p, HX, HY + 458 * K, K, { light: [] });
   if (EDGE[name]) { const s = document.createElement("canvas"); s.width = s.height = N; const q = s.getContext("2d"); for (let i = 0; i < 32; i++) q.drawImage(t, C(i / 32 * 6.283) * 15, S(i / 32 * 6.283) * 15); q.globalCompositeOperation = "source-in"; q.fillStyle = EDGE[name]; q.fillRect(0, 0, N, N); g.drawImage(s, 0, 0); }
   g.drawImage(t, 0, 0); };

@@ -4,6 +4,8 @@ Distilled from 25+ reels. Full per-reel history is in `docs/lessons-archive.md` 
 **After each reel:** add 2-6 bullets under "Newest" (only what is NEW and general, no build diary). When "Newest" passes ~12 bullets, fold them into the sections below and move the detail to the archive.
 
 ## Newest
+- 2026-12-26 arms: the user said "the hands connection with body is not proper and fluid". Sleeves were square-ended tubes on top of the jacket. **A limb must share its fill with the body where it joins (no outline across the joint), sit under the collar and head, and bend in one curve.** Zoom in on the joints of 10+ poses before animating.
+- fluid arms: hands move on arcs round the shoulder, the arm stretches out while the elbow changes side, fingers blend between shapes, elbow and wrist lag 1-2 frames.
 - 2026-12-26 eyes: the user saw "glitches" in the blinks. Cause: a lid drawn as a patch that was swapped for another drawing when nearly shut. **Never switch drawings at a threshold; one shape must slide, grow or fade the whole way.** Step through every blink and head turn frame by frame before showing a clip.
 - acting: ready faces and moves live in the kit (`guides/character-animation.md`); extend them there instead of posing by hand inside a reel. Crazy cartoon expressions are wanted, on punchlines, with the camera close.
 - cards: a card is redrawn only when its `key` changes. Two shots with the same time in them kept the old face; put the whole pose in the key (`person()` does now).

@@ -35,6 +35,8 @@ In `story.js`: `const MOUTH = await (await fetch("./mouth.json")).json();`. Loud
 - Camera: a crazy face needs `mid` or `close`; at `wide` it is lost on a phone. Snap-zoom in on the hit.
 - Sound lands on the same frame: boing for eyes, thud for falls, one instrument hit per face change.
 - Eyes: lids slide to one closing line (`lidA`, `lidB`, `low`). Never swap in a different drawing for a blink, and keep both eyes alike in a close-up. Special eyes (heart, star, रु, spiral) change behind a blink; `mix()` does that by itself.
+- Arms: the shoulder grows out of the jacket, under the collar and the head; the elbow, wrist and fingers trail the hand (`follow()` does it), and hands swing between poses in arcs (`mix()` does it). Give a hand a position, never a path. `z` above 1.2 passes the forearm in front of the face (facepalm).
+- Eyelids rest at 0 (wide open) or from 0.27 up. Between them the lid is only a thin dash, fine in a blink, odd in a hold.
 - Hands stay below the chin or beside the head. A hand at the mouth can read as smoking, a single raised finger as rude.
 - Falls (`faint`, `slip`) need about 1.5 m of free floor: `faint` falls to screen right, `slip` to screen left. Start him on the other side and pull the camera back 0.4 m.
 - A new move goes into `manche_moves.js` (key poses in `K`, loops in `RAW`), so every later reel has it. Check it as a strip of 10 small frames before using it.
