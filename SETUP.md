@@ -4,32 +4,6 @@ You do this once. It takes about 30-45 minutes. After that, making a reel is: op
 
 ---
 
-## 0. What you end up with
-
-```
-~/Desktop/CuriousManche/
-└── cartoon-short-kit/                ← this repo. Always open Claude Code HERE.
-    ├── CLAUDE.md                     ← project memory: brand, your preferences, rules (Claude reads it every session)
-    ├── SETUP.md                      ← this guide
-    ├── PROMPTS.md                    ← what to type to Claude Code (copy-paste)
-    ├── LESSONS.md                    ← what every reel taught us (Claude reads it before each reel and adds to it after)
-    ├── README.md                     ← how the engine works
-    ├── .claude/
-    │   ├── settings.json             ← lets Claude run render/ffmpeg/python without asking every time
-    │   └── skills/make-reel/SKILL.md ← the full reel-making workflow (/make-reel)
-    ├── brand/                        ← profile photos + transparent Curious Manche
-    ├── engine/                       ← renderer, characters (manche.js = the Curious Manche), scene3d/sets/ = the 3D places
-    ├── tools/                        ← setup, timing, render, GPU check, mix, finish
-    ├── vendor/                       ← three.js + toon library (no internet needed)
-    ├── example/places/               ← one walk through six 3D places (new reels start here)
-    ├── example/yalambar/             ← the finished Yalambar reel, used as a reference
-    ├── inbox/                        ← YOU drop ElevenLabs voiceovers + script .txt here
-    └── reels/                        ← one folder per reel; the final MP4 is in reels/<name>/out/
-```
-`inbox/` and `reels/` stay on your Mac. They are git-ignored, so big files never go to GitHub.
-
----
-
 ## 1. Requirements
 - macOS 13 or newer. An Apple Silicon (M1/M2/M3/M4) Mac renders much faster.
 - A few GB of free disk space. Each reel's frames take a few hundred MB, and you can delete `frames/` after export.
@@ -89,8 +63,6 @@ If you see `command not found: claude`, run `source ~/.zshrc` or open a new wind
 
 ## 3. Get the kit
 
-1. On GitHub, open **github.com/prabesh0000/cartoon-short-kit/pull/1** and press **Merge pull request** → **Confirm merge**. That puts all these files on `main`.
-2. In Terminal:
 ```bash
 mkdir -p ~/Desktop/CuriousManche && cd ~/Desktop/CuriousManche
 git clone https://github.com/prabesh0000/cartoon-short-kit
@@ -114,12 +86,12 @@ Now paste this whole message into Claude Code:
 ```
 Setup check. Please:
 1. Confirm node (>=22.6), ffmpeg, python3 with numpy/scipy/pillow/matplotlib, and playwright chromium are installed.
-2. Run: bash tools/setup.sh reels/test
+2. Run bash tools/get_sounds.sh, then bash tools/setup_reel.sh reels/test
 3. Inside reels/test run node gpucheck.mjs and tell me which GL mode uses my GPU.
-4. Render 3 test stills with that mode (node render.mjs stills/t "0,60,120"), report seconds per frame, and open the contact sheet.
+4. Render 6 test stills with that mode (node render.mjs stills/t "20,60,100,140,180,280"), report seconds per frame, and open the contact sheet.
 5. If anything fails, fix it and explain in one line.
 ```
-**A good result:** `GL=gpu` reports your Apple GPU (e.g. "Apple M2"), and frames render much faster than on Claude's cloud workspace (about 2-3 s per frame there).
+**A good result:** `GL=gpu` reports your Apple GPU (e.g. "Apple M2"), and frames render much faster than on Claude's cloud workspace (2-5 s per frame there).
 If the GPU mode fails, Claude falls back to `GL=swiftshader`. It still works, just slower.
 
 Afterwards you can delete the test: `rm -rf reels/test`.
@@ -145,6 +117,7 @@ Afterwards you can delete the test: `rm -rf reels/test`.
 ---
 
 ## 6. Keep things in sync
+- **Already set up?** `git pull` in the kit folder brings every update.
 - **CLAUDE.md** = what Claude should always know (brand, preferences). Edit it yourself any time, in plain English.
 - **LESSONS.md** = Claude adds an entry after every reel.
 - **Chat on claude.ai** (ideas, research, branding) and **Claude Code on your Mac** (building reels) don't share memory automatically. When you decide something in chat (a new rule or a new brand colour), add a line to CLAUDE.md, or ask Claude Code to.
@@ -159,7 +132,6 @@ Afterwards you can delete the test: `rm -rf reels/test`.
 | `node` too old | `brew upgrade node` |
 | `pip` says "externally managed" | Use the exact pip command from step 2 (it includes `--break-system-packages`) |
 | Playwright can't find a browser | `npx playwright install chromium` |
-| `tools/setup.sh` stops with no message, or says "toonbase.js empty" | Fixed in the kit: Node 26 dropped the `transform` option for type stripping, and the script now falls back to `strip`. Run `git pull` to get the fix |
 | Renders are slow | Ask Claude: "run the GPU check and switch to the fastest GL mode" |
 | The render stopped (Mac slept) | Ask Claude: "resume the render". It continues from the last frame (`RESUME=1`) |
 | Claude asks permission for every command | Make sure you trusted the folder; type `/permissions` to see the rules |

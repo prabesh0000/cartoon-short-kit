@@ -2,7 +2,7 @@
 
 Approved by Mr. P on 2026-12-26 ("Ok this one is nice"). The lane, light, reflections and motion effects were approved the day before ("perfect").
 It is an 8.1 s gag with no voice: he strolls in, a flower pot just misses him, he jumps, looks at us, shrugs, leans out of the way of the second pot, and runs from the third.
-Use it for **how he looks, how he moves and the sound**. The lane is only one place: other reels use other places (`guides/scenes.md`). `example/ganja-kanuni/` stays the model for a full talking reel: several places, debate camera, hook cards, text.
+Use it for **how he looks, how he moves and the sound**. The lane is only one place: other reels use other places (`guides/scenes.md`). 
 
 ## Run this clip
 ```
@@ -55,7 +55,3 @@ Speed: about 8.4 s a frame at full size on Claude's cloud computer (no graphics 
 - Recorded instruments and effects only (`tools/recorded.py`). The score follows the story: a lazy pizzicato strut on his footsteps, cut dead by the smash, a tremble, near silence before the look, two dry notes on the shrug, a scramble when he runs.
 - Whooshes line up by their peak (`sync=peak(x)`), so the loudest moment lands on the frame.
 - **Credit** when the effects are used: `Sound effects: Oculus Audio Pack 01 by Oculus VR, LLC, CC BY 4.0 (edited)`.
-
-## Not done yet
-- No reel with a real voiceover has been made on this engine yet. Lip movement exists (`tools/mouth.py` + `say()`, `guides/character-animation.md`) and was checked with a test voice only.
-- One character. No supporting cast, no outfits.

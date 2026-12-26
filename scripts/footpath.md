@@ -1,7 +1,7 @@
 # "फुटपाथ हिँड्न कि लड्न?" (The footpath you can't walk on): Nepali comedy rant, Instagram/TikTok/Facebook
 
-Status: **script final (locked 2026-12-24)**, voiceover next (ElevenLabs v3, tagged take below), saved as `inbox/footpath.mp3`. Slug: `footpath`. Length: about 45-48 s at speed 1.2 (estimate; the real file rules).
-Platform + style: **Instagram + TikTok (Nepali)**, Facebook reuses it. Comedy style, Format A rant (`guides/comedy-style.md` §14), first person. On-screen text Nepali, style A. Build with `tools/setup_reel.sh` (staging: `example/ganja-kanuni/`).
+Status: **script final (locked 2026-12-24)**, voiceover recorded (2026-12-26), save it as `inbox/footpath.mp3`. Slug: `footpath`. Length: about 45-48 s at speed 1.2 (estimate; the real file rules).
+Platform + style: **Instagram + TikTok (Nepali)**, Facebook reuses it. Comedy style, Format A rant (`guides/comedy-style.md` §5), first person. On-screen text Nepali, style A. Build with `tools/setup_reel.sh` (staging: `example/ganja-kanuni/`).
 Emotion: fed-up (hook) → squeezed → shocked (the hole) → hopeful, then let down (parking) → chased → scolded → exasperated → playful CTA.
 Twist: a biker rides on the footpath and wants him out of the way; another shouts at him on the road to use the footpath. Nowhere is left, so "उडेर जाऊँ?". Loop: "के तिम्रो घरतिर फुटपाथ छ?" runs back into the hook.
 
@@ -10,7 +10,7 @@ Twist: a biker rides on the footpath and wants him out of the way; another shout
 - Roast the blocked, broken path, not poor street vendors: goods spill out of **shop doors** onto the footpath.
 - The hole is comic: nobody is hurt, no blood; the two people inside are calm and bored.
 - No real place, shop sign, number plate, municipality or contractor. No claim about accident numbers.
-- Bikers are ordinary bean-heads in helmets, cheeky and not villains.
+- Bikers are ordinary inked people in helmets, cheeky and not villains.
 - Fast and energetic, no dead air over 0.15 s.
 
 ## Hook layers (0:00)
@@ -26,7 +26,7 @@ Twist: a biker rides on the footpath and wants him out of the way; another shout
 4. नेपालमा हेलमेट बाइक चलाउनेलाई होइन, फुटपाथमा हिँड्नेलाई चाहिन्छ!
 5. नेपालमा फुटपाथमा सबै थोक भेटिन्छ, हिँड्ने ठाउँ मात्र भेटिँदैन!
 
-## Comedy check (§11)
+## Comedy check
 - Beats: pun question → narrow and half covered by shops → network simile → hole with people already in it → good stretch is a bike park → "साइड!" on the footpath → "फुटपाथमा हिँड् न!" on the road → "उडेर जाऊँ?" → one yes/no question.
 - User's own points: too narrow, cut off or missing, caved-in holes that people fall into, shops covering half, bikes parked and ridden on it, pedestrians on the road, the closing question.
 

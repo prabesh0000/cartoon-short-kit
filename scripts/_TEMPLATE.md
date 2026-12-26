@@ -18,7 +18,7 @@ Emotion: <one emotion, start → end>. Twist: <one line>. Loop ending: <yes/no, 
 1. <chosen, with the reason>
 2-5. <alternatives>
 
-## Comedy check (§11 of `guides/comedy-style.md`; Instagram/TikTok/Facebook)
+## Comedy check (`guides/comedy-style.md` §8; Instagram/TikTok/Facebook)
 - Format: <A/B> · beats: <label / image / number / twist per line> · callback: <hook word that returns> · CTA: <one comment question>
 
 ## Narration (record exactly this)

@@ -6,7 +6,7 @@ Emotion: shock (the scores) → a flicker of hope (beat UAE, bowlers held Pakist
 Loop ending: no. End on the comment question.
 
 ## Rules for this reel
-- **No real faces or caricatures.** Players are generic bean-heads in Nepal blue (red trim) and in neutral opponent colours (India A light blue, Pakistan A green), no names or numbers on shirts, no team or sponsor logos, no ACC/ICC marks. Real names are only spoken.
+- **No real faces or caricatures.** Players are generic inked people in Nepal blue (red trim) and in neutral opponent colours (India A light blue, Pakistan A green), no names or numbers on shirts, no team or sponsor logos, no ACC/ICC marks. Real names are only spoken.
 - **No mocking.** The fan is frustrated, not insulting; nobody is laughed at. The bowlers get a real celebration on the 168 line.
 - **No flags waved, nothing political**; national colours on kits only.
 - Scores on screen must match exactly: India A 332/9, Nepal 26 all out (11.3 ov); Pakistan A 168 all out (42 ov), Nepal 72 all out (17.3 ov); Pakistan A won by 96 runs; India A won by 306 runs.

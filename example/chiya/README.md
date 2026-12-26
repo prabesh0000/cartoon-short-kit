@@ -1,6 +1,6 @@
 # Reference-style rebuild: "चिया र सुट्टा किन परफेक्ट लाग्छ?" (2026-11-29)
 
-Nepali Instagram/Facebook fact reel, 58.9 s, rebuilt after studying the three reference shorts (`guides/reference-study.md`).
+Nepali Instagram/Facebook fact reel, 58.9 s, rebuilt after studying the three reference shorts.
 Brief: `scripts/done/chiya.md`. The user's notes during the rebuild are in `LESSONS.md` (2026-11-29 chiya entries).
 
 ## What it adds over `example/meat-shower/` (use these pieces in new reels)

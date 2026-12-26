@@ -4,6 +4,8 @@
     "defaultMode": "acceptEdits",
     "allow": [
       "Bash(bash tools/setup.sh *)",
+      "Bash(bash tools/setup_reel.sh *)",
+      "Bash(bash tools/get_sounds.sh)",
       "Bash(bash finish.sh *)",
       "Bash(node *)",
       "Bash(npx playwright *)",
