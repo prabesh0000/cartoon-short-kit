@@ -81,7 +81,9 @@ const card = (s) => {
   let L = layers.get(s.id); const res = (s.res ?? 1) * Math.min(1, K * 1.4), cw = Math.round(s.design[0] * res), ch = Math.round(s.design[1] * res);
   if (!L) { const c = document.createElement("canvas"), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: t, transparent: false, alphaTest: 0.5, alphaToCoverage: true, side: THREE.DoubleSide, fog: true }));
-    m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: 0.5 }); m.frustumCulled = false; scene.add(m); L = { c, t, m, key: "" }; layers.set(s.id, L); }
+    m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: 0.5 }); m.frustumCulled = false; scene.add(m);
+    // depth-only twin for soft cards: the solid part keeps his depth, the see-through edge keeps the background's, so the lens blur does not tear it
+    const d = new THREE.Mesh(m.geometry, new THREE.MeshBasicMaterial({ map: t, alphaTest: 0.5, colorWrite: false, transparent: true, side: THREE.DoubleSide })); d.frustumCulled = false; d.renderOrder = 1; /* after the world, before the card */ d.visible = false; m.add(d); L = { c, t, m, d, key: "" }; layers.set(s.id, L); }
   if (L.c.width !== cw || L.c.height !== ch) { L.c.width = cw; L.c.height = ch; L.t.dispose(); L.key = ""; }
   const key = s.key ?? Math.random(); if (key !== L.key) { const g = L.c.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cw, ch); g.scale(res, res); s.draw(g, res); L.t.needsUpdate = true; L.key = key; }
   const m = L.m, u = s.h / s.design[1]; m.visible = true; m.castShadow = !!s.shadow; const w = s.design[0] * u;
@@ -89,7 +91,7 @@ const card = (s) => {
   const cy = s.h / 2 - (s.design[1] - s.sole) * u; const p = homo.set(s.pos[0], s.pos[1] + cy, s.pos[2]); let k = 1;
   if (s.toward) { const d = p.distanceTo(cam.position); k = (d - s.toward) / d; p.lerpVectors(cam.position, p, k); }
   m.position.copy(p); m.scale.set(w * k, s.h * k, 1); m.rotation.set(0, yaw, s.rot ?? 0); m.material.color.set(s.tint ?? 0xffffff); m.userData.noRefl = !!s.noRefl;
-  if (m.material.transparent !== !!s.soft) { m.material.transparent = !!s.soft; m.material.alphaToCoverage = !s.soft; m.material.alphaTest = s.soft ? 0.06 : 0.5; m.material.needsUpdate = true; } // soft: motion-blurred drawing
+  if (m.material.transparent !== !!s.soft) { m.material.transparent = !!s.soft; m.material.alphaToCoverage = !s.soft; m.material.alphaTest = s.soft ? 0.004 : 0.5; m.material.depthWrite = !s.soft; m.material.needsUpdate = true; } L.d.visible = !!s.soft; m.renderOrder = s.soft ? 2 : 0; // soft: motion-blurred drawing
 };
 window.cardWorld = (s, x, y) => { const u = s.h / s.design[1], yaw = Math.atan2(cam.position.x - s.pos[0], cam.position.z - s.pos[2]), dx = (x - s.design[0] / 2) * u; return [s.pos[0] + Math.cos(yaw) * dx, s.pos[1] + (s.sole - y) * u, s.pos[2] - Math.sin(yaw) * dx]; };
 

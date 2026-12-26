@@ -8,7 +8,7 @@ Distilled from 25+ reels. Full per-reel history is in `docs/lessons-archive.md` 
 - new character: copy how a reference *moves* before how it looks. Step through it frame by frame first: in the approved clip poses change in 3-8 frames, hold for 10-20, and fast frames are smeared.
 - new character: parts that move at slightly different times (head +0.05 s, hands -0.04 s, hair from speed) did more for "natural" than extra drawing detail.
 - new character: draw the head as a ball with face parts placed by longitude and latitude. One drawing turns the full 360 degrees and never needs a separate side or back view. Hide the far eye once it faces less than 0.3 toward us, or a sliver pokes out of the outline.
-- new character: averaging poses for blur makes see-through edges. The card needs `soft: true` on those frames (transparent, low alpha test) or the blur is cut to a hard edge.
+- new character: averaging poses for blur makes see-through edges. The card needs `soft: true` on those frames. `main.js` then draws it after the world with a depth-only twin; without the twin the lens blur tears the edges, and drawing the twin before the world leaves a pale halo.
 - 3D lane: inked people with **real 3D props** read as one world; flat drawn pots looked pasted on. Loose particles need a minimum distance from the lens (2.2 m).
 - recorded sound: raw clay, glass and punch hits together peaked 6 dB over full scale at -14 LUFS. Leave the levels, let `finish.sh` limit, and check the peak in the finished MP4, not in the mix.
 - 2026-12-24 license-card (Nepali rant, 40 s, 7 places; the user picked all four proposed ideas and asked for new ones on every reel): propose 3-4 concrete ideas tied to script lines before building.

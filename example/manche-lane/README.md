@@ -10,7 +10,10 @@ bash tools/get_sounds.sh                 # once per computer: recorded instrumen
 bash tools/setup_lane.sh reels/<slug> && cd reels/<slug>
 node render.mjs stills/a "20,75,130,170,190,215" && python3 sheet.py stills/a stills/a.jpg
 HASH="?k=0.4" node render.mjs stills/lo "0-242" 3      # small, fast motion preview: always do this before the full render
+node render.mjs frames "0-242" && python3 framediff.py frames --planned "50-72,88-92,109-119,150-158,172-185,200-237"
+python3 audio.py && cp mix.wav mix_raw.wav && bash finish.sh "Three Pots"      # no voice in this clip, so no mix.py
 ```
+His fast poses count as "spikes" in `framediff.py`: list them under `--planned` and look at every spike that is left.
 Then rewrite `web/move.js` (acting), `web/story.js` (camera, cards), `web/props.js` (props) and `audio.py` (cues). All the kit's tools work on it: `render.mjs`, `framediff.py`, `mix.py`, `finish.sh`, and the text layer through `protectRects` (his face is protected already).
 Speed: about 8.4 s a frame at full size on Claude's cloud computer (no graphics card). Not yet timed on the Mac.
 
