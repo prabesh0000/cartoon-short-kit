@@ -19,7 +19,7 @@ Emotion: <one emotion, start → end>. Twist: <one line>. Loop ending: <yes/no, 
 2-5. <alternatives>
 
 ## Comedy check (`guides/comedy-style.md` §8; Instagram/TikTok/Facebook)
-- Format: <A/B> · beats: <label / image / number / twist per line> · callback: <hook word that returns> · CTA: <one comment question>
+- Format: <A/B> · beats: <label / image / number / twist per line> · callback: <hook word that returns> · Goodbye word: <अर्को ____मा> · CTA: <one comment question; Nepali: in the pinned comment>
 
 ## Narration (record exactly this)
 ```
@@ -42,15 +42,16 @@ Recording: <delivery, tricky words, pauses, how the last word should sound>
 - Light arc: <light per beat, e.g. day → golden → night-blue → morning>
 - Text: style A from `guides/caption-style.md` (accent word for each overlay listed under Hook layers); inside the safe area.
 - Captions: <English: word-by-word captions, no hook overlay (default) / Nepali: style A key-phrase overlays only (default)>
-- Ending: <outro or loop: last frame matches frame 0>
+- Ending: <Nepali: flat stare + goodbye / English: outro or loop, last frame matches frame 0>
 - Cover frame: <which frame + cover text>
+- Cover and ending text: <material, colour and movement of the big word, taken from this scene>
 
 ## Sound
 <palette fitting this reel's theme; SFX soft (-12 dB, peaks ≤ 0.4x voice)>
 
 ## Reach pack (for the user to post)
 - Caption: <English, hook in the first 125 characters>
-- Hashtags (5): <...>
+- Hashtags (5): <#CuriousManche + 4>
 - Pinned comment: <...>
 - Poll / Story sticker: <...>
 - Platform notes: <TikTok / Instagram / YouTube / Facebook specifics>

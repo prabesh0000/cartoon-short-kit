@@ -1,6 +1,6 @@
 ---
 name: make-reel
-description: Make a vertical animated reel for The Curious Manche (stories, legends, history, trending news, facts) with this repo's cartoon-short-kit. It goes from 10 ideas, to a script, to the user's ElevenLabs voiceover, to a finished 1080x1920 MP4 with a cinematic score and SFX. Use for "make a reel", "reel ideas", "new short", or a voiceover dropped in inbox/.
+description: Make a vertical animated reel for Curious Manche (Nepali comedy about daily life and new issues; English fact videos for YouTube) with this repo's cartoon-short-kit. It goes from 10 ideas, to a script, to the user's ElevenLabs voiceover, to a finished 1080x1920 MP4 with a cinematic score and SFX. Use for "make a reel", "reel ideas", "new short", or a voiceover dropped in inbox/.
 ---
 
 # make-reel: idea → script → voiceover → finished MP4
@@ -16,13 +16,13 @@ Folders: `inbox/` voiceovers · `scripts/<slug>.md` briefs · `reels/<slug>/` on
 - Neither: ask once, "Where are you starting from?" (ideas and a script / a script / a voiceover). Length 30-60 s by the story.
 
 ## Stage 2: 10 ideas
-Exactly 10, numbered, mixed across themes and countries, or on the theme he names. Each: **title** · **hook line** in Nepali (a paradox stated as fact) · **twist** in one line · **why it animates well** (2-3 big visual moments) · **length** · **true / disputed / legend / news (date) / everyday Nepal**. Check every fact by web search first; for news, this week's sources. Mark the top 3.
+Exactly 10, numbered, for Nepali reels from daily Nepali life and this week's everyday issues (topic list in `CLAUDE.md`), or on the theme he names. English YouTube ideas: mixed themes and countries. Each: **title** · **hook line** in Nepali (a paradox stated as fact) · **twist** in one line · **why it animates well** (2-3 big visual moments) · **length** · **true / disputed / legend / news (date) / everyday Nepal**. Check every fact by web search first; for news, this week's sources. Mark the top 3.
 
 ## Stage 3: Script
 Load `storytelling-hooks` first. Nepali reels: `guides/comedy-style.md` (one format, the core beat 4-5 times, the §8 check before locking). English: storytelling style.
 1. **5 hook options**, each with its levers named; score them, recommend one with the reason.
 2. **Three hook layers** for 0:00: first frame (works on mute, becomes frame 0) · spoken line · overlay of 2-5 words with the other half of the gap.
-3. **Order:** hook → setup in 1-2 lines → turn ("तर…") → twist → bookend with one comment question. One story with linking words, present tense, concrete details, never invented facts, quotes or people.
+3. **Order:** hook → setup in 1-2 lines → turn ("तर…") → twist → Nepali: flat stare and his goodbye, the question in the pinned comment; English: bookend with one comment question. One story with linking words, present tense, concrete details, never invented facts, quotes or people.
 4. **Beat overlays:** 2-4 words at the turn and the twist.
 
 Reply with the hook options and your pick, the hook layers, the script in a copyable block, word count and length, a table of places and shots, and recording tips. Save the brief to `scripts/<slug>.md` from `scripts/_TEMPLATE.md`.

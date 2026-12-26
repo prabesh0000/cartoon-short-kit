@@ -3,7 +3,7 @@
 Status: **script final (locked 2026-12-24)**, voiceover recorded (2026-12-26), save it as `inbox/footpath.mp3`. Slug: `footpath`. Length: about 45-48 s at speed 1.2 (estimate; the real file rules).
 Platform + style: **Instagram + TikTok (Nepali)**, Facebook reuses it. Comedy style, Format A rant (`guides/comedy-style.md` §5), first person. On-screen text Nepali, style A. Build with `tools/setup_reel.sh` (staging: `example/ganja-kanuni/`).
 Emotion: fed-up (hook) → squeezed → shocked (the hole) → hopeful, then let down (parking) → chased → scolded → exasperated → playful CTA.
-Twist: a biker rides on the footpath and wants him out of the way; another shouts at him on the road to use the footpath. Nowhere is left, so "उडेर जाऊँ?". Loop: "के तिम्रो घरतिर फुटपाथ छ?" runs back into the hook.
+Twist: a biker rides on the footpath and wants him out of the way; another shouts at him on the road to use the footpath. Nowhere is left, so "उडेर जाऊँ?". Ending: after "के तिम्रो घरतिर फुटपाथ छ?" he drops back to the hole and says the goodbye (added 2026-12-26, see "Goodbye").
 
 ## Rules for this reel
 - "लड्न" is a pun: to fall and to fight. He really falls (line 3) and is shouted at (lines 5-6); never show an actual fight.
@@ -41,6 +41,12 @@ Twist: a biker rides on the footpath and wants him out of the way; another shout
 [exasperated, fast] फुटपाथमा जाऊँ, बाइकले लखेट्छ! सडकमा जाऊँ, बाइकले गाली गर्छ! [laughs, sarcastic] अब के गरौँ, उडेर जाऊँ?
 [energetic, playful] के तिम्रो घरतिर फुटपाथ छ? कमेन्टमा लेखा!
 ```
+**Goodbye (added 2026-12-26, after the voiceover was recorded):**
+```
+[energetic, playful] म Curious Manche, अर्को खाल्टोमा भेटौँला!
+```
+Record it as one extra line, same voice and speed, saved as `inbox/footpath-goodbye.mp3`, and place it about 0.3 s after the last line. The first recording is not touched. If the file is missing, ask him before building the ending.
+
 Recording: Eleven v3, stability Creative, speed 1.2, line by line, gaps ~0.1 s. A tiny beat before "लड्न?" and after "ड्याम्म!". Two different biker voices. Strip tags before timing; if the take differs, time to what was said.
 
 ## Places (`guides/scenes.md`)
@@ -67,25 +73,27 @@ The people here (riders, card players) need the supporting-cast look: ask Mr. P 
 | 5 | MS | Squeezing between bikes; a rider comes down the footpath, horn blasting him flat against the wall | Push from behind, horn shake |
 | 6 | MCU → WS | Steps onto the road; second rider leans in and points at the footpath | Carried step down, whip to the rider |
 | 7 | WS split | Footpath full of bikes, road full of people; he looks left, right, then up | Fast pans on each half, tilt to the sky |
-| 8 | MCU = frame 0 | Flapping two shoe-box lids as wings, he lifts off for a second and drops towards the same hole | Match frame 0 (loop) |
+| 8 | MCU = frame 0 | Flapping two shoe-box lids as wings, he lifts off for a second and drops into the same hole | Match frame 0 |
+| Goodbye | MCU | Only his head above the edge of the hole, flat stare; the two behind him hold up a third cup of tea | Small creep, then still; the ending text lands on "खाल्टोमा" |
 
 ## Editing specifics
 - New framing every 1.5-2 s; nothing still for 0.4 s; at least 3 carried transitions. Punchline images 0-3 frames before the word.
 - Running gags: a cat strolls through every obstacle untouched; the two in the hole reappear at the end with a third cup of tea ready.
 - Text: style A, inside the safe area; faces, the hole and signal bars `protect: true`.
 - Cover frame: him mid-fall with the two looking up, cover text `हिँड्न कि लड्न?`
+- Cover and ending text (`guides/caption-style.md`): the big word is cracked footpath concrete with a piece broken off. Cover: **लड्न?** big. Ending: `अर्को` **`खाल्टोमा`** `भेटौँला!`
 
 ## Sound
 Light, sneaky plucked groove with street ambience; it stops dead on the fall and under "उडेर जाऊँ?". SFX: signal drop beep, slab crack, comic thud, two different horns (motif), flutter. Soft: -12 dB, peaks ≤ 0.4x voice; keep the horns well under the narration.
 
 ## Reach pack (for the user to post)
 - Caption: "Bikes on the footpath. People on the road. And a hole with two guys already in it. 🕳️🚶 Is there a footpath near your home?"
-- Hashtags (5): #Nepal #NepaliComedy #Kathmandu #TheCuriousManche #Relatable
+- Hashtags (5): #Nepal #NepaliComedy #Kathmandu #CuriousManche #Relatable
 - Pinned comment: "कहाँको फुटपाथ सबैभन्दा खत्तम छ? ठाउँको नाम लेख 👇"
 - Poll: "तिम्रो घरतिर फुटपाथ? A) छ B) नेटवर्क जस्तै"
 
 ## QA before posting
-- [ ] No real place, brand or number plate  - [ ] Goods come from shops, not street vendors  - [ ] The fall is painless and funny  - [ ] Horns do not cover words  - [ ] Text inside the safe area  - [ ] Last frame loops into frame 0
+- [ ] No real place, brand or number plate  - [ ] Goods come from shops, not street vendors  - [ ] The fall is painless and funny  - [ ] Horns do not cover words  - [ ] Text inside the safe area  - [ ] The goodbye is in, with its text on the word
 
 ## Sources
 - None needed: everyday observation comedy with no figures or named places.

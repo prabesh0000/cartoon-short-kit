@@ -7,6 +7,8 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 
 ## What the user decided (the latest instruction always wins; flag a conflict once)
 - **Character:** the Curious Manche in `engine/manche.js`: natural skin, messy dark hair, green jacket. No dhaka topi, no white face, no gimmicks. Crazy cartoon faces are wanted, on the punchlines.
+- **He is the funny narrator** of daily life and new issues, and need not be in every scene. Openings, goodbye and stopped topics: `guides/comedy-style.md` §0, `CLAUDE.md` (2026-12-26).
+- **Cover and ending text looks like the scene it is in**, never one fixed style (`guides/caption-style.md`).
 - **Places change with the script**, inside a reel and from reel to reel. One approved set is not a house style.
 - **People are inked 2D cards, everything else is real 3D.** 3D mesh people were "really bad"; flat drawn props look pasted on.
 - **Movement decides whether a drawing works.** Show one character moving in the real scene, not a sheet of options.
