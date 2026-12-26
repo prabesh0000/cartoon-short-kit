@@ -1,4 +1,5 @@
 # Reference study (2026-11-29): what the three reference shorts do that our reels don't
+**2026-12-26:** the pace, camera, sets and sound notes below still hold. The character notes (pure white heads, black stick limbs) are replaced by `example/manche-lane/README.md`.
 
 Source files: `../references/` (The Ancient Jar That Warned an Empire 64.9 s, Why Astronauts Can't Flush in Space 61.3 s,
 Why Samurai Feared The Flying Thunder 59.1 s). Measured frame by frame (1 fps sheets, 8 fps motion strips, full-res stills),

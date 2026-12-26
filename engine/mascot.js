@@ -1,3 +1,4 @@
+// RETIRED 2026-12-26: the old dhaka-topi mascot, kept only so older reels still render. The channel character is engine/manche.js.
 // ================= "The Curious Manche" channel mascot (profile photo + intro host). Needs tools/patch_toon.py hooks. Draw with drawManche(p, {outfit:{jacket}, topi}); drawQ(p,x,y,size,col) = toon question mark. =================
 // ================= "The Curious Manche" mascot =================
 export const MANCHE = { jacket: "#24408E", pants: "#2b2b38", boots: "#3a2a22", skin: "#F0C49C", hat: null, hair: "#1f1816" };

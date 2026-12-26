@@ -8,3 +8,5 @@ reels/*
 .claude/settings.local.json
 .DS_Store
 node_modules/
+# recorded sound library (tools/get_sounds.sh)
+sounds/

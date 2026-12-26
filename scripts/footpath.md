@@ -1,7 +1,7 @@
 # "फुटपाथ हिँड्न कि लड्न?" (The footpath you can't walk on): Nepali comedy rant, Instagram/TikTok/Facebook
 
 Status: **script final (locked 2026-12-24)**, voiceover next (ElevenLabs v3, tagged take below), saved as `inbox/footpath.mp3`. Slug: `footpath`. Length: about 45-48 s at speed 1.2 (estimate; the real file rules).
-Platform + style: **Instagram + TikTok (Nepali)**, Facebook reuses it. Comedy style, Format A rant (`guides/comedy-style.md` §14), first person. On-screen text Nepali, style A. Build from the standard, `example/ganja-kanuni/`.
+Platform + style: **Instagram + TikTok (Nepali)**, Facebook reuses it. Comedy style, Format A rant (`guides/comedy-style.md` §14), first person. On-screen text Nepali, style A. Build from the standard, `example/manche-lane/` (staging: `example/ganja-kanuni/`).
 Emotion: fed-up (hook) → squeezed → shocked (the hole) → hopeful, then let down (parking) → chased → scolded → exasperated → playful CTA.
 Twist: a biker rides on the footpath and wants him out of the way; another shouts at him on the road to use the footpath. Nowhere is left, so "उडेर जाऊँ?". Loop: "के तिम्रो घरतिर फुटपाथ छ?" runs back into the hook.
 
@@ -14,7 +14,7 @@ Twist: a biker rides on the footpath and wants him out of the way; another shout
 - Fast and energetic, no dead air over 0.15 s.
 
 ## Hook layers (0:00)
-- **First frame:** the narrator (Curious Manche mascot, dhaka topi) tipping over the edge of a big hole where the footpath has caved in, arms windmilling, while two people inside look up and shift over to make room. Works on mute.
+- **First frame:** the narrator (the new Curious Manche, `engine/manche.js`) tipping over the edge of a big hole where the footpath has caved in, arms windmilling, while two people inside look up and shift over to make room. Works on mute.
 - **Spoken line:** line 1.
 - **Overlay:** `फुटपाथ: No Service` (accent: No Service), with signal bars at zero.
 - **Beat overlays:** none needed; signs and props carry the rest.

@@ -4,6 +4,13 @@ Distilled from 25+ reels. Full per-reel history is in `docs/lessons-archive.md` 
 **After each reel:** add 2-6 bullets under "Newest" (only what is NEW and general, no build diary). When "Newest" passes ~12 bullets, fold them into the sections below and move the detail to the archive.
 
 ## Newest
+- 2026-12-26 new character (approved after a topi caricature, a smooth shiny style, gimmick ideas and six ink variants were turned down): **the drawing style is judged before the details, and movement decides it.** Show one character moving in the real scene, not a sheet of options. Standard: `example/manche-lane/`.
+- new character: copy how a reference *moves* before how it looks. Step through it frame by frame first: in the approved clip poses change in 3-8 frames, hold for 10-20, and fast frames are smeared.
+- new character: parts that move at slightly different times (head +0.05 s, hands -0.04 s, hair from speed) did more for "natural" than extra drawing detail.
+- new character: draw the head as a ball with face parts placed by longitude and latitude. One drawing turns the full 360 degrees and never needs a separate side or back view. Hide the far eye once it faces less than 0.3 toward us, or a sliver pokes out of the outline.
+- new character: averaging poses for blur makes see-through edges. The card needs `soft: true` on those frames (transparent, low alpha test) or the blur is cut to a hard edge.
+- 3D lane: inked people with **real 3D props** read as one world; flat drawn pots looked pasted on. Loose particles need a minimum distance from the lens (2.2 m).
+- recorded sound: raw clay, glass and punch hits together peaked 6 dB over full scale at -14 LUFS. Leave the levels, let `finish.sh` limit, and check the peak in the finished MP4, not in the mix.
 - 2026-12-24 license-card (Nepali rant, 40 s, 7 places; the user picked all four proposed ideas and asked for new ones on every reel): propose 3-4 concrete ideas tied to script lines before building.
 - license-card, time-lapse in one shot: blend whole LIGHTS entries by key frames (`mixL`), sweep the sun azimuth so shadows wheel, and keep the environment map fixed (`env0` in the project's main.js) or every frame builds a new one. Age one thing per beat (beard, hair, bike rust, vines, receipt).
 - license-card, chase: drive camera, prop and runner from one position function (`CX(f)`); with post blur the runner stays sharp and the street streaks. Keep the opening whip yaw small (5 degrees) so he is in frame at once.
@@ -117,7 +124,9 @@ Distilled from 25+ reels. Full per-reel history is in `docs/lessons-archive.md` 
 - 2026-12-02 milk: in sfx_check, a cue under speech also counts the tail of the cue before it (a flock flutter under a whoosh); lower both. Hits on a spoken word ("both") at more than ~0.25 gain sit 10 dB over the voice in audit.py.
 
 ## User decisions (they override defaults; the latest instruction always wins, flag a conflict once)
-- Standard = `example/ganja-kanuni/` (v2, 2026-12-23) for look, camera, sets and sound; `example/meat-shower/` for English captions and loops. Length 30-60 s, set by the story. Music cinematic, never a happy loop; SFX soft; no dead air.
+- Standard = `example/manche-lane/` (2026-12-26) for the character, movement, 3D world, light and recorded sound; `example/ganja-kanuni/` (v2, 2026-12-23) for talking-reel staging, several places and text; `example/meat-shower/` for English captions and loops.
+- The Curious Manche is the new character in `engine/manche.js`: natural skin, no dhaka topi, no gimmicks. Any older rule here that says the narrator is a white-head or wears a topi is out of date. The look of the supporting cast is not decided: ask.
+- Music and effects are real recordings where the library has them, and the music changes with the story (2026-12-25). Backgrounds change from scene to scene. Length 30-60 s, set by the story. Music cinematic, never a happy loop; SFX soft; no dead air.
 - English (YouTube): word-by-word captions, no hook title overlay, frame 0 is pure action. Nepali: style A key-phrase overlays; the hook may be a designed title card shown after the first action beat.
 - The user has overridden the guides when asked (real organs drawn for lungs/brain, recognisable leader characters, an evil-playful girlfriend). Follow it. There is no sensitive-topics guide (removed 2026-11-26).
 - News on real people: every claim from 2+ sources, "आरोप छ" + "दोष प्रमाणित भएको छैन"; legends: never say false, confirm what science confirms, hedge the rest ("सम्भवतः"). Money: no buy/sell advice, "Not financial advice".

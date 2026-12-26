@@ -19,7 +19,7 @@ The long videos are a chain of standalone mini-bits, each 40-70 s, each with its
 
 ### Format B: Clueless narrator
 - The narrator is the butt of the joke. He gets confused, caught out or squeezed by the situation.
-- Warmer and safer than a pure roast. The Curious Manche mascot (raised eyebrow, clueless) suits this role: it is the one who asks the dumb-sounding question the audience is thinking.
+- Warmer and safer than a pure roast. The Curious Manche suits this role with a raised eyebrow and a clueless face: he asks the dumb-sounding question the audience is thinking.
 - Best for: Instagram and TikTok, and a calmer version for Facebook.
 
 ## 3. The core beat (repeat it 4-5 times per reel)
@@ -81,7 +81,7 @@ Rules:
 |---|---|
 | Myth or folk-saying reels | Format A. Flip the saying, quote the believer, literal-logic joke on the claim |
 | Trending news and info | Format A. Label the players, absurd image of the situation, numbers, personal twist |
-| Legends and lore | Format B. The mascot asks the "wait, what?" question; escalate with rule of three |
+| Legends and lore | Format B. The Curious Manche asks the "wait, what?" question; escalate with rule of three |
 | Money, prices and "should I buy or wait" | Format B. The narrator as the confused buyer; numbers do the comedy |
 | Daily Nepal problems (roads, water, gas, traffic, offices, network) | Format A, roasting the system or the habit. Open with the §14 rant line; rule of three on the repeat offenders; end on a literal-logic image and loop back to the hook |
 
@@ -125,7 +125,7 @@ Shows: hook names the subject, a number, a quoted voice, an absurd image, a twis
 
 ## 12. Comedy visual grammar (for Claude Code: how to animate these scripts)
 
-The script techniques above only land if the picture times them. Use this on top of `guides/editing-grammar.md` and `guides/reference-study.md` (pace, white-head characters, carried moves, dense sets still apply). Worked brief: `scripts/bus.md` (or `scripts/done/bus.md` once shipped); older comedy example: `example/leash-friend/`.
+The script techniques above only land if the picture times them. Use this on top of `guides/editing-grammar.md` and `guides/reference-study.md` (pace, the look of `example/manche-lane/`, carried moves, dense sets still apply). Worked brief: `scripts/bus.md` (or `scripts/done/bus.md` once shipped); older comedy example: `example/leash-friend/`.
 
 ### 12.1 Timing is the joke
 - **Punchline frame = the punchline word.** The gag image (the reveal, the reaction, the prop) appears 0-3 frames before its word, never earlier: an early picture spoils the line, a late one kills it. Mark every punchline word in PLAN.md with its frame.

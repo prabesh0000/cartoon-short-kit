@@ -18,9 +18,10 @@ You do this once. It takes about 30-45 minutes. After that, making a reel is: op
     │   ├── settings.json             ← lets Claude run render/ffmpeg/python without asking every time
     │   └── skills/make-reel/SKILL.md ← the full reel-making workflow (/make-reel)
     ├── brand/                        ← profile photos + transparent mascot
-    ├── engine/                       ← renderer, characters (nepal.js, mascot.js), textures, motion
+    ├── engine/                       ← renderer, characters (manche.js = the Curious Manche), textures, motion
     ├── tools/                        ← setup, timing, render, GPU check, mix, finish
     ├── vendor/                       ← three.js + toon library (no internet needed)
+    ├── example/manche-lane/          ← the current standard: new character + 3D lane (new reels start here)
     ├── example/yalambar/             ← the finished Yalambar reel, used as a reference
     ├── inbox/                        ← YOU drop ElevenLabs voiceovers + script .txt here
     └── reels/                        ← one folder per reel; the final MP4 is in reels/<name>/out/
@@ -63,6 +64,11 @@ python3 -m pip install --user --break-system-packages numpy scipy pillow matplot
 ```bash
 npm install -g playwright
 npx playwright install chromium
+```
+
+**Recorded music and effects** (once, about 470 MB, stays on your Mac; run it inside the kit folder after step 3):
+```bash
+bash tools/get_sounds.sh
 ```
 
 **Claude Code:**

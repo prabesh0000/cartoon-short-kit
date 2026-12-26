@@ -5,6 +5,7 @@ Platform + style: <Instagram/TikTok/Facebook = comedy style, Format A (roast) or
 Emotion: <one emotion, start → end>. Twist: <one line>. Loop ending: <yes/no, how>.
 
 ## Rules for this reel
+- Build from: `example/manche-lane/` (new Curious Manche + 3D world). Places: <list>. His outfit: <green jacket / other>. Who else appears: <list>.
 - <anything Claude Code must or must not do for this specific video>
 
 ## Hook layers (0:00)

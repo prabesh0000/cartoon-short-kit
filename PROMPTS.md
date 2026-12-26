@@ -52,6 +52,20 @@ Looks good, render it.
 Fix: shot 2 is too dark, and in shot 5 the character is cut off. Then render.
 ```
 
+## The new character and the 3D lane
+```
+Set up reels/test with tools/setup_lane.sh, render the "Three pots" clip and tell me the seconds per frame on this Mac.
+```
+```
+Show me the Curious Manche in [a shop / the traffic police stop / his bedroom] first: one still, then a small motion preview, before the full reel.
+```
+```
+Make an outfit for him for [story]: same head, hair and line, new clothes. Show a sheet with front, side, back and two moods.
+```
+```
+His move in shot [3] feels stiff. Fix the timing (snap, hold, follow-through) and show only that shot.
+```
+
 ## Changes after the render
 ```
 Make the music more intense in the second half, and add a bigger hit on the last word.
