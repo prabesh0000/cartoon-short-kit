@@ -39,10 +39,10 @@ TOTAL frames = round(duration x 30). English also: `python3 captions.py work/wor
 
 **4.2 Plan (`work/PLAN.md` before code).** One row per shot: frames, words, **place + light**, the props that prove the line, camera and transition, his move and face, other people, effects, sound. 3-7 places in a 30-60 s reel; list which sets exist and which must be built.
 
-**4.3 Build**
+**4.3 Build** (structure to copy: `example/license-card/web/`: `shots.js` = one row per shot with place, light, acting, people and props; `story.js` = camera; `props.js` = 3D objects)
 - **Places:** `SCENES` in `web/story.js`. Missing place: copy `sets/_blank.js`, build it in the kit's `engine/scene3d/sets/` and copy it into the reel.
 - **Props he touches or that get hit:** real 3D in `web/props.js`.
-- **People:** one card each in `cardsAt(f)` through `person()`. Moves from `manche_moves.js`, faces from `MOODS`, talking with `say(moves.talk(t), MOUTH, t)`. A new supporting person: ask him how they should look, then show a sheet.
+- **People:** one card each in `cardsAt(f)` through `person()`. Moves from `manche_moves.js`, faces from `MOODS`, talking with `say(moves.talk(t), MOUTH, t)`. Other people are in `engine/people.js`; for a new one ask him how they should look, then show a sheet. Anything in a hand is 3D and placed with `hold()`.
 - **Camera:** `camAt(f)`, always moving a little, snap zooms on the hits.
 - **Text:** `work/text.json` (`guides/caption-style.md`), `protect: true` on faces and hero props.
 

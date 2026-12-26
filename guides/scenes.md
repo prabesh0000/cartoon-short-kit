@@ -19,10 +19,12 @@ In `web/story.js`: `SCENES = [{ from: 0, to: 89, set: "road", look: "rainNight",
 | Set | What it is | Good for | Options |
 |---|---|---|---|
 | `road` | city street with footpath, shops, bikes, cables, traffic | footpath, traffic, bus, "हैन यो नेपालमा" rants | `hole`, `goods: false`, `parked: 0-8`, `traffic: false`, `broken: false` |
-| `office` | government counter, files, tube light, token board | licence, passport, tax, "भोलि आउनु" | `counters`, `token`, `note`, `note2` (Nepali text) |
+| `office` | government counter, files, tube light, token board | licence, passport, tax, "भोलि आउनु" | `counters`, `token`, `note`, `note2` (Nepali text), `glass: false` when somebody talks behind the counter |
 | `teashop` | roadside tea shop, tin roof, kettle, bulbs | gossip, friends, money, news | `name`, `menu` |
 | `bedroom` | his room: bed, laptop, posters, fairy lights | phone, sleep, exams, plans that fail | `wall`, `blanket`, `curtain` |
 | `village` | mud house, stone yard, pipal tree, terraces, snow mountains | village, festivals, legends, going home | `house`, `snow: false` |
+| `home` | in front of his house: blue door, letter box, tin canopy, compound wall; free wall above his head | waiting, post, neighbours, time passing | `wall`, `door`, `dry: true` |
+| `trial` | driving-test ground: painted figure eight, cones, striped gate with a board | licence, exams, "I passed" | `board` |
 | `lane` | old-town brick lane, flags, temple | legends, old Kathmandu, festivals | none; he stands at z = 3.6 |
 | `_blank` | plain coloured studio | explainers, giant objects, inside an idea | `color`, `floor` |
 

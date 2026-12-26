@@ -41,7 +41,7 @@ if (textOn) {
     const textJson = JSON.parse(fs.readFileSync(TEXT, 'utf8')), overlays = textJson.overlays || [], caps = textJson.captions || [];
     if (caps.length) await pg.evaluate(async () => { for (const f of ['800 84px "Avenir Next"', '800 84px "Helvetica Neue"']) { try { await document.fonts.load(f, 'Ag'); } catch (e) {} } });
     // re-plan when the text or the story (positions, protected cards) changes
-    const storyHash = ['story.js', 'main.js'].map((n) => path.join(root, n)).filter((p) => fs.existsSync(p)).map((p) => crypto.createHash('md5').update(fs.readFileSync(p)).digest('hex')).join('');
+    const storyHash = fs.readdirSync(root).filter((n) => n.endsWith('.js')).sort().map((n) => path.join(root, n)).map((p) => crypto.createHash('md5').update(fs.readFileSync(p)).digest('hex')).join('');
     const sig = JSON.stringify(overlays) + storyHash;
     let plan = fs.existsSync(PLAN) ? JSON.parse(fs.readFileSync(PLAN, 'utf8')) : null;
     if (!plan || plan.sig !== sig || process.env.REPLAN) {

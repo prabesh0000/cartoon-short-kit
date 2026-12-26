@@ -1,6 +1,7 @@
 # "लाइसेन्स आउनुभन्दा अगाडि नै एक्सपायर" (The licence that expires before it arrives): Nepali comedy rant, Instagram/TikTok/Facebook
 
 Status: **script final (locked 2026-12-24)**, voiceover next (ElevenLabs v3, tagged take below), saved as `inbox/license-card.mp3`. Slug: `license-card`. Length: about 42-45 s at speed 1.2 (estimate; the real file rules).
+**Remade 2026-12-26** with the new Curious Manche on the 3D engine: project files in `example/license-card/` (where this brief says dhaka topi or bean-heads, the new look counts).
 Platform + style: **Instagram + TikTok (Nepali)**, Facebook reuses it. Comedy style, Format A rant (`guides/comedy-style.md` §14, "हैन यो नेपालमा…"), first person. On-screen text Nepali, style A. Build from the standard, `example/ganja-kanuni/`.
 Emotion: fed-up (hook) → excited (passed) → worn down (years) → embarrassed (traffic stop) → overjoyed (card) → suspicious → laughing disbelief → playful CTA.
 Twist: he carries a paper receipt for three years, and the card that arrives feels like paper too. Loop: the CTA's "अझै आउँदैछ?" runs back into the hook.

@@ -4,6 +4,13 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 **After each reel:** add 2-6 bullets under "Newest" (only what is new and general, no diary). At 12 bullets, fold them into the sections below and move the detail to the archive. Keep this file under 16 KB.
 
 ## Newest
+- 2026-12-26 license-card (first full talking reel on the 3D engine, 39.9 s, 21 shots, 6 places): put the word frames in one `KEY` table and time the acting, props, camera and sound from it. Moving one number moves everything.
+- Same spot, same framing, new light and older props = years passing. It is cheaper and clearer than a montage of places.
+- A paper in a hand goes beside the face, never in front of it; check the first still for covered eyes.
+- A change that is the joke (hair falling) needs about 0.8 s on screen before the cut. Start it on the word before.
+- Behind a glass counter people look washed out: `glass: false` in that shot.
+- Text is always planned at 1080x1920; the small previews (`?k=0.4`) now show it too.
+- `mix.py` caps the effects by their loudest peak: round off one hard thud (`soft()` in `example/license-card/audio.py`) or it silences the others.
 
 ## What the user decided (the latest instruction always wins; flag a conflict once)
 - **Character:** the Curious Manche in `engine/manche.js`: natural skin, messy dark hair, green jacket. No dhaka topi, no white face, no gimmicks. Crazy cartoon faces are wanted, on the punchlines.
@@ -28,7 +35,7 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 ## Timing and voice
 - Nepali about 2 words/s (up to 2.5 at speed 1.2), English about 2.5. User edits add words, so start a 30 s Nepali draft at 55 words.
 - `timing.py` alone often matches ElevenLabs Nepali exactly: check that the pauses in `phrases.json` fall at sentence ends. Better, if installed: faster-whisper `small` with `word_timestamps=True`; re-run unclear parts in 10 s chunks without `initial_prompt`.
-- TOTAL = round(duration x 30); check `nb_read_frames` = TOTAL. If the last frame is missing, pad the mix (`apad=whole_dur=<TOTAL/30 + 0.03>`) before `finish.sh`.
+- TOTAL = round(duration x 30); check `nb_read_frames` = TOTAL. (`finish.sh` pads the sound itself since 2026-12-26).
 - `audit.py` and `sfx_check.py` read `voice.mp3` by name.
 - ElevenLabs v3 takes audio tags (at most 2 a line), v2/Flash takes `<break time="0.5s" />`. A tag on the wrong model is read aloud: test one line. Fast comedy: speed 1.1-1.2, line by line, gaps about 0.1-0.2 s. Numbers as words.
 

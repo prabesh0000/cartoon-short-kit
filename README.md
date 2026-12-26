@@ -6,10 +6,12 @@ Voiceover in, finished vertical cartoon reel out. An inked 2D character in real 
 | Folder | What is in it |
 |---|---|
 | `engine/manche.js`, `manche_moves.js` | the Curious Manche: one drawing that turns all the way round, 26 faces, 27 body moves, talking mouth |
+| `engine/people.js` | other people drawn the same way (licence officer, traffic policeman) |
 | `engine/scene3d/` | the 3D scene engine: `sets/` (places), `looks.js` (light and weather), `parts.js` (houses, cars, furniture, rain), `cast.js` (people, cameras), `preview.js` (one still per place) |
 | `tools/` | project setup, timing, mouth, render, checks, mix, finish, recorded sounds |
 | `guides/` | places, acting, editing, comedy scripts, on-screen text |
-| `example/places`, `expressions`, `manche-lane` | clips on the current engine; new reels start from `places` |
+| `example/license-card` | a full talking reel on the current engine: the model for new reels |
+| `example/places`, `expressions`, `manche-lane` | short clips on the current engine |
 | `example/` (the rest) | older reels, for technique only |
 | `scripts/` | briefs waiting to be made; `done/` holds finished ones |
 | `brand/` | profile pictures and character sheet |

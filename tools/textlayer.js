@@ -35,6 +35,9 @@
   const g = c2.getContext("2d", { willReadFrequently: true });
   // source canvas: the post-processed frame from tools/post.js when present, else the WebGL canvas
   const gl = () => window.__src || document.getElementById("c");
+  // small previews (?k=0.4): the text is always planned and drawn at 1080x1920; protected boxes scale up, the finished picture scales back down
+  const upScale = (pr) => { const k = W / (gl().width || W); return k === 1 ? pr : pr.map((r) => r.map((v) => v * k)); };
+  const out = document.createElement("canvas"), finish = (q) => { const s = gl(); if (s.width === W) return c2.toDataURL("image/jpeg", q); out.width = s.width; out.height = s.height; const o = out.getContext("2d"); o.imageSmoothingQuality = "high"; o.drawImage(c2, 0, 0, out.width, out.height); return out.toDataURL("image/jpeg", q); };
   const TL = { overlays: [], plan: {}, warn: [], ready: false, caps: [], capPlan: {} };
   // word captions (English): bold sans, white fill, black outline, soft shadow
   const CAP = { font: '"Avenir Next", "Helvetica Neue", Arial, sans-serif', weight: 800, size: 84, stroke: 13, maxW: 860,
@@ -73,8 +76,8 @@
   };
 
   /** after window.renderFrame(f): metrics for every candidate slot of overlay ov at scale k */
-  TL.analyze = (ov, k = 1, protect = []) => {
-    g.drawImage(gl(), 0, 0);
+  TL.analyze = (ov, k = 1, protect = []) => { protect = upScale(protect);
+    g.drawImage(gl(), 0, 0, W, H);
     return slots(ov).map((cy) => { const r = fitY(box(ov, cy, k)), st = stats(r);
       const ov_ = protect.reduce((s, p) => s + inter(r, p, MARGIN), 0) / (r[2] * r[3]);
       return { cy, rect: r, overlap: ov_, ...st }; });
@@ -96,7 +99,7 @@
 
   /** caption slot choice for one caption: first slot that covers no protected card and no active overlay rect;
    *  prefers the previous caption's slot so captions do not jump around. */
-  TL.capSlot = (c, protect = [], busyRects = [], prevY = null) => {
+  TL.capSlot = (c, protect = [], busyRects = [], prevY = null) => { protect = upScale(protect);
     const order = prevY != null ? [prevY, ...CAP.slots.filter((y) => y !== prevY)] : CAP.slots;
     for (const cy of order) { const b = capBox(c, cy);
       if (!protect.some((p) => inter(b.rect, p, 10) > 0) && !busyRects.some((p) => inter(b.rect, p, 10) > 0)) return { y: cy, rect: b.rect, k: b.k, blocked: false }; }
@@ -136,8 +139,8 @@
   };
 
   /** after window.renderFrame(f): frame + text as a JPEG data URL; records any frame where text covers a protected card */
-  TL.compose = (f, q = 0.96, protect = []) => {
-    g.drawImage(gl(), 0, 0);
+  TL.compose = (f, q = 0.96, protect = []) => { protect = upScale(protect);
+    g.drawImage(gl(), 0, 0, W, H);
     const active = TL.overlays.filter((ov) => f >= ov.from && f < ov.to && TL.plan[ov.id]);
     for (const ov of active) { const pl = TL.plan[ov.id];
       const hit = protect.reduce((s, p) => s + inter(pl.rect, p, 0), 0); if (hit > 0) TL.warn.push({ f, id: ov.id, overlapPx: Math.round(hit) });
@@ -145,7 +148,7 @@
     for (const [i, c] of TL.caps.entries()) { if (f < c.from || f >= c.to || !TL.capPlan[i]) continue; const pl = TL.capPlan[i];
       const hit = protect.reduce((s, p) => s + inter(pl.rect, p, 0), 0); if (hit > 0) TL.warn.push({ f, id: `cap${i}:${c.text}`, overlapPx: Math.round(hit) });
       drawCap(c, pl, f); }
-    return c2.toDataURL("image/jpeg", q);
+    return finish(q);
   };
   window.TL = TL;
 })();

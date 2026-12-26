@@ -86,4 +86,4 @@ class Session:
         e=np.abs(sfx).max(1); k=int(.03*SR); e=np.convolve(e,np.ones(k)/k,'same'); duck=1-.32*np.clip(e/.25,0,1); mus*=np.convolve(duck,np.ones(k)/k,'same')[:,None]
         mix=(mus+sfx+s.amb*.8)[:N]; n=int(fade*SR); mix[-n:]*=np.linspace(1,0,n)[:,None]**.7
         for name,x in (('mix',mix),('music',(mus+s.amb*.8)[:N]),('sfx',sfx[:N])): subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_f32le',f'{name}.wav'],input=x.astype(np.float32).tobytes(),check=True)
-        json.dump(sorted(set(cues)),open('cues.json','w')); print('wrote music.wav, sfx.wav, mix.wav,',len(set(cues)),'effect cues')
+        json.dump(sorted(set(cues)),open('cues.json','w')); os.makedirs('work',exist_ok=True); json.dump([[n,round(f/FPS,3),round(f)] for f,n in sorted(set(cues))],open('work/sfx_cues.json','w')); print('wrote music.wav, sfx.wav, mix.wav,',len(set(cues)),'effect cues')

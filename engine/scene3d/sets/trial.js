@@ -1,0 +1,18 @@
+// Driving-test ground: open yard with a painted figure eight, cones, striped poles, a hut with a board, flags. For licence, exams, "I passed" moments.
+// He stands at the origin; the figure eight lies behind him (centre z = -3.6). opts: { board: "ट्रायल मैदान" }
+export default { look: "day", stage: [0, 0, 0], shadow: 9, tune: { day: { sun: { dir: [0.42, 0.74, 0.40], i: 4.8 } } }, build: (T) => {
+  const { M, put, bx, cyl, rnd, paint, tone, look, opts, TEX, THREE } = T, wet = look.wet;
+  if (wet) T.wetGround(TEX.asphalt, { w: 40, d: 46, z: -12, uv: 3.4, pud: [[0.5, 0.8, 1.1, 0.24]], rain: look.raining, level: 0.02 }); else T.floor(new THREE.MeshStandardMaterial({ ...TEX.asphalt, roughness: 1, color: 0xf0ece4 }), { w: 40, d: 46, z: -12, uv: 3.4 });
+  const white = tone(0xf4f0e2, { roughness: 0.9 }), yel = tone(0xf0b92e, { roughness: 0.9 }), ring = (x, z, r, w, m, y = 0.008) => put(new THREE.RingGeometry(r - w / 2, r + w / 2, 72), m, x, y, z, 0, -Math.PI / 2);
+  // the famous eight, lying across the frame
+  const ZC = -3.6; for (const s of [-1, 1]) { ring(s * 1.28, ZC, 1.62, 0.09, white); ring(s * 1.28, ZC, 0.86, 0.09, yel, 0.010); } put(bx(9, 0.008, 0.10), white, 0, 0.004, -0.95); put(bx(9, 0.008, 0.10), white, 0, 0.004, -6.6);
+  // cones and striped poles
+  const cone = (x, z, k = 1) => { const o = tone(0xf05a1e, { roughness: 0.5 }); put(bx(0.26 * k, 0.03, 0.26 * k), o, x, 0.016, z); put(new THREE.ConeGeometry(0.10 * k, 0.42 * k, 20, 1), o, x, 0.23 * k, z); put(new THREE.CylinderGeometry(0.052 * k, 0.072 * k, 0.085 * k, 20), white, x, 0.25 * k, z); }; for (const [x, z, k] of [[-1.05, -0.55, 1.25], [1.15, -0.75, 1.25], [-2.0, -1.7, 1.2], [2.1, -1.7, 1.2], [0, -5.5, 1.2], [-2.9, -3.6, 1.1], [2.95, -3.4, 1.1], [-1.28, ZC, 1.1], [1.28, ZC, 1.1]]) cone(x, z, k);
+  for (const x of [-1.7, 1.75]) for (let i = 0; i < 15; i++) put(cyl(0.04, 0.24, 14), i % 2 ? M.red : white, x, 0.12 + i * 0.24, -6.9); T.panel(3.5, 0.58, (g, w, h) => { g.fillStyle = "#1f5f8f"; g.fillRect(0, 0, w, h); g.strokeStyle = "#fff"; g.lineWidth = h * 0.05; g.strokeRect(h * 0.07, h * 0.07, w - h * 0.14, h * 0.86); g.fillStyle = "#fff"; g.font = `800 ${h * 0.56}px "Kohinoor Devanagari","Noto Sans Devanagari",sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(opts.board || "ट्रायल मैदान", w / 2, h * 0.56); }, { x: 0.02, y: 3.16, z: -6.88, px: 1024 }); put(bx(3.6, 0.66, 0.05), M.steel, 0.02, 3.16, -6.92);
+  // boundary wall, hut with a window, flags, trees, hills
+  put(bx(26, 1.25, 0.18), paint("brick", 0xe8b08c), 0, 0.62, -9.2); put(bx(26, 0.09, 0.28), paint("plaster", 0xf6ead2), 0, 1.29, -9.2); T.house(-5.0, -10.6, 0.15, 4.4, 2, 0xf2c98a, { shops: ["shutter", "door"], seed: 3 }); T.house(5.6, -11.4, -0.2, 5.4, 3, 0x9cc8d8, { shops: ["shutter", "open"], seed: 8 }); T.house(0.6, -16, 0, 6, 2, 0xe8a48c, { shops: ["shutter"], seed: 21 });
+  T.at(-2.75, 0, -7.6, 0.3, 1, () => { put(bx(1.5, 1.9, 1.3), paint("plaster", 0x8fc8b0), 0, 0.95, 0); put(bx(1.8, 0.07, 1.7), new THREE.MeshStandardMaterial({ ...TEX.tin, roughness: 1, color: 0xd8dde0 }), 0, 1.98, 0.1, 0, 0.08); put(bx(0.7, 0.6, 0.05), M.dark, 0.1, 1.15, 0.66); put(bx(0.86, 0.06, 0.22), M.woodL, 0.1, 0.84, 0.72); });
+  T.flags([{ z: -8.6, xa: -5, xb: 5, ya: 4.3, yb: 4.1, n: 22, dz: 0.3 }], { sag: 0.5 }); T.tree(-7, -12, 5.4, { seed: 5 }); T.tree(3.1, -10.6, 4.6, { seed: 9 }); T.tree(8.6, -13, 5.8, { seed: 15, n: 1000 });
+  T.himalaya({ base: 40, amp: 60 }); if (look.raining) T.rain(); else T.motes(60, { box: [-2, 2, 0.2, 2.8, -5, 3], c: [1.4, 1.35, 1.2], size: 0.8 });
+  T.splash(); return T.done();
+} };

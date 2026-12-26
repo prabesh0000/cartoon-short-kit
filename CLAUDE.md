@@ -21,7 +21,7 @@ Production kit for **The Curious Manche** (मान्छे = person), the ani
 | On-screen text | `guides/caption-style.md` |
 | Titles, weak reels, channel pattern | skills `titles-and-thumbnails`, `retention-audit`, `channel-formula` |
 
-Examples on the current engine: `example/places/` (new reels start here), `example/expressions/`, `example/manche-lane/`. Older look, for technique only: `example/ganja-kanuni/` (talking-shot staging, synth drums and brass), `example/meat-shower/` (English captions, loop). Ignore the other examples.
+Examples on the current engine: **`example/license-card/` (a full talking reel: copy its structure)**, `example/places/` (empty start), `example/expressions/`, `example/manche-lane/`. Older look, for technique only: `example/ganja-kanuni/` (debate staging, synth drums and brass), `example/meat-shower/` (English captions, loop). Ignore the other examples.
 
 ## Rules that never change
 - **Places follow the script.** List place and light for every line before any code, build what is missing in `engine/scene3d/sets/`, show one still per place. No set is the default.

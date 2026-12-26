@@ -136,7 +136,7 @@ window.renderFrame = (f) => {
   let last = B; const pf = sameShot(f, f - 1) ? f - 1 : f; setCam(pf, pc); pc.aspect = W / H; pc.updateProjectionMatrix(); M.multiplyMatrices(pc.projectionMatrix, pc.matrixWorldInverse).multiply(cam.matrixWorld); mMB.uniforms.toPrev.value.copy(M); mMB.uniforms.hd.value.set(...sharpAt(f)); if (pf !== f) { run(mMB, A); last = A; }
   mBr.uniforms.t.value = last.texture; run(mBr, b1); const bl = (a, b, s) => { mBlur.uniforms.t.value = a.texture; mBlur.uniforms.dir.value.set(s / a.width, 0); run(mBlur, b); mBlur.uniforms.t.value = b.texture; mBlur.uniforms.dir.value.set(0, s / a.height); run(mBlur, a); };
   bl(b1, b2, 1.2); mBlur.uniforms.t.value = b1.texture; mBlur.uniforms.dir.value.set(1 / b3.width, 0); run(mBlur, b4); mBlur.uniforms.t.value = b4.texture; mBlur.uniforms.dir.value.set(0, 1 / b3.height); run(mBlur, b3); bl(b3, b4, 1.6);
-  mOut.uniforms.t.value = last.texture; mOut.uniforms.seed.value = (f * 7.31) % 100; mOut.uniforms.expo.value = S.expoAt ? S.expoAt(f) : world.look.expo; run(mOut, null);
+  mOut.uniforms.t.value = last.texture; mOut.uniforms.seed.value = (f * 7.31) % 100; mOut.uniforms.expo.value = S.expoAt ? S.expoAt(f, world.look.expo) : world.look.expo; run(mOut, null);
   octx.setTransform(1, 0, 0, 1, 0, 0); octx.drawImage(glc, 0, 0); octx.scale(K, K); if (!window.NOCAST && S.textAt) S.textAt(f, octx); return true;
 };
 (async () => {

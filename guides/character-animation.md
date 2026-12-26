@@ -30,6 +30,11 @@ python3 timing.py voice.mp3 work/script.txt --out work && python3 mouth.py voice
 ```
 In `story.js`: `const MOUTH = await (await fetch("./mouth.json")).json();`. Loudness opens the mouth, the letters shape it (आ open, ई wide, उ/ओ round, प फ ब भ म closed; English too). `say()` keeps the mood, so he can talk angry, crying or smug. Checked with a test voice in Nepali, not yet with a real voiceover: look at the first talking shot closely.
 
+## Other people, and changes to him
+`engine/people.js` holds people drawn by the same hand: `person("cop", act, t, { who: PEOPLE.traffic, at, look })`. They use every move, face and the talking mouth. A new one is a few colours plus `hair: "short"`, `shut: 1` (buttoned uniform), `tie`, `badge`, `moustache`, `glasses`, `hat: "cap" | "helmet"`. Ask Mr. P how a new person should look, then show a sheet.
+`who` also changes the Curious Manche over time, every value blends: `{ beard: 0..1.4, bald: 0..1, fall: seconds since his hair started falling, web: 0..1 }` (three years of waiting in `example/license-card/`).
+**Things in a hand are real 3D:** `hold(pose, "B", { at, c: cameraPosition })` in `cast.js` gives the world point of a hand; see `papersAt` in `example/license-card/web/shots.js`.
+
 ## Rules
 - **Crazy faces are punches, not the default.** Everyday face → anticipation (squash, eyes shut) → the crazy face held 0.4-1 s → settle. Two or three big ones in a 30 s reel.
 - Camera: a crazy face needs `mid` or `close`; at `wide` it is lost on a phone. Snap-zoom in on the hit.
