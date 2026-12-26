@@ -17,11 +17,11 @@ You do this once. It takes about 30-45 minutes. After that, making a reel is: op
     ├── .claude/
     │   ├── settings.json             ← lets Claude run render/ffmpeg/python without asking every time
     │   └── skills/make-reel/SKILL.md ← the full reel-making workflow (/make-reel)
-    ├── brand/                        ← profile photos + transparent mascot
-    ├── engine/                       ← renderer, characters (manche.js = the Curious Manche), textures, motion
+    ├── brand/                        ← profile photos + transparent Curious Manche
+    ├── engine/                       ← renderer, characters (manche.js = the Curious Manche), scene3d/sets/ = the 3D places
     ├── tools/                        ← setup, timing, render, GPU check, mix, finish
     ├── vendor/                       ← three.js + toon library (no internet needed)
-    ├── example/manche-lane/          ← the current standard: new character + 3D lane (new reels start here)
+    ├── example/places/               ← one walk through six 3D places (new reels start here)
     ├── example/yalambar/             ← the finished Yalambar reel, used as a reference
     ├── inbox/                        ← YOU drop ElevenLabs voiceovers + script .txt here
     └── reels/                        ← one folder per reel; the final MP4 is in reels/<name>/out/

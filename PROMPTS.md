@@ -52,9 +52,18 @@ Looks good, render it.
 Fix: shot 2 is too dark, and in shot 5 the character is cut off. Then render.
 ```
 
-## The new character and the 3D lane
+## Places and the character
 ```
-Set up reels/test with tools/setup_lane.sh, render the "Three pots" clip and tell me the seconds per frame on this Mac.
+Set up reels/test with tools/setup_reel.sh, render the walking clip and tell me the seconds per frame on this Mac.
+```
+```
+Read scripts/[slug].md and show me one still per place, in the light you suggest, before you animate anything.
+```
+```
+Build a new place for the kit: [school classroom / bus park / hospital / airport]. Show it by day and at night.
+```
+```
+Same place, different feeling: show [road] in golden, overcast and rainNight side by side.
 ```
 ```
 Show me the Curious Manche in [a shop / the traffic police stop / his bedroom] first: one still, then a small motion preview, before the full reel.

@@ -5,7 +5,7 @@ Platform + style: <Instagram/TikTok/Facebook = comedy style, Format A (roast) or
 Emotion: <one emotion, start → end>. Twist: <one line>. Loop ending: <yes/no, how>.
 
 ## Rules for this reel
-- Build from: `example/manche-lane/` (new Curious Manche + 3D world). Places: <list>. His outfit: <green jacket / other>. Who else appears: <list>.
+- Build with `tools/setup_reel.sh` (new Curious Manche + 3D places). His outfit: <green jacket / other>. Who else appears: <list>.
 - <anything Claude Code must or must not do for this specific video>
 
 ## Hook layers (0:00)
@@ -26,6 +26,10 @@ Emotion: <one emotion, start → end>. Twist: <one line>. Loop ending: <yes/no, 
 <script>
 ```
 Recording: <delivery, tricky words, pauses, how the last word should sound>
+
+## Places (from the script, never a default; `guides/scenes.md`)
+| Line | Place: set (exists) or NEW | Look (light, weather) | Props that prove the line |
+|---|---|---|---|
 
 ## Visual journey
 | Line | Shot size | Visual | Motion / transition (whip, follow, fly-through, pull-out, cut) |

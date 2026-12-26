@@ -1,0 +1,67 @@
+# Places: every reel gets the places its script asks for
+
+Rule from Mr. P (2026-12-26): **"the scenes should be different according to the demand of the reel."** The lane is one place among many. Never use it as the default.
+
+## 1. From script to places (do this before any code)
+1. Go through the script line by line and write where each line happens. A 30-60 s reel usually needs 3-7 places.
+2. Give each place a light that carries the feeling: hope = golden, boredom = tube or overcast, trouble = rainNight, truth or explanation = day or a plain studio.
+3. Use a set that exists. If none fits, **build a new one** (section 4). Do not bend the story to fit a set.
+4. List 2-4 props per place that prove the line (the hole, the token board, the kettle).
+5. Two reels in a row should not open in the same place with the same light.
+6. Fill the "Places" table in the brief, then render one still per place and show it to the user **before** animating:
+```
+HASH="?k=0.4&places=road:day:hole,office:tube,village:golden" node render.mjs stills/places "0-2" && python3 sheet.py stills/places stills/places.jpg
+```
+
+## 2. What exists
+In `web/story.js`: `SCENES = [{ from: 0, to: 89, set: "road", look: "rainNight", opts: { hole: true } }, ...]`, in frames.
+
+| Set | What it is | Good for | Options |
+|---|---|---|---|
+| `road` | city street with footpath, shops, bikes, cables, traffic | footpath, traffic, bus, "हैन यो नेपालमा" rants | `hole`, `goods: false`, `parked: 0-8`, `traffic: false`, `broken: false` |
+| `office` | government counter, files, tube light, token board | licence, passport, tax, "भोलि आउनु" | `counters`, `token`, `note`, `note2` (Nepali text) |
+| `teashop` | roadside tea shop, tin roof, kettle, bulbs | gossip, friends, money, news | `name`, `menu` |
+| `bedroom` | his room: bed, laptop, posters, fairy lights | phone, sleep, exams, plans that fail | `wall`, `blanket`, `curtain` |
+| `village` | mud house, stone yard, pipal tree, terraces, snow mountains | village, festivals, legends, going home | `house`, `snow: false` |
+| `lane` | old-town brick lane, flags, temple | legends, old Kathmandu, festivals | none; he stands at z = 3.6 |
+| `_blank` | plain coloured studio | explainers, giant objects, inside an idea | `color`, `floor` |
+
+| Look | Feeling | Look | Feeling |
+|---|---|---|---|
+| `golden` | hope, beauty, endings | `night` | quiet, secret, scary |
+| `day` | plain daily life | `rain` | tired, stuck |
+| `morning` | fresh start | `rainNight` | drama, trouble (the most cinematic) |
+| `overcast` | dull, bad news | `room` / `tube` / `lamp` | indoors: daylight / office tubes / one warm lamp at night |
+
+Outdoor sets take the outdoor looks, rooms take `room`, `tube` or `lamp`. Change one value for one scene with `tune: { sun: { i: 4 }, expo: 0.9 }` in that `SCENES` line. The same set in a second light counts as a new place (`road` by day, then in the rain).
+
+## 3. Changing place on screen
+- Cut on an action that carries over: a footstep, a head turn, a door, a hit. `example/places/` changes on his footstep, so the walk never breaks.
+- Let him notice the place: enter with the old face, react 0.2-0.5 s later.
+- Sound changes on the same frame: new air, new floor under his boots, new instruments for the same tune (`example/places/audio.py`).
+- Only the active place is drawn, but each one takes a few seconds to build when the page opens. 6-8 places in one reel is fine.
+
+## 4. Build a new place
+Copy `engine/scene3d/sets/_blank.js` to `sets/<name>.js` **in the kit**, not only in the reel, so the next reel has it too. Units are metres, he is 1.46 m tall and stands at the origin facing +z. Build in three layers:
+1. **Ground** first: `T.floor` (matt), `T.polished` (indoor shine), `T.wetGround` (puddles; use it when `look.wet`).
+2. **Near** (0.5-1.5 m beside him, cut by the frame edge), **middle** (2-4 m behind: the thing that names the place), **far** (houses, hills, sky).
+3. **Something moving:** `T.motes`, `T.petals`, `T.steam`, `T.rain`, `T.flags`, `T.fan`, or your own `T.on((f, cam) => ...)`.
+4. **Night:** when `look.night`, add lamps (`T.bulb`, `T.light`) and glowing windows. When `look.raining`, call `T.rain()`.
+
+Ready parts on `T`: `house` (floors, shops, signs), `sign`, `panel`, `goods` (shoes, veg, cloth, sacks, jars), `bike`, `car` (car or van), `pole`, `wire`, `tree`, `grass`, `pot`, `flower`, `table`, `bench`, `chair`, `cupboard`, `files`, `shelf`, `clock`, `wall` (with holes), `window`, `curtain`, `fan`, `lamp`, `beam`, `himalaya`, `ridge`. Shapes: `bx`, `cyl`, `ball`, `lath`, `rbox`, placed with `put(shape, material, x, y, z, ry, rx, rz)`. Materials: `paint("brick", 0xc97a5a)` for a texture in any colour (brick, plaster, wood, boards, tile, pave, asphalt, concrete, blocks, terrazzo, mud, soil, grass, tin, shutter, weave), `tone(color)` for plain ones.
+A new part that a second place could use goes into `parts.js`.
+
+## 5. What fits in the frame
+Vertical video is narrow. In the wide shot the picture is only **±0.97 m** wide where he stands, ±1.6 m at 3 m behind him, and the top edge is at 2.6 m.
+- Signs and boards face the camera and sit inside those limits, or they are cut off.
+- Nothing dark and vertical right behind his head (poles, door frames).
+- Large wood panels use `boards`, not `wood`, which turns dark and wavy when stretched.
+- Aim the sun so it reaches the floor beside him. No sunlight on the ground makes a day scene look grey.
+- If the sun sits behind a post or a bright wet floor, the picture burns out: move it or lower `sun.i`.
+- Text on signs is Nepali, spelled correctly, with no real shop names, number plates or offices.
+
+## 6. Check every new place
+- [ ] One still in two different looks, seen at phone size: can you name the place in one second?
+- [ ] Sign text complete and correct, nothing growing out of his head, feet on the ground
+- [ ] Near, middle and far layers, and something moving
+- [ ] Added to the table in section 2

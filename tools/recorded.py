@@ -80,8 +80,8 @@ def room(x,g):
 class Session:
     """three stereo buses: mus, sfx, amb. write() saves music.wav and sfx.wav for mix.py, and mix.wav for a clip without a voice"""
     def __init__(s,frames): s.N=int(frames/FPS*SR); s.mus,s.sfx,s.amb=(np.zeros((s.N+SR*3,2)) for _ in range(3))
-    def write(s,fade=.22):
-        N=s.N; sfx=room(s.sfx,1); mus=room(s.mus,.9); rms=lambda x:np.sqrt((x[:N]**2).mean())+1e-9; mus*=.115/rms(mus); sfx*=.105/rms(sfx)
+    def write(s,fade=.22,sfx_level=.105):  # lower sfx_level when the effects are mostly short taps (footsteps), so they stay soft
+        N=s.N; sfx=room(s.sfx,1); mus=room(s.mus,.9); rms=lambda x:np.sqrt((x[:N]**2).mean())+1e-9; mus*=.115/rms(mus); sfx*=sfx_level/rms(sfx)
         # effects lead: the score steps back up to 3 dB under loud hits
         e=np.abs(sfx).max(1); k=int(.03*SR); e=np.convolve(e,np.ones(k)/k,'same'); duck=1-.32*np.clip(e/.25,0,1); mus*=np.convolve(duck,np.ones(k)/k,'same')[:,None]
         mix=(mus+sfx+s.amb*.8)[:N]; n=int(fade*SR); mix[-n:]*=np.linspace(1,0,n)[:,None]**.7

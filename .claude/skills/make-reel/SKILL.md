@@ -5,12 +5,12 @@ description: Make a vertical animated reel for The Curious Manche (stories, lege
 
 # make-reel: idea → script → voiceover → finished MP4 (local, on the user's Mac)
 
-The repo is the kit; `CLAUDE.md` (brand, preferences) is loaded. **Read `LESSONS.md` and `guides/editing-grammar.md` before starting** (comedy/skit briefs: also `guides/comedy-style.md` §12). **The standard is `example/manche-lane/`** (2026-12-26: the new Curious Manche, his movement, the 3D world, recorded sound): read its README and start every reel from it. `example/ganja-kanuni/` (read its README too) is the model for staging a talking reel over several places. English reels also take captions and the loop ending from `example/meat-shower/`. Never rebuild the engine from memory.
+The repo is the kit; `CLAUDE.md` (brand, preferences) is loaded. **Read `LESSONS.md` and `guides/editing-grammar.md` before starting** (comedy/skit briefs: also `guides/comedy-style.md` §12). **The standard is `example/manche-lane/`** (2026-12-26: the new Curious Manche, his movement, the 3D world, recorded sound): read its README. **Places come from the script, never from habit: read `guides/scenes.md`** (sets, lights, parts, how to build a missing place) and start from `example/places/`. `example/ganja-kanuni/` (read its README too) is the model for staging a talking reel over several places. English reels also take captions and the loop ending from `example/meat-shower/`. Never rebuild the engine from memory.
 
-Look: the new Curious Manche (`engine/manche.js`) and other people as inked 2D cards in a real 3D world (never 3D mesh people), low sun, wet reflections, soft focus, real 3D props. Output 1080x1920, 30 fps, exactly as long as the voiceover. The voice is never edited. Music and effects come from recordings (`tools/recorded.py`), music at 50 % of the voice level (-6 dB), SFX soft at -12 dB.
+Look: the new Curious Manche (`engine/manche.js`) and other people as inked 2D cards in real 3D places chosen for each script (never 3D mesh people), light that fits the line, soft focus, real 3D props. Output 1080x1920, 30 fps, exactly as long as the voiceover. The voice is never edited. Music and effects come from recordings (`tools/recorded.py`), music at 50 % of the voice level (-6 dB), SFX soft at -12 dB.
 
 ## Folders
-`inbox/` voiceovers (`.mp3`/`.wav`) and final script text · `reels/<slug>/` one project per reel (`bash tools/setup_lane.sh reels/<slug>`; MP4 in `out/`) · `brand/` profile photos and mascot · `example/` manche-lane (the standard), ganja-kanuni (talking-reel staging), meat-shower (English captions, loop), manjushri / yalambar / ice-capsule (techniques only).
+`inbox/` voiceovers (`.mp3`/`.wav`) and final script text · `reels/<slug>/` one project per reel (`bash tools/setup_reel.sh reels/<slug>`; MP4 in `out/`) · `brand/` profile photos and mascot · `engine/scene3d/sets/` the places · `example/` places (start here), manche-lane (character and movement standard), ganja-kanuni (talking-reel staging), meat-shower (English captions, loop), manjushri / yalambar / ice-capsule (techniques only).
 
 ## Rules
 - Original stories and shots only; never recreate another creator's video. Verify news and facts: 2+ independent sources from the last few days, dated in the script ("गत हप्ता…"); say plainly if disputed. Diegetic text must not be mirrored.
@@ -38,12 +38,13 @@ Storytelling rules: start from the real story and its tension, never invent fact
 
 ## Stage 4: Build (after the voiceover arrives). Do everything without stopping except the stills check.
 ### 4.0 Project
-`bash tools/setup_lane.sh reels/<slug>` (first time on a computer: `bash tools/get_sounds.sh`), copy `inbox/<voice>` to `reels/<slug>/voice.mp3` and the narration lines to `work/script.txt`. Work inside `reels/<slug>/`.
+`bash tools/setup_reel.sh reels/<slug>` (first time on a computer: `bash tools/get_sounds.sh`), copy `inbox/<voice>` to `reels/<slug>/voice.mp3` and the narration lines to `work/script.txt`. Work inside `reels/<slug>/`.
 
 ### 4.1 Timing
 `python3 timing.py voice.mp3 work/script.txt --out work` (whisper/faster-whisper if installed, else silence detection + script alignment). Check `work/phrases.json`: pauses fall at sentence ends. If it misaligns, follow "Timing and voice" in `LESSONS.md` (chunked whisper, `silencedetect`, hand-mapping as in `example/yalambar/phrases.json`). Total frames = round(duration × 30). **English reels: captions now:** `python3 captions.py work/words.json --script work/script.txt --accent "<0-4 key words>"` (or `work/whisper.json`); proofread the printed list against the script.
 
 ### 4.2 Shot plan (`work/PLAN.md` before code)
+**Places first** (`guides/scenes.md` §1): one row per line with place, light and the props that prove it; 3-7 places in a 30-60 s reel; list which sets exist and which must be built. Render one still per place (`HASH="?k=0.4&places=..."`) and show it before animating.
 Start from the brief's visual journey and editing specifics; fill only gaps. **Apply `guides/editing-grammar.md`:** a new framing every 1.5-2.5 s; ≥3 carried transitions marked in the camera column; the mechanism cutaway; one hero insert with `fxGlint` + glow; diegetic screen/sign gags; a crowd shot for a group; light per shot following the story; an effect in most shots. Add a **post column** (whip blur ranges, glow boosts) and write `work/post.json` from it. English: keep y 1000-1300 clear for captions.
 **All on-screen text follows `guides/caption-style.md`:** write `work/text.json`, mark every person and each shot's hero prop `protect: true`, wire `engine/protect.js` into `main.js`.
 One row per shot: frames, words, setting, light, camera move, characters/poses/expressions, effects, SFX cue.
@@ -51,12 +52,12 @@ One row per shot: frames, words, setting, light, camera move, characters/poses/e
 - **Every line gets a picture that proves it** (cause and effect in one frame; a science line needs a science image). Usually one shot per phrase, split long phrases. Vary shot sizes; light for beats; a time or place jump gets a white flash.
 - The twist gets a sting (music to a low drone + low hit, never dead silence; push-in with roll); the payoff lands on the final word. Optional 1 s host intro/outro with the Curious Manche.
 
-### 4.3 World (`web/world.js`, props in `web/props.js`)
-Build each place in the style of the lane: real geometry with PBR textures, one warm key and one cool fill, reflections or haze, a few drifting particles. Props that people touch or get hit by are real 3D. For the older painted sets (`example/ganja-kanuni/`, `example/yalambar/web/world.js`):
+### 4.3 World (`SCENES` in `web/story.js`, props in `web/props.js`)
+Each part of the reel names a set and a look: `{ from, to, set: "road", look: "rainNight", opts: { hole: true } }`. Missing place: copy `sets/_blank.js`, build it from the parts in `parts.js` (`guides/scenes.md` §4-6) and save it in the kit's `engine/scene3d/sets/` as well as in the reel. Change place on an action that carries over; sound changes on the same frame. Props that people touch or get hit by are real 3D. For the older painted sets (`example/ganja-kanuni/`, `example/yalambar/web/world.js`):
 Primitives with painted canvas textures (`paint.js`), `tbox` for constant texel density, a 2-step toon gradient, fog = horizon colour, far-apart areas per place, flat normals for low-poly rocks/mountains.
 
 ### 4.4 Cast
-**The Curious Manche is `web/manche.js`:** `draw(ctx, pose({...}), x, y, scale, { light: LIGHT })`, faces from `MOODS`, one card per person in `cardsAt(f)`. His fixed features and the things never to add are in `example/manche-lane/README.md`. Ask the user how the supporting cast should look before drawing it (not decided yet). Show a one-image sheet of any new character or outfit, then a moving preview, before building scenes with it.
+**The Curious Manche is `web/manche.js`:** `draw(ctx, pose({...}), x, y, scale, { light: LIGHT })`, faces from `MOODS`, one card per person in `cardsAt(f)` (`person()` in `web/cast.js` adds shutter blur and the light of the place). His fixed features and the things never to add are in `example/manche-lane/README.md`. Ask the user how the supporting cast should look before drawing it (not decided yet). Show a one-image sheet of any new character or outfit, then a moving preview, before building scenes with it.
 Older white-head cast (only for a reel that stays on the old look; `web/roman.js`, `nepal.js` → `web/toon.js`):
 Rebuild with `sheet2.sh` (`toon.js` = `toon.base.js` + `draco.js` + the reel's own cast file last; it also runs `node --check` and renders a stills sheet). bodyFront hooks (`tools/patch_toon.py`): `armFn` (POSES + `armBlend`), `behind`, `front`, `headExtra`, `back: true`. Facing vector per card, back-view when the camera is behind. Card keys hold every visual parameter, quantised with `q()`. Render a character test sheet before using new designs.
 
@@ -83,7 +84,7 @@ Match the score and ambience to each reel's theme, place and mood; written to th
 
 ## Stage 5: After every reel
 1. Add 2-6 general bullets under "Newest" in `LESSONS.md` (new rules only, no build diary).
-2. Put reusable new characters in their own `engine/` file, props in the example's `props.js`, new outfits in `engine/manche.js`, and new instruments in `tools/recorded.py`.
+2. Put new places in `engine/scene3d/sets/` (and the table in `guides/scenes.md`), new parts in `engine/scene3d/parts.js`, reusable new characters in their own `engine/` file, props in the example's `props.js`, new outfits in `engine/manche.js`, and new instruments in `tools/recorded.py`.
 3. Offer post captions (Nepali + English, hook in the first 125 characters, 5 hashtags, sources for news) and, for YouTube Shorts, a title via `titles-and-thumbnails`.
 4. Tidy: move the finished brief to `scripts/done/`, fold `LESSONS.md` "Newest" if it is long, commit no generated output. Remind the user to say "commit and push" (never force-push).
 5. If a posted reel underperforms, run `retention-audit` with its retention graph; at 10+ reels run `channel-formula`.

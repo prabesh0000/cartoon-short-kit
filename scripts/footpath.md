@@ -1,7 +1,7 @@
 # "फुटपाथ हिँड्न कि लड्न?" (The footpath you can't walk on): Nepali comedy rant, Instagram/TikTok/Facebook
 
 Status: **script final (locked 2026-12-24)**, voiceover next (ElevenLabs v3, tagged take below), saved as `inbox/footpath.mp3`. Slug: `footpath`. Length: about 45-48 s at speed 1.2 (estimate; the real file rules).
-Platform + style: **Instagram + TikTok (Nepali)**, Facebook reuses it. Comedy style, Format A rant (`guides/comedy-style.md` §14), first person. On-screen text Nepali, style A. Build from the standard, `example/manche-lane/` (staging: `example/ganja-kanuni/`).
+Platform + style: **Instagram + TikTok (Nepali)**, Facebook reuses it. Comedy style, Format A rant (`guides/comedy-style.md` §14), first person. On-screen text Nepali, style A. Build with `tools/setup_reel.sh` (staging: `example/ganja-kanuni/`).
 Emotion: fed-up (hook) → squeezed → shocked (the hole) → hopeful, then let down (parking) → chased → scolded → exasperated → playful CTA.
 Twist: a biker rides on the footpath and wants him out of the way; another shouts at him on the road to use the footpath. Nowhere is left, so "उडेर जाऊँ?". Loop: "के तिम्रो घरतिर फुटपाथ छ?" runs back into the hook.
 
@@ -42,6 +42,20 @@ Twist: a biker rides on the footpath and wants him out of the way; another shout
 [energetic, playful] के तिम्रो घरतिर फुटपाथ छ? कमेन्टमा लेखा!
 ```
 Recording: Eleven v3, stability Creative, speed 1.2, line by line, gaps ~0.1 s. A tiny beat before "लड्न?" and after "ड्याम्म!". Two different biker voices. Strip tags before timing; if the take differs, time to what was said.
+
+## Places (`guides/scenes.md`)
+| Line | Place | Look | Props that prove the line |
+|---|---|---|---|
+| 1 | `road`, `hole: true` | `day` | caved-in hole at the edge of the path, broken blocks |
+| 2 | `road`, no hole (default goods) | `morning` | shoes, clothes, vegetables pouring out of shop doors |
+| 3 | `road`, `hole: true`, then **NEW: inside the hole** (soil walls, pipe, round sky above) | `overcast` | signal bars, two people playing cards, tea |
+| 4 | `road`, `goods: false, parked: 0`, then `parked: 8` | `golden` | clean path, then the wall of bikes |
+| 5 | `road`, `parked: 8` | `day` | rider on the path |
+| 6 | `road` seen from the asphalt | `day` | second rider, traffic |
+| 7 | `road`, high camera on both halves | `overcast` | bikes on the path, people on the road |
+| 8 | as line 1 | `day` | shoe-box lids as wings |
+
+The people here (riders, card players) need the supporting-cast look: ask Mr. P first.
 
 ## Visual journey
 | Line | Shot size | Visual | Motion / transition |

@@ -125,7 +125,7 @@ Shows: hook names the subject, a number, a quoted voice, an absurd image, a twis
 
 ## 12. Comedy visual grammar (for Claude Code: how to animate these scripts)
 
-The script techniques above only land if the picture times them. Use this on top of `guides/editing-grammar.md` and `guides/reference-study.md` (pace, the look of `example/manche-lane/`, carried moves, dense sets still apply). Worked brief: `scripts/bus.md` (or `scripts/done/bus.md` once shipped); older comedy example: `example/leash-friend/`.
+The script techniques above only land if the picture times them. Use this on top of `guides/editing-grammar.md` and `guides/reference-study.md` (pace, the character of `example/manche-lane/`, places from `guides/scenes.md`, carried moves, dense sets still apply). Worked brief: `scripts/bus.md` (or `scripts/done/bus.md` once shipped); older comedy example: `example/leash-friend/`.
 
 ### 12.1 Timing is the joke
 - **Punchline frame = the punchline word.** The gag image (the reveal, the reaction, the prop) appears 0-3 frames before its word, never earlier: an early picture spoils the line, a late one kills it. Mark every punchline word in PLAN.md with its frame.

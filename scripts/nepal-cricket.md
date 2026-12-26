@@ -39,6 +39,9 @@ So who's to blame? The league schedule, or Nepal's weak backup batting? Tell me 
 ```
 If the take differs from this text, time to what was actually said and tell the user.
 
+## Places (`guides/scenes.md`)
+Most are **NEW** sets to build first: stadium with a scoreboard (lines 1-4 `golden` as dusk, line 6 `night`), dressing room (line 5, `tube`), airport apron at dawn (line 6, `morning`). Line 7 fits `_blank`; line 8 returns to the stadium. Show one still per place before animating.
+
 ## Visual journey
 | Line | Shot size | Visual | Motion |
 |---|---|---|---|

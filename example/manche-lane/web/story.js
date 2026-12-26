@@ -5,9 +5,9 @@ import { buildProps, U, STAGE } from "./props.js";
 export { buildProps };
 export const TOTAL = Math.round((DUR - OFF) * FPS), T = (f) => f / FPS + OFF;
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), L = (a, b, t) => a + (b - a) * t, ss = (a, b, t) => { const u = cl((t - a) / (b - a)); return u * u * (3 - 2 * u); }, bk = (a, d, t) => { const u = cl((t - a) / d) - 1; return 1 + 2.6 * u ** 3 + 1.6 * u * u; };
-// ---------- light and lens (read by main.js) ----------
-export const SUN = { dir: [0.075, 0.285, -0.95], col: 0xffbd80, i: 5.2, envRot: 0 };
-export const expoAt = () => 0.98, sameShot = (a, b) => b >= 0, reflOn = () => true, shadowBox = () => ({ at: [0, 0, 2], r: 9 });
+// ---------- places: this clip has one. A reel lists one entry per place, in frames ----------
+export const SCENES = [{ from: 0, to: TOTAL - 1, set: "lane", look: "golden" }];
+export const shadowBox = () => ({ at: [0, 0, 2], r: 9 });
 export const camAt = (f) => { const t = T(f), a = ss(0.2, 2.2, t), p = bk(4.22, 0.2, t) * (1 - ss(5.5, 5.8, t)), w = ss(7.7, 8.15, t);
   let sx = 0, sy = 0; for (const i of IMP) { const d = t - i; if (d > 0 && d < 0.5) { const e = Math.exp(-d * 11); sx += Math.sin(d * 88) * 0.018 * e; sy += Math.cos(d * 75) * 0.03 * e; } }
   const x = L(L(-0.22, -0.14, a), -0.30, p) + 0.22 * w - 0.10 * ss(5.5, 5.8, t) * (1 - w), y = L(0.80, 1.02, p), d = L(L(5.0, 4.75, a), 2.72 - 0.10 * ss(4.4, 5.5, t), p);

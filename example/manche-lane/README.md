@@ -1,13 +1,13 @@
-# The current standard: the new Curious Manche in the 3D lane
+# The standard for the character, his movement and the sound (shown in the lane)
 
 Approved by Mr. P on 2026-12-26 ("Ok this one is nice"). The lane, light, reflections and motion effects were approved the day before ("perfect").
 It is an 8.1 s gag with no voice: he strolls in, a flower pot just misses him, he jumps, looks at us, shrugs, leans out of the way of the second pot, and runs from the third.
-Use it for **how he looks, how he moves, the 3D world and the sound**. `example/ganja-kanuni/` stays the model for a full talking reel: several places, debate camera, hook cards, text.
+Use it for **how he looks, how he moves and the sound**. The lane is only one place: other reels use other places (`guides/scenes.md`). `example/ganja-kanuni/` stays the model for a full talking reel: several places, debate camera, hook cards, text.
 
-## Start a reel from here
+## Run this clip
 ```
 bash tools/get_sounds.sh                 # once per computer: recorded instruments and effects
-bash tools/setup_lane.sh reels/<slug> && cd reels/<slug>
+bash tools/setup_reel.sh reels/<slug> manche-lane && cd reels/<slug>
 node render.mjs stills/a "20,75,130,170,190,215" && python3 sheet.py stills/a stills/a.jpg
 HASH="?k=0.4" node render.mjs stills/lo "0-242" 3      # small, fast motion preview: always do this before the full render
 node render.mjs frames "0-242" && python3 framediff.py frames --planned "50-72,88-92,109-119,150-158,172-185,200-237"
@@ -23,8 +23,8 @@ Speed: about 8.4 s a frame at full size on Claude's cloud computer (no graphics 
 | `web/move.js` | the acting: walk and run cycles, key poses, blinks, follow-through |
 | `web/story.js` | sun, camera, focus, shadow box, splashes, his card with shutter blur |
 | `web/props.js` | real 3D pots that fall, smash and scatter, plus dust |
-| `web/world.js` | the lane: brick houses, shops, flags, temple, mountains, wet stone |
-| `web/main.js` | the renderer (HDRI light, reflections, contact shadows, sun shafts, focus, camera blur, bloom) |
+| `engine/scene3d/sets/lane.js` | the lane: brick houses, shops, flags, temple, mountains, wet stone |
+| `engine/scene3d/main.js` | the renderer (light, reflections, contact shadows, sun shafts, focus, camera blur, bloom), shared by every place |
 
 ## The character: keep these fixed
 - Big round head, messy dark brown hair, natural brown skin, sleepy half-closed eyes, thick brows, a crooked half smile.
@@ -47,7 +47,7 @@ Speed: about 8.4 s a frame at full size on Claude's cloud computer (no graphics 
 
 ## World, light and camera
 - Low sun behind him, so the wet stone carries the light. Focus on him, the background soft. People are inked cards; **everything else is real 3D**, including the things that hit him.
-- Backgrounds change with the scene. Keep the light recipe: one warm key, one cool fill, reflections or haze, a few things drifting in the air.
+- Backgrounds change with the script (`guides/scenes.md`). In every place: one clear key light, one cooler fill, reflections or haze, a few things drifting in the air.
 - Frame: he takes up about 42 % of the height in a wide, and the joke gets a snap zoom until he fills the frame. At fov 40 the camera is 4.75 m away for the wide and 2.7 m for the close shot.
 - Things drifting past the lens closer than 2.2 m are hidden (big petals looked like flying paper).
 
@@ -58,4 +58,4 @@ Speed: about 8.4 s a frame at full size on Claude's cloud computer (no graphics 
 
 ## Not done yet
 - No reel with a voiceover has been made on this engine. Lip movement does not exist: talking shots need mouth shapes (`mo`, `mw`, `mr`) driven from the word timings.
-- One place (the lane) and one character. No supporting cast, no second set, no outfits.
+- One character. No supporting cast, no outfits.
