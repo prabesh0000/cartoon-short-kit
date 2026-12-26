@@ -14,6 +14,8 @@ python3 audio.py && python3 mix.py voice.mp3 music.wav sfx.wav && python3 sfx_ch
 | `web/props.js` | card and receipt that bend, snail courier, stamp, three ages of a bike, calendar, letters with wings |
 | `audio.py` | the score and effects, timed to the same frames |
 
+This voice was recorded before the goodbye line existed, so the reel ends on its question and loops. New Nepali reels end on the goodbye (`guides/comedy-style.md` §0).
+
 For a new reel copy the structure, not the shots: rewrite `KEY` and `SHOTS` from the new voice, then the acting, then the camera.
 Worth reusing: `sheet()` (paper that bends), `hold()` (3D things in a hand), `reborn` and `old` (ageing), the `ding` motif, the swell that slows down like a tape, the loop (last pose, snail and stamp land on frame 0).
 Credit: `Sound effects: Oculus Audio Pack 01 by Oculus VR, LLC, CC BY 4.0 (edited)`.
