@@ -1,9 +1,11 @@
-# The Curious Manche: reel studio
+# Curious Manche: reel studio
 
-Production kit for **The Curious Manche** (मान्छे = person), the animated reel channel of Prabesh ("Mr. P"). Loaded every session: keep it short and current.
+Production kit for **Curious Manche** (मान्छे = person; no "The" since 2026-12-26), the animated reel channel of Prabesh ("Mr. P"). Loaded every session: keep it short and current.
 
 ## What we make
-- Vertical animated reels, 1080x1920, 30 fps, **30-60 s set by the story**. Topics: stories and legends, history, trending news, surprising facts, daily Nepal problems.
+- Vertical animated reels, 1080x1920, 30 fps, **30-60 s set by the story**.
+- **Topics on Instagram, TikTok, Facebook (2026-12-26): daily Nepali life and new everyday issues**, at home and abroad: family, friends, buses, offices, bills, weddings, power cuts, queues. Everyday science only when it starts from something everyone has felt ("धुवाँ मलाई नै किन?").
+- **Not on those three any more:** smoking, weed, vape, alcohol · politics and politicians · jokes that mock a real company by name. Gold, news, sport, legends and religion are paused until he says otherwise.
 - **Instagram, TikTok, Facebook = Nepali (Devanagari), comedy style** (`guides/comedy-style.md`, one format A or B; Facebook calmer). **YouTube = English fact videos** (English script, voice and captions, storytelling style).
 - Look: the Curious Manche, an inked 2D card with natural skin, in **real 3D places with real light, chosen for each script**.
 
@@ -26,12 +28,13 @@ Examples on the current engine: **`example/license-card/` (a full talking reel: 
 ## Rules that never change
 - **Places follow the script.** List place and light for every line before any code, build what is missing in `engine/scene3d/sets/`, show one still per place. No set is the default.
 - **Character (approved 2026-12-26):** `engine/manche.js`, sheet `brand/manche_character.jpg`. Messy dark hair, sleepy eyes, green jacket, striped tee, yellow boots; funny, sarcastic, roasts. Never a dhaka topi, a white face, red cheeks or magic extras. Never 3D mesh people.
+- **His role:** the funny narrator who roasts what everyone has been through and nobody says ("सबैले भोगेको, कसैले नभनेको कुरा"). He does not have to be in every scene: a shot can show only the situation while he talks over it.
 - **Acting:** ready moves (`moves.take(t)`, `faint`, `rage` ...) and `MOODS`. Crazy faces are punches: 2-3 a reel, camera close, sound on the same frame. Never pose him by hand if a move exists. Ask before deciding how a new supporting person looks.
 - **Before the full render:** show him the stills sheet and wait for his OK, then check the movement yourself in a small preview (`HASH="?k=0.4"`).
-- **Hook:** mid-action on the strongest image. Nepali reels open with the question as a designed title card over the action. End on the twist, a bookend and one comment question.
+- **Hook:** mid-action on the strongest image. Nepali reels open with the question as a designed title card over the action. Nepali reels end on the twist and his goodbye (`guides/comedy-style.md` §4); English ones on the twist, a bookend and one comment question.
 - **Music:** cinematic, fitted to the theme, changes with the story, never a happy loop. Real recordings first (`tools/recorded.py`); synth only for what the library lacks. **Effects:** on key actions, soft (-12 dB, peaks at most 0.4x the voice). Credit line in the caption when the recorded effects are used.
 - **Voice:** never edited. Energetic, not whispered. Nepali about 2 words/s, English about 2.5; the real file rules.
-- **Text:** Nepali = key-phrase overlays; English = word captions, no hook title. Zero flags in `work/text_report.json`.
+- **Text:** Nepali = key-phrase overlays; English = word captions, no hook title. On covers and endings the big word takes its look from the scene (`guides/caption-style.md`). Zero flags in `work/text_report.json`.
 - **Facts:** verify by web search, 2+ sources for news, say plainly when uncertain.
 - Before delivering: the "Final check" list in `LESSONS.md`.
 
@@ -41,7 +44,7 @@ Examples on the current engine: **`example/license-card/` (a full talking reel: 
 - Keep the repo tidy: `scripts/` holds pending briefs, finished ones go to `scripts/done/`. No renders, frames, voiceovers or photos in git. `LESSONS.md` stays under 16 KB. Update the docs when a file moves.
 
 ## Brand
-@thecuriousmanche (fallback @curiousmanche). Profile pictures `brand/profile_orange.png`, `_blue`, `_yellow`, `manche_transparent.png`: edit `brand/profile.js`, then `node tools/profile.mjs`. Close-up faces: both eyes alike, looking at the viewer. `mascot_transparent.png` is the old mascot.
+Name shown: **Curious Manche**. Handle `curiousmanche` where it is free. Hashtag #CuriousManche. **Profile picture in use: `brand/profile.png`** (yellow, Nepali cards, name on a red sign). Also in `brand/`: `profile_orange.png`, `_blue`, `_yellow`, `manche_transparent.png`. To change them, edit `brand/profile.js`, then `node tools/profile.mjs`. Close-up faces: both eyes alike, looking at the viewer. `mascot_transparent.png` is the old mascot.
 
 ## Machine (macOS)
 `GL=gpu` is the default (`node gpucheck.mjs` once; `GL=swiftshader` is the slow fallback). `caffeinate -i` during renders. Caption fonts: "Kohinoor Devanagari", "Devanagari Sangam MN".

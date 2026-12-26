@@ -2,6 +2,13 @@
 
 **Style only, never copy.** This is the rhythm of two Hindi long-form roast scripts Mr. P likes, for original topics, jokes and characters. Nothing from those scripts is reused or translated. YouTube stays English storytelling.
 
+## 0. Who is talking
+**Curious Manche is a funny narrator.** He says what everyone has been through and nobody says, about daily life and new issues, as a roast people see themselves in. He is a friend, stuck in it like the rest of us, never above it.
+- **Two openings, both his own words:** "हैन यो नेपालमा, …" for issues and things that never work · "हामी सबैको एउटा … हुन्छ" for people and habits. Straight into the problem, no greeting.
+- **One goodbye, with a word that changes:** "म Curious Manche, अर्को ____मा भेटौँला!" The word comes from the reel and is its last joke: अँध्यारोमा (power cut), बिलमा (bill), भिडमा (bus), लाइनमा (waiting), भोजमा (wedding), खाल्टोमा (footpath). Use दुःखमा when nothing else is funny. The rest of the line never changes.
+- No second catchphrase ("ल, भयो त!" was rejected). When it all goes wrong he gives a flat stare and says nothing.
+- He talks with "म", "हामी" and "तिमी", in everyday words, with English where people really use it.
+
 ## 1. One bit, one format
 A long roast video is a chain of 40-70 s bits. A reel is **one** bit, built tight. Pick one format:
 - **A: roast a type, a trend or a belief.** A sarcastic friend talking straight to the viewer. The target is the habit or the system, never a vulnerable group. Best for myths, trends, news, daily problems.
@@ -28,15 +35,15 @@ A long roast video is a chain of 40-70 s bits. A reel is **one** bit, built tigh
 | 3-8 s | Funny label and the first absurd image |
 | 8-22 s | 2-3 escalating beats |
 | 22-27 s | The personal twist |
-| 27-30 s | Callback (loops the ending) and ONE comment question, with a stake or a side to pick |
+| 27-30 s | Callback, about a second of flat stare, then the goodbye (§0). The comment question goes in the pinned comment |
 
 It is still **one story**: believe → enter → escalate → escape → realise → twist, every line bridged ("अनि", "किनकि", "अन्तमा"). A list of jokes felt disconnected. If a line can't be drawn, rewrite it.
 
 ## 5. Daily-Nepal-problem rant (his own opener)
 - Open like a fed-up friend mid-rant: "हैन यो नेपालमा, …" and at once the problem as one drawable before and after.
-- Then: rule of three on who keeps causing it, one thing given a personality, one personal literal-logic image, and an ending that restarts the cycle into the hook.
+- Then: rule of three on who keeps causing it, one thing given a personality, one personal literal-logic image, then the goodbye.
 - Roast the system or the habit, never a named party, office, minister or person. Generic crews ("पानीवाला") are fine. No real logos or plates.
-- Question: local and easy ("तिम्रो टोलको सडक कति पटक खनियो?"). Voice: exasperated, fast, sarcastic.
+- Question (pinned comment): local and easy ("तिम्रो टोलको सडक कति पटक खनियो?"). Voice: exasperated, fast, sarcastic.
 
 ## 6. Never
 Reworded jokes from others · punching down at the poor or vulnerable · regional, religious or caste teasing · sexual or crude lines and slurs · jokes that need channel knowledge · filler.
@@ -57,7 +64,7 @@ Reworded jokes from others · punching down at the poor or vulnerable · regiona
 | Metaphor | **Drawn literally:** "my nose resigned" = the nose drops a letter and walks off |
 | Rule of three | Three framings with the same composition, the third closer, with the sting |
 | Callback | The camera and pose of frame 0 with one thing changed |
-| Clueless narrator | He is in every shot and looks at the camera after each absurd beat |
+| Narrator | He does not have to be in every shot. When he is, he looks at the camera after the absurd beat; when he is not, the situation fills the frame and his voice carries it |
 | Roast | The target is big; a normal bystander reacts |
 
 **Camera:** crash push-ins (6-8 frames) on 2-4 punchlines a reel, quiet two-shots for the realisation, a 4-6° tilt when someone invades his space, whips for "meanwhile".
@@ -70,4 +77,4 @@ Reworded jokes from others · punching down at the poor or vulnerable · regiona
 - [ ] every line can be drawn · [ ] a laugh every 6-8 s · [ ] at least one exact number
 - [ ] a rule of three, a literal-logic joke or a flipped saying
 - [ ] every quoted line makes sense · [ ] nobody punched down, nothing crude
-- [ ] callback and one comment question
+- [ ] one of the two openings (or a stronger hook), the goodbye with its own word, and one comment question for the pinned comment

@@ -29,7 +29,7 @@
 | Contrast | text ≥4.5:1, accent ≥3:1 (plate opacity rises to 92 % until both pass) |
 | Hook (top) | 76 px; plate unless the area behind is calm and contrast passes, else a soft shadow |
 | Beat (lower third) | 64 px on a plate, radius 16, padding 18 x 36, no border |
-| Cover | 92 px, hook colours, max 2 lines |
+| Cover | English: 92 px, hook colours, max 2 lines. Nepali: see "Covers and endings" |
 | Text | 2-5 words, max 2 lines, max width 780 px, centred, line height 1.35 (matras never clip), at most one accent word |
 
 **Never (style A):** outlines/strokes on letters · more than two colours · pure white/yellow/red/green/rainbow, gradient, glow or neon · emoji in the video · bouncing, spinning, shaking, typewriter or letter-by-letter effects · word-for-word captions in Nepali reels (key phrases only unless the brief asks) · in English reels, a beat that repeats words the caption already shows.
@@ -39,6 +39,23 @@
 **Safe area:** keep clear of the top ~250 px, bottom ~420 px and right ~150 px. Hook centre line y ≈ 330-420; beats in the lower third, bottom edge ≤ y 1500 (preferred beat y ≤ 1420); never over a face or the key prop (move up/down instead).
 
 **QA** (stills sheet + `text_report.json`): no `coversProtected`, `frameWarnings` empty, contrast ≥4.5 (accent ≥3) · one still per overlay · matras fully visible · not mirrored · inside the safe area · readable at arm's length.
+
+## Covers and endings: the text belongs to the scene (2026-12-26)
+Applies to the cover and the goodbye of Nepali reels. The "Never" list above is for overlays **during** the reel; here outlines, gradients, shine and glow are allowed.
+**The big word takes its colour, material and movement from the scene, so it looks different in every reel.** One fixed style for all reels was rejected. Examples, not a list to pick from:
+
+| Scene | The big word |
+|---|---|
+| Power cut | Candle gold, glowing, flickers |
+| Footpath | Cracked concrete with a piece missing |
+| Gym | Shiny steel, bends under a weight |
+| Bill | Printed like a receipt, stamped in red ink |
+| Rain | Wet and glossy, drips |
+
+**The same in every reel:** a small red tag with CURIOUS MANCHE above the text · 2-4 Nepali words · one big joke word, the others smaller and plain · a very bold font (Poppins Black / 900 works) with a dark outline · lines never touch each other or a matra · nothing important outside the middle 1080 x 1440 (Instagram's grid crop) · readable as a small thumbnail.
+**Cover picture:** his face when the reaction is the joke, the object when the object is funnier (the sleeping bulb, the endless bill).
+**Ending (about 2 s):** the same place, the flat stare or the situation, the tag, and "अर्को ____मा भेटौँला!" with the changing word big, landing on the spoken word.
+Name the look in the brief ("Cover and ending text") and show it on the stills sheet before the render.
 
 ## Word captions (English reels only)
 Reference look: one word at a time, bold white with a black outline, centred, in sync with the voice.
