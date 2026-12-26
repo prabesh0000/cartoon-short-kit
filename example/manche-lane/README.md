@@ -27,7 +27,7 @@ Speed: about 8.4 s a frame at full size on Claude's cloud computer (no graphics 
 | `engine/scene3d/main.js` | the renderer (light, reflections, contact shadows, sun shafts, focus, camera blur, bloom), shared by every place |
 
 ## The character: keep these fixed
-- Big round head, messy dark brown hair, natural brown skin, sleepy half-closed eyes, thick brows, a crooked half smile.
+- Big round head, messy dark brown hair, natural brown skin, relaxed, slightly sleepy eyes, thick brows, a crooked half smile.
 - Green jacket with a brown corduroy collar and cuffs, blue-striped cream tee, dark blue trousers, yellow boots with red laces.
 - Thick ink line around him (thicker outside than inside), pen hatching and stitches on the cloth, a little paper grain.
 - Personality: funny, sarcastic, roasts. The default face is unimpressed; the big faces are for the hits.
@@ -57,5 +57,5 @@ Speed: about 8.4 s a frame at full size on Claude's cloud computer (no graphics 
 - **Credit** when the effects are used: `Sound effects: Oculus Audio Pack 01 by Oculus VR, LLC, CC BY 4.0 (edited)`.
 
 ## Not done yet
-- No reel with a voiceover has been made on this engine. Lip movement does not exist: talking shots need mouth shapes (`mo`, `mw`, `mr`) driven from the word timings.
+- No reel with a real voiceover has been made on this engine yet. Lip movement exists (`tools/mouth.py` + `say()`, `guides/character-animation.md`) and was checked with a test voice only.
 - One character. No supporting cast, no outfits.

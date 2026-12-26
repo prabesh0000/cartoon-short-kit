@@ -4,7 +4,7 @@ Audio in, finished vertical cartoon short out. Inked 2D characters in a real 3D 
 
 - `engine/` renderer: world helpers, cards, ink pass, lens blur, grade (`main.js`), painted textures (`paint.js`),
   cast drawing (`roman.js` on top of the Pen library from mromidev/claude-animated-shorts), motion helpers (`motion.js`).
-- `engine/manche.js` **The Curious Manche**, the channel's permanent character: one numeric pose, turns 360 degrees, ready moods.
+- `engine/manche.js` **The Curious Manche**, the channel's permanent character: one numeric pose, turns 360 degrees, 26 faces from sleepy to eyes flying out. `engine/manche_moves.js`: 27 body moves and the talking mouth (`tools/mouth.py`). How to use them: `guides/character-animation.md`, shown in `example/expressions/`.
 - `engine/scene3d/` **the 3D scene engine**: `sets/` (road, office, teashop, bedroom, village, lane, `_blank` to build new ones), `looks.js` (time of day and weather), `parts.js` (houses, cars, shops, trees, furniture, rain), `cast.js` (people and cameras), `preview.js` (one still per place). How to use it: `guides/scenes.md`.
 - `example/places/` one walk through six places: **new reels start here** (`tools/setup_reel.sh`). `example/manche-lane/` the standard for the character, movement and recorded sound.
 - `example/ganja-kanuni/` the model for a full talking reel (several places, debate camera, text). `example/meat-shower/` is the earlier standard, still the model for English captions and loops. Other examples (`manjushri`, `yalambar`, `ice-capsule`, `leash-friend`) are for specific techniques.

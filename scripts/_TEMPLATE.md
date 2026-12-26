@@ -28,8 +28,8 @@ Emotion: <one emotion, start → end>. Twist: <one line>. Loop ending: <yes/no, 
 Recording: <delivery, tricky words, pauses, how the last word should sound>
 
 ## Places (from the script, never a default; `guides/scenes.md`)
-| Line | Place: set (exists) or NEW | Look (light, weather) | Props that prove the line |
-|---|---|---|---|
+| Line | Place: set (exists) or NEW | Look (light, weather) | Props that prove the line | His move + face (`guides/character-animation.md`) |
+|---|---|---|---|---|
 
 ## Visual journey
 | Line | Shot size | Visual | Motion / transition (whip, follow, fly-through, pull-out, cut) |

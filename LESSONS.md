@@ -4,6 +4,10 @@ Distilled from 25+ reels. Full per-reel history is in `docs/lessons-archive.md` 
 **After each reel:** add 2-6 bullets under "Newest" (only what is NEW and general, no build diary). When "Newest" passes ~12 bullets, fold them into the sections below and move the detail to the archive.
 
 ## Newest
+- 2026-12-26 eyes: the user saw "glitches" in the blinks. Cause: a lid drawn as a patch that was swapped for another drawing when nearly shut. **Never switch drawings at a threshold; one shape must slide, grow or fade the whole way.** Step through every blink and head turn frame by frame before showing a clip.
+- acting: ready faces and moves live in the kit (`guides/character-animation.md`); extend them there instead of posing by hand inside a reel. Crazy cartoon expressions are wanted, on punchlines, with the camera close.
+- cards: a card is redrawn only when its `key` changes. Two shots with the same time in them kept the old face; put the whole pose in the key (`person()` does now).
+- stretched takes need headroom in the drawing area (`TALL`, `SOLE` in `manche.js`), or the hair is cut off flat.
 - 2026-12-26 places: **the user wants a different scene for every need of the script; one approved set is not a house style.** Pick places and light from the lines first (`guides/scenes.md`), build what is missing, show one still per place.
 - places: what made the first drafts weak was layout, not detail: signs outside the ±1 m frame, a pole behind his head, no sunlight on the ground, a sun behind a post burning out the picture. Check one still per place at phone size.
 - places: the same set in another light reads as a new place (road by day / in the rain at night), so light is the cheapest way to add variety.

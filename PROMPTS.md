@@ -69,6 +69,12 @@ Same place, different feeling: show [road] in golden, overcast and rainNight sid
 Show me the Curious Manche in [a shop / the traffic police stop / his bedroom] first: one still, then a small motion preview, before the full reel.
 ```
 ```
+In shot [3] make him [faint / rage / dance], face [evil], camera close, with a sound on the hit. Show only that shot.
+```
+```
+Add a new move to the kit: [he climbs a ladder / rides a bike / gets an electric shock]. Show it as a strip first.
+```
+```
 Make an outfit for him for [story]: same head, hair and line, new clothes. Show a sheet with front, side, back and two moods.
 ```
 ```
