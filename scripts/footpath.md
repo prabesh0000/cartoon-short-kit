@@ -1,7 +1,7 @@
 # "फुटपाथ हिँड्न कि लड्न?" (The footpath you can't walk on): Nepali comedy rant, Instagram/TikTok/Facebook
 
 Status: **script final (locked 2026-12-24)**, voiceover recorded (2026-12-26), save it as `inbox/footpath.mp3`. Slug: `footpath`. Length: about 45-48 s at speed 1.2 (estimate; the real file rules).
-Platform + style: **Instagram + TikTok (Nepali)**, Facebook reuses it. Comedy style, Format A rant (`guides/comedy-style.md` §5), first person. On-screen text Nepali, style A. Build with `tools/setup_reel.sh` (staging: `example/ganja-kanuni/`).
+Platform + style: **Instagram + TikTok (Nepali)**, Facebook reuses it. Comedy style, Format A rant (`guides/comedy-style.md` §5), first person. On-screen text Nepali, style A. Build with `tools/setup_reel.sh` (copy the structure of `example/license-card/`).
 Emotion: fed-up (hook) → squeezed → shocked (the hole) → hopeful, then let down (parking) → chased → scolded → exasperated → playful CTA.
 Twist: a biker rides on the footpath and wants him out of the way; another shouts at him on the road to use the footpath. Nowhere is left, so "उडेर जाऊँ?". Ending: after "के तिम्रो घरतिर फुटपाथ छ?" he drops back to the hole and says the goodbye (added 2026-12-26, see "Goodbye").
 
@@ -61,7 +61,7 @@ Recording: Eleven v3, stability Creative, speed 1.2, line by line, gaps ~0.1 s. 
 | 7 | `road`, high camera on both halves | `overcast` | bikes on the path, people on the road |
 | 8 | as line 1 | `day` | shoe-box lids as wings |
 
-The people here (riders, card players) need the supporting-cast look: ask Mr. P first.
+The people here (riders, card players) are drawn like the two in `engine/people.js`: show Mr. P a sheet of them first.
 
 ## Visual journey
 | Line | Shot size | Visual | Motion / transition |
