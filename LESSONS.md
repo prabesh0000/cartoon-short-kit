@@ -4,6 +4,10 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 **After each reel:** add 2-6 bullets under "Newest" (only what is new and general, no diary). At 12 bullets, fold them into the sections below and move the detail to the archive. Keep this file under 16 KB.
 
 ## Newest
+- 2026-12-27 aama-mobile (45 s, 17 shots, 3 new indoor places): he sent the first stills back with "make sure the 3D background look with proper 3D lighting is there". Every room needs real sun through a real window (a patch on wall or floor, cast shadows), low fill light, and a camera standing 15-20 degrees to the side so a corner shows. A flat back wall seen straight on is rejected.
+- Before showing a room, render it with fill light off once: if no sun patch appears, a wall or the outside-view panel blocks it (`castShadow = false` on the panel, and check which way the window hole is mirrored).
+- Walls: `T.wallPaint` and `T.tiles`. The `plaster` texture looks like smoke stains up close, `tile` like dark planks. People take the room's light with `card: { vol: { a, dir, lit, sh } }` in a set's `tune`.
+- One place for nine shots gets dull even with new cameras: use two corners of the same set (X-ray wall, then the waiting bench at `WAIT`), and keep background people busy in it. Window panes on a wall: a `T.spot` with a `.map`.
 - 2026-12-26 license-card (first full talking reel on the 3D engine, 39.9 s, 21 shots, 6 places): put the word frames in one `KEY` table and time the acting, props, camera and sound from it. Moving one number moves everything.
 - Same spot, same framing, new light and older props = years passing. It is cheaper and clearer than a montage of places.
 - A paper in a hand goes beside the face, never in front of it; check the first still for covered eyes.

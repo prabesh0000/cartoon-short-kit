@@ -26,6 +26,9 @@ In `web/story.js`: `SCENES = [{ from: 0, to: 89, set: "road", look: "rainNight",
 | `home` | in front of his house: blue door, letter box, tin canopy, compound wall; free wall above his head | waiting, post, neighbours, time passing | `wall`, `door`, `dry: true` |
 | `trial` | driving-test ground: painted figure eight, cones, striped gate with a board | licence, exams, "I passed" | `board` |
 | `lane` | old-town brick lane, flags, temple | legends, old Kathmandu, festivals | none; he stands at z = 3.6 |
+| `livingroom` | family room: sofa (low seat, `hy: 112`), TV, calendar, lamp, two sun windows; looks `room`, `lamp` | parents, scolding, guests, TV | `wall`, `sofa`, `month`, `tv: false` |
+| `hospital` | tiled room, X-ray box, bed, windows, trolley; waiting bench at x 3.15 | doctor, injury, queues; look `tube` | `xray: false`, `board` |
+| `stairs` | ten steps up to a landing, railing, side sun; `stepAt(i)` gives each step | falling, sneaking in, carrying things | none |
 | `_blank` | plain coloured studio | explainers, giant objects, inside an idea | `color`, `floor` |
 
 | Look | Feeling | Look | Feeling |
@@ -65,5 +68,6 @@ Vertical video is narrow. In the wide shot the picture is only **±0.97 m** wide
 ## 6. Check every new place
 - [ ] One still in two different looks, seen at phone size: can you name the place in one second?
 - [ ] Sign text complete and correct, nothing growing out of his head, feet on the ground
+- [ ] A visible sun or lamp patch and cast shadows, and a camera 15-20 degrees to the side so a corner shows (rotate the camera round its look point)
 - [ ] Near, middle and far layers, and something moving
 - [ ] Added to the table in section 2
