@@ -53,7 +53,7 @@
     g.font = fontOf(ov, k); const fs = (ov.size || SIZE[ov.kind] || 64) * k;
     const tw = Math.max(...lines(ov).map((l) => g.measureText(l).width));
     const w = Math.min(MAXW, tw + 2 * PAD_X * k), h = fs * 1.35 * lines(ov).length + 2 * PAD_Y * k;
-    return [CX - w / 2, cy - h / 2, w, h];
+    return [(ov.x ?? CX) - w / 2, cy - h / 2, w, h];   // ov.x: centre of the text, when the middle is taken by a person
   };
   const inter = (a, b, m = 0) => { const x = Math.max(0, Math.min(a[0] + a[2], b[0] + b[2] + m) - Math.max(a[0], b[0] - m));
     const y = Math.max(0, Math.min(a[1] + a[3], b[1] + b[3] + m) - Math.max(a[1], b[1] - m)); return x * y; };

@@ -1,7 +1,7 @@
 // City road with a footpath: concrete houses, shutters and open shops, goods on the path, a knot of cables, traffic. For footpath, traffic, jam, bus, "नेपालमा" rants.
 // He stands at the origin on the footpath (y = 0). The road is one step down on the right (y = -0.13, from x = 0.85). The street runs away along -z.
 // opts: { hole: true, parked: 5, goods: true, broken: true, traffic: true }
-export default { look: "day", stage: [0, 0, 0], shadow: 10, tune: { day: { sun: { dir: [0.40, 0.72, -0.52], i: 5.2 } }, golden: { sun: { dir: [0.16, 0.26, -0.95], i: 3.9 }, expo: 0.82 }, morning: { sun: { dir: [0.34, 0.42, -0.80] } } }, build: (T) => {
+export default { look: "day", stage: [0, 0, 0], shadow: 10, tune: { day: { sun: { dir: [0.40, 0.72, -0.52], i: 5.2 } }, golden: { sun: { dir: [0.16, 0.26, -0.95], i: 3.9 }, expo: 0.82 }, morning: { sun: { dir: [0.34, 0.42, -0.80] } }, smog: { sun: { dir: [0.42, 0.84, 0.26], i: 5.6 }, expo: 1.12 } }, build: (T) => {
   const { M, put, bx, cyl, rbox, rnd, paint, tone, hue, look, opts, TEX, THREE } = T, wet = look.wet, n = look.night, RY = -0.13, hole = opts.hole;
   const L = (a, b, t) => a + (b - a) * t;
   // ground: footpath blocks, kerb stones in two colours, asphalt with a worn centre line, far kerb
@@ -26,6 +26,6 @@ export default { look: "day", stage: [0, 0, 0], shadow: 10, tune: { day: { sun: 
   T.tree(0.32, -9.2, 4.6, { seed: 4, n: 1300 }); T.tree(7.7, -12, 5.2, { seed: 8, n: 1000 }); T.tree(0.35, -19, 5.0, { seed: 13, n: 800 });
   if (opts.traffic !== false) { T.car(2.35, -6.6, 0.02, { color: 0x3fa39a, kind: "van", s: 1.05 }); T.car(5.6, -11.5, Math.PI, { color: 0x2f6f9a, kind: "car" }); T.car(2.3, -14.5, 0, { color: 0xb3261e, kind: "car" }); T.car(5.7, -4.2, Math.PI + 0.03, { color: 0xe9b92c, kind: "van", s: 1.05 }); T.car(2.4, -21, 0, { color: 0x3f8f5a, kind: "van" }); T.bike(3.7, -5.4, 0.05, M.blue, 0.95, RY); }
   if (n) { for (const [x, z] of [[-1.2, 1.4], [-1.2, -3.0], [-1.0, -7.6]]) T.light(x, 2.1, z, 0xffa650, 15, 6); T.light(2.35, 0.8, -3.6, 0xfff0d0, 10, 5); }
-  T.himalaya({ base: 40, amp: 56 }); if (look.raining) T.rain(); else T.motes(70, { box: [-1.6, 4, 0.2, 3, -8, 3], c: n ? [1.1, 0.7, 0.35] : [1.3, 1.25, 1.1], size: 0.8 });
+  if (opts.post) { put(cyl(0.125, 5.4, 28, 0.10), M.concrete, 0.40, 2.7, -0.62); for (const [y, c, h, r] of [[1.95, 0xd9c36a, 0.22, 0.2], [2.12, 0x8fb0c0, 0.26, -0.1], [0.72, 0xc99a8a, 0.24, 0.12]]) put(new THREE.CylinderGeometry(0.128, 0.130, h, 20, 1, true, -0.62 + r, 1.2), tone(c, { roughness: 0.95, side: 2 }), 0.40, y, -0.62); } if (!look.smog) T.himalaya({ base: 40, amp: 56 }); if (look.raining) T.rain(); else T.motes(70, { box: [-1.6, 4, 0.2, 3, -8, 3], c: n ? [1.1, 0.7, 0.35] : [1.3, 1.25, 1.1], size: 0.8 });
   T.splash(); return T.done();
 } };

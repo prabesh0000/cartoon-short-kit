@@ -38,6 +38,10 @@ In `web/story.js`: `SCENES = [{ from: 0, to: 89, set: "road", look: "rainNight",
 | `bridge` | hanging bridge over a gorge with flags, river, tea house and a yak; `deckY(z)` gives the height; looks `day`, `morning` | trekking, fear, "no way back", meeting halfway | `yak: false`, `flags: false` |
 | `airport` | departure hall: board, counters, plane, overloaded trolley; looks `tube` (evening), `room` (day) | leaving, coming home, विदेश, delays | `board: [[time, city, status]]`, `trolley: false` |
 | `brain` | a tired government office inside his head: eye windows, meter, files, red button; looks `room`, `lamp` | every "why does my body do that?" reel | `meter: 0..1`, `label`, `lids: 0..1`, `alarm`, `button`, `files1`, `files2` |
+| `rooftop_peak` | flat roof with brick parapet, flower pots, washing line, water tank, next roofs and one big invented peak (`peak.js`) | "the mountain is gone", morning, neighbours | the peak shows only in clear looks |
+| `jam` | narrow street packed with cars, exhaust in the sun, shops on the right, mountains at the end; looks `morning`, `day`, `golden` | traffic, waiting, late for the office | `parked: true` (forgotten cars with cobwebs and creepers), `queue: false` |
+| `chowk` | four roads, small island with an umbrella, zebra crossings, corner shops; empty, the reel drives the vehicles in (`exhaustAt` gives their smoke) | blame, chaos, crossing, seen from above | none |
+| `interrogation` | dark room, height lines on the wall, one swinging lamp (`lampAt(f)` in the reel gives `swing` and `on`) | suspects, questions, confessions | talking objects in `suspects.js`: `bus()`, `kiln()`, `smoke()` with `act({ lid, gx, gy, open, t })` |
 | `_blank` | plain coloured studio | explainers, giant objects, inside an idea | `color`, `floor` |
 
 | Look | Feeling | Look | Feeling |
@@ -46,6 +50,13 @@ In `web/story.js`: `SCENES = [{ from: 0, to: 89, set: "road", look: "rainNight",
 | `day` | plain daily life | `rain` | tired, stuck |
 | `morning` | fresh start | `rainNight` | drama, trouble (the most cinematic) |
 | `overcast` | dull, bad news | `room` / `tube` / `lamp` | indoors: daylight / office tubes / one warm lamp at night |
+| `smog` | winter smog by day, no sky, no hills | `smogNight` | the same after dark |
+
+**Light in the air:** a look with `air: { a, c, h, far }` (strength, colour, height it thins over, metres) glows where the sun gets in and stays dark behind houses, trees and poles; `a` 0.15-0.25, more washes the picture out. `T.glowLamp(x, y, z, { c, i, r, w, a })` is a lit lamp with halo and cone for night sets. `card.vol` shades the people from the same side as the sun.
+
+**Smoke:** `T.smoke([{ at, dir, k }], { n, h, a })` for exhaust, stoves and dust: sunlit puffs that glow when the sun is behind them. Moving things: `T.smoke((S, birthFrame, i) => ..., { m })`. **Vehicles that move:** `vehicles(toolkit)` in `engine/scene3d/vehicles.js` (`car`, `bike`, `hero()` with a real inside, `bus()` with open door and windows).
+
+`home` takes `yard: true` (open yard with a gate and a low wall neighbours can look over), `road` takes `post: true` (a wooden pole for notices).
 
 Outdoor sets take the outdoor looks, rooms take `room`, `tube` or `lamp`. Change one value for one scene with `tune: { sun: { i: 4 }, expo: 0.9 }` in that `SCENES` line. The same set in a second light counts as a new place (`road` by day, then in the rain).
 

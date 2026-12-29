@@ -1,6 +1,6 @@
 // Old-town lane: brick houses with carved windows, shops, flags, a temple at the end, wet stone. Approved in "golden"; also works at night and in rain.
 // He stands at z = 3.6; the lane runs along z and the sun sits at the far end.
-export default { look: "golden", stage: [0, 0, 3.6], shadow: 9, build: (T) => {
+export default { look: "golden", stage: [0, 0, 3.6], shadow: 9, tune: { smogNight: { sun: { dir: [0.10, 0.50, -0.86], i: 2.6 }, fog: [0x2c3050, 0.034] } }, build: (T) => {
   const { M, put, bx, rnd, pot, lath, look } = T; const THREE = T.THREE;
   // ---------- building facade on side s (-1 left, +1 right), from z0 going +z by w ----------
   const X = 2.75;
@@ -35,11 +35,11 @@ export default { look: "golden", stage: [0, 0, 3.6], shadow: 9, build: (T) => {
   const lamps = [[-2.3, 2.45, 2.1], [2.3, 2.45, 3.6], [-2.3, 2.45, 7.0], [2.3, 2.5, 8.0], [-2.3, 2.5, -2.2], [2.3, 2.5, -5.9], [-2.3, 2.5, 11.6]];
   for (const [x, y, z] of lamps) T.lamp(x, y, z);
   for (const [x, z] of [[1.7, 5.7], [-1.9, 11.8]]) T.light(x, 2.1, z, 0xffa04a, look.night ? 16 : 5, 6);
-  if (look.night) { T.light(-2.0, 2.2, 2.3, 0xff9a40, 16, 6); T.light(1.9, 2.2, -1.2, 0xffa850, 14, 7); }
+  if (look.night) { T.light(-2.0, 2.2, 2.3, 0xff9a40, 16, 6); T.light(1.9, 2.2, -1.2, 0xffa850, 14, 7); if (look.smog) { for (const [x, y, z] of [[2.3, 2.45, 3.6], [-2.3, 2.45, 2.1], [-2.3, 2.5, -2.2], [2.3, 2.5, -5.9]]) T.glowLamp(x * 0.93, y, z, { i: 9, r: 5, w: 1.3, a: 0.10, halo: 1.0 }); T.light(0, 2.4, -9, 0xff9a48, 40, 11); } }
   // wires, prayer flags, mountains
   for (let i = 0; i < 9; i++) { const z = -14 + i * 3.4, y = 5 + 1.1 * rnd(i); T.wire([-2.7, y, z], [2.7, y + 0.6 * (rnd(i + 3) - 0.5), z + 3 * (rnd(i + 8) - 0.3)]); }
   T.flags([-9, -4.6, 0.2, 3.6, 7.6, 11].map((z, r) => ({ z, ya: 4.7 + 0.5 * rnd(r), yb: 4.6 + 0.6 * rnd(r + 5) })));
-  T.himalaya();
+  if (!look.smog) T.himalaya();
   // wet stone, things in the air
   T.wetGround(T.TEX.pave, { rain: look.raining }); T.splash(); T.licence();
   if (look.raining) T.rain(); else T.petals(); if (!look.raining) T.motes(130, look.night ? { c: [1.2, 0.8, 0.4] } : {});

@@ -4,17 +4,16 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 **After each reel:** add 2-6 bullets under "Newest" (only what is new and general, no diary). At 12 bullets, fold them into the sections below and move the detail to the archive. Keep this file under 16 KB.
 
 ## Newest
+- himal, third round ("the background should look 3D"): thick even fog and a weak sun flatten everything. Keep fog 0.03-0.05, a strong low side sun, and check that houses or trees do not put the whole stage in shade. The look key `air` makes haze that real objects cut into shafts; at night light the far end of the street and the windows, not only him.
+- himal, his second round: show the thing itself, not a photo of it (the real peak vanishing beat a framed picture); if a line says "I followed X", X must be on screen in front of him; every talking object needs a mouth you can see from a phone, so check it open in a close-up still.
+- Long talking shots of one object: cut to a half-second reaction of him in the voice pause, and punch in on the last phrase.
+- 2026-12-29 himal (55 s, 18 shots): objects can act. A bus, a chimney and smoke got 3D faces with lids, eyes and a mouth driven by the voice (`engine/scene3d/suspects.js`); show their sheet first.
+- Background people carry small running jokes: neighbours rise over the wall one by one, a plate loses momo scene by scene, the policeman dozes. He asked for them ("some npc characters in bg").
+- Openverse without a key gives 10 searches a day; `|` between words finds nothing. Search one plain phrase per need, music first, and save full results with ids at once. Downloads are not limited but can be slow.
+- One real song can score a whole reel: measure its bar, cut on bar lines, let a big section start on the discovery and its own last hit on the last word.
+- Before mixing, let earshot rank 5-8 takes of a doubtful effect (`rank "an old engine cranking" files`): the right take scored z 5.5, the first pick had no match.
 - 2026-12-29 the film finish (`guides/picture-quality.md`): add `export const STYLE = FINISH` to every new reel and score the stills sheet with the ten checks there. The biggest gains were light on the people (they were flat next to a lit world), the same ink line on animals, and a prop on every empty third. Test every new effect on a finished reel too: on the demo it looked right, on license-card it smeared the text on his card.
 - 2026-12-29 nine animals, 15 moves, `camera.js`, nine places, six people (`guides/camera.md`): a shape you build yourself can be inside out and still look half right, so look at one frame very close first. A seated card goes on the **front edge** of the seat, about 0.24 m in front of the cushion's middle (exact spots are in each set's header).
-- 2026-12-27 aama-mobile (45 s, 17 shots, 3 new indoor places): he sent the first stills back with "make sure the 3D background look with proper 3D lighting is there". Every room needs real sun through a real window (a patch on wall or floor, cast shadows), low fill light, and a camera standing 15-20 degrees to the side so a corner shows. A flat back wall seen straight on is rejected.
-- Before showing a room, render it with fill light off once: if no sun patch appears, a wall or the outside-view panel blocks it (`castShadow = false` on the panel, and check which way the window hole is mirrored).
-- Walls: `T.wallPaint` and `T.tiles`. The `plaster` texture looks like smoke stains up close, `tile` like dark planks. People take the room's light with `card: { vol: { a, dir, lit, sh } }` in a set's `tune`.
-- One place for nine shots gets dull even with new cameras: use two corners of the same set and keep background people busy in it. Window panes on a wall: a `T.spot` with a `.map`.
-- 2026-12-26 license-card (first full talking reel on the 3D engine, 39.9 s, 21 shots, 6 places): put the word frames in one `KEY` table and time the acting, props, camera and sound from it. Moving one number moves everything.
-- A paper in a hand goes beside the face, never in front of it; check the first still for covered eyes.
-- A change that is the joke (hair falling) needs about 0.8 s on screen before the cut. Start it on the word before.
-- Text is always planned at 1080x1920; the small previews (`?k=0.4`) now show it too.
-- `mix.py` caps the effects by their loudest peak: round off one hard thud (`soft()` in `example/license-card/audio.py`) or it silences the others.
 
 ## What the user decided (the latest instruction always wins; flag a conflict once)
 - **Character:** the Curious Manche in `engine/manche.js`: natural skin, messy dark hair, green jacket. No dhaka topi, no white face, no gimmicks. Crazy cartoon faces are wanted, on the punchlines.
@@ -30,6 +29,7 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 - Real people in news: every claim from 2+ sources, "आरोप छ" and "दोष प्रमाणित भएको छैन". Legends: never call them false; confirm what science confirms and hedge the rest ("सम्भवतः"). Money: no buy or sell advice, "Not financial advice".
 
 ## Workflow and machine
+- 2026-12-26 license-card (first full talking reel on the 3D engine, 39.9 s, 21 shots, 6 places): put the word frames in one `KEY` table and time the acting, props, camera and sound from it. Moving one number moves everything.
 - `git pull` first; check new remote branches for the brief too. Never rebuild the engine from memory.
 - The voice file rarely has the brief's name. Match it to the script, and time what was said, not what was written.
 - Stills sheet and `text_report.json` before every long render. Look at the sheet yourself first.
@@ -55,6 +55,12 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 - Date every figure and check it again on render day. "Less than others" is not "less". Instagram: 5 hashtags at most.
 
 ## Places and light
+- 2026-12-27 aama-mobile (45 s, 17 shots, 3 new indoor places): he sent the first stills back with "make sure the 3D background look with proper 3D lighting is there". Every room needs real sun through a real window (a patch on wall or floor, cast shadows), low fill light, and a camera standing 15-20 degrees to the side so a corner shows. A flat back wall seen straight on is rejected.
+- Before showing a room, render it with fill light off once: if no sun patch appears, a wall or the outside-view panel blocks it (`castShadow = false` on the panel, and check which way the window hole is mirrored).
+- Walls: `T.wallPaint` and `T.tiles`. The `plaster` texture looks like smoke stains up close, `tile` like dark planks. People take the room's light with `card: { vol: { a, dir, lit, sh } }` in a set's `tune`.
+- One place for nine shots gets dull even with new cameras: use two corners of the same set (X-ray wall, then the waiting bench at `WAIT`), and keep background people busy in it. Window panes on a wall: a `T.spot` with a `.map`.
+- Same spot, same framing, new light and older props = years passing. It is cheaper and clearer than a montage of places.
+- A change that is the joke (hair falling) needs about 0.8 s on screen before the cut. Start it on the word before.
 - Pick place and light from the lines before any code, build what is missing, show one still per place at phone size.
 - Weak first drafts are layout, not detail: signs outside ±1 m, a pole behind his head, no sunlight on the ground, a sun behind a post burning out the picture.
 - Behind a glass counter people look washed out: `glass: false` in that shot.
@@ -86,17 +92,21 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 - Frame-diff spikes come from fast pans over dense detail, one-frame pose switches, things that appear in one frame, big zooms. Fix: blur range, slower, cut on a word, or fade in over 10 frames.
 
 ## Cards and drawing
+- A paper in a hand goes beside the face, never in front of it; check the first still for covered eyes.
+- Behind a glass counter people look washed out: `glass: false` in that shot.
 - A card is redrawn only when its `key` changes: put the whole pose in it. Every card id is unique in a frame.
 - Keep effects and stretched poses inside the drawing area (`TALL`, `SOLE`, `WIDE`), or they are cut off in a straight line.
 - Close-up faces: both eyes alike and looking at the viewer. One half-shut eye with a side glance looked weird.
 - Zoom in on the joints of 10 poses before animating a new character.
 
 ## Text
+- Text is always planned at 1080x1920; the small previews (`?k=0.4`) now show it too.
 - All text in `work/text.json`. `protect: true` on faces and hero props only, not on full-frame cards. Fix warnings in the shot, never in the check.
 - When faces fill the frame there is no free slot: put the overlay on the next insert, or lock it low (`"lock": true, "y": 1440`).
 - English captions: keep y 1000-1300 free of faces and props.
 
 ## Sound
+- `mix.py` caps the effects by their loudest peak: round off one hard thud (`soft()` in `example/license-card/audio.py`) or it silences the others.
 - `mix.py`: music -6 dB, effects -12 dB, peaks at most 0.4x the voice. No ducking, one gain, a limiter.
 - Judge masking in the 300 Hz-4 kHz band: the bed about 8 dB under the voice. Fix the arrangement (lower octave, fewer notes, hits in the gaps), not the level.
 - A hit on a spoken word masks it: 2 frames before the word, or in the gap after it. The music drops out under a punchline.
@@ -104,6 +114,15 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 - Mostly short taps (footsteps): `R.write(sfx_level=.046)`. Whooshes line up by their peak (`sync=peak(x)`).
 - Same sound for the same joke every time (a motif).
 - Loop endings: wrap the stems onto the start, no fade, and the last camera lands on the first one.
+
+## From "जाम" (2026-12-30)
+- A flat background was three things: sun from the camera side, too much fill light, a wall of equal blocks at the end of the street. Side sun, `hemi` about 1.0, `envI` .6, open sky with mountains, less `paint` and `dof`.
+- Check that the sun reaches the stage: vans and houses next to it shade it. Leave a gap in the row on the sun side.
+- Switching from walk to idle in one frame turns a person see-through (motion blur mixes both poses): `mix()` over about 10 frames.
+- Mirrors and posts of a car hide whoever stands at the window: look at every face at full size.
+- He sent v1 back for animation, light and camera: seven shots shared one front view and nothing else moved. Give every line its own camera idea, let the world move without him (creeping lanes, walkers, a passing bike), and look at a strip of 12 frames per shot, not at single stills.
+- He asked for horns, cars and buses in the background "but it should not distract": a separate `street.wav` from real recordings (`mix.py --bed street.wav --bed-lvl 0.15`), far horns, engines per shot. Then he corrected it: street sound ONLY in scenes where the vehicles are the subject, nothing under the others.
+- Several people blaming each other: put all of them in one place and whip the camera along the pointing arm, no cuts.
 
 ## Final check before showing anything
 `framediff.py` with the planned events · `flicker.py` · `audit.py` and `sfx_check.py` · `text_report.json` clean · every line has its picture · nothing cut by the frame edge or growing through something · `nb_read_frames` = TOTAL · no frozen span of 0.4 s, no black frame · about -14 LUFS, peak under -1 dBFS in the finished MP4 · one full-size look at every shot.
