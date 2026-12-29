@@ -29,6 +29,15 @@ In `web/story.js`: `SCENES = [{ from: 0, to: 89, set: "road", look: "rainNight",
 | `livingroom` | family room: sofa (low seat, `hy: 112`), TV, calendar, lamp, two sun windows; looks `room`, `lamp` | parents, scolding, guests, TV | `wall`, `sofa`, `month`, `tv: false` |
 | `hospital` | tiled room, X-ray box, bed, windows, trolley; waiting bench at x 3.15 | doctor, injury, queues; look `tube` | `xray: false`, `board` |
 | `stairs` | ten steps up to a landing, railing, side sun; `stepAt(i)` gives each step | falling, sneaking in, carrying things | none |
+| `bus` | inside a city bus: aisle, seats facing us, swinging straps, city sliding past; looks `room`, `lamp` | conductor, crowd, "one more fits", commuting | `board`, `speed: 0` (stuck in traffic), `seat`, `garland: false` |
+| `shop` | grocery (किराना) from the customer's side: counter, full shelves, scale, fridge right, vegetables and sacks left; looks `room`, `lamp` | prices, credit, change, neighbours | `note`, `fridge: false` |
+| `classroom` | green board, platform, teacher's desk, letter chart, window sun | exams, school memories, explaining something on the board | `board`, `empty: true` (no benches in front) |
+| `wedding` | party tent: stage with two gold chairs, marigolds, lights, guest tables, buffet; looks `lamp` (default), `room` | weddings, relatives, food, "when is yours?" | `board`, `seats: false`, `food: false` |
+| `rooftop` | the roof (छत): washing, water tank, city, snow mountains, cat, crow, kites; looks `golden`, `day`, `morning`, `night` | thinking, phone calls, winter sun, neighbours, endings | `wash`, `cat`, `crow`, `kites`: `false` removes them |
+| `square` | temple square (invented temple): pigeons, cow, monkey, bell, flower seller; looks `morning`, `day`, `golden`, `night`, `rain` | festivals, crowds, Saturday, tourists | `pigeons: 9`, `fly: 24` (frame they take off), `cow: false`, `monkey: false` |
+| `bridge` | hanging bridge over a gorge with flags, river, tea house and a yak; `deckY(z)` gives the height; looks `day`, `morning` | trekking, fear, "no way back", meeting halfway | `yak: false`, `flags: false` |
+| `airport` | departure hall: board, counters, plane, overloaded trolley; looks `tube` (evening), `room` (day) | leaving, coming home, विदेश, delays | `board: [[time, city, status]]`, `trolley: false` |
+| `brain` | a tired government office inside his head: eye windows, meter, files, red button; looks `room`, `lamp` | every "why does my body do that?" reel | `meter: 0..1`, `label`, `lids: 0..1`, `alarm`, `button`, `files1`, `files2` |
 | `_blank` | plain coloured studio | explainers, giant objects, inside an idea | `color`, `floor` |
 
 | Look | Feeling | Look | Feeling |

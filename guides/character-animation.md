@@ -18,7 +18,8 @@ person("manche", (t) => say(moves.talk(t), MOUTH, t + start), t, { ... })       
 | Getting around | `walk` `run` `panicRun` `sneak` `jump` `spin` |
 | Big reactions | `take` (eyes fly out) `faint` `slip` `scared` `sneeze` `facepalm` `doze` (falls asleep, jumps awake) |
 | Feelings | `laugh` `cry` `rage` `love` `celebrate` `sick` `dance` `money` |
-| Presenting | `idle` `talk` `think` `roast` (hands on hips, eyebrows dance) `wave` `clap` |
+| Presenting | `idle` `talk` `think` `roast` (hands on hips, eyebrows dance) `wave` `clap` `lecture` (Kaka) `beckon` (Khalasi) `shrug` `namaste` |
+| Everyday | `sit` (`hy` 112-118) `hang` (bus strap) `squeeze` (crowd) `phone` `write` (credit book) `carry` `skip` (child) `pet` `shoo` `yawn` `zap` (electric shock) |
 
 ## Faces (`MOODS`)
 Everyday: `wry` `smug` `deadpan` `fedup` `stroll` `laugh` `shock` `lookUp` `panic` · Crazy: `eyePop` `scream` `laughCry` `rage` `love` `money` (रु eyes) `awe` `beg` `evil` `sus` `scared` `cry` `sick` `dizzy` `ko` `asleep` `tongue`.
@@ -32,7 +33,7 @@ In `story.js`: `const MOUTH = await (await fetch("./mouth.json")).json();`. Loud
 
 ## Other people, and changes to him
 `engine/people.js` holds people drawn by the same hand: `person("cop", act, t, { who: PEOPLE.traffic, at, look })`. They use every move, face and the talking mouth. A new one is a few colours plus `hair: "short"`, `shut: 1` (buttoned uniform), `tie`, `badge`, `moustache`, `glasses`, `hat: "cap" | "helmet"`. Ask Mr. P how a new person should look, then show a sheet.
-Also in `who`: `hair: "bun" | "none"`, `glasses: 1 | "low" | "up"`, `ear`, `lash`, `kurta`, `shawl`, `long` (coat), `steth`, `shoe: "slipper"`, `bare: "lA" | "lB"`, `cast: "lA" | "lB"`, `castArm`, `brace`, `glint` (shiny head). Ready people: `aama`, `buba`, `doctor`, `patientArm`, `patientLeg`, `patientNeck` (approved 2026-12-27). Aama's move is `moves.point(t, { side, dy, look })`. Check looks with `node tools/peoplesheet.mjs <layout.js> <out.png>`. Hand props: `T.phone("smart" | "button")`, `T.crutch()`.
+Also in `who`: `hair: "bun" | "none"`, `glasses: 1 | "low" | "up"`, `ear`, `lash`, `kurta`, `shawl`, `long` (coat), `steth`, `shoe: "slipper"`, `bare: "lA" | "lB"`, `cast: "lA" | "lB"`, `castArm`, `brace`, `glint` (shiny head). Ready people: `aama`, `buba`, `doctor`, `patientArm`, `patientLeg`, `patientNeck` (approved 2026-12-27). New on 2026-12-29, looks not approved yet: `sathi` (late friend), `kaka` (knows everything), `sahuni` (shopkeeper), `khalasi` (bus conductor), `miss` (teacher), `bhai` (school kid, `size: 0.78`). Aama's move is `moves.point(t, { side, dy, look })`. Check looks with `node tools/peoplesheet.mjs <layout.js> <out.png>`. Hand props: `T.phone("smart" | "button")`, `T.crutch()`.
 `who` also changes the Curious Manche over time, every value blends: `{ beard: 0..1.4, bald: 0..1, fall: seconds since his hair started falling, web: 0..1 }` (three years of waiting in `example/license-card/`).
 **Things in a hand are real 3D:** `hold(pose, "B", { at, c: cameraPosition })` in `cast.js` gives the world point of a hand; see `papersAt` in `example/license-card/web/shots.js`.
 

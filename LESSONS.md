@@ -4,15 +4,15 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 **After each reel:** add 2-6 bullets under "Newest" (only what is new and general, no diary). At 12 bullets, fold them into the sections below and move the detail to the archive. Keep this file under 16 KB.
 
 ## Newest
+- 2026-12-29 the film finish (`guides/picture-quality.md`): add `export const STYLE = FINISH` to every new reel and score the stills sheet with the ten checks there. The biggest gains were light on the people (they were flat next to a lit world), the same ink line on animals, and a prop on every empty third. Test every new effect on a finished reel too: on the demo it looked right, on license-card it smeared the text on his card.
+- 2026-12-29 nine animals, 15 moves, `camera.js`, nine places, six people (`guides/camera.md`): a shape you build yourself can be inside out and still look half right, so look at one frame very close first. A seated card goes on the **front edge** of the seat, about 0.24 m in front of the cushion's middle (exact spots are in each set's header).
 - 2026-12-27 aama-mobile (45 s, 17 shots, 3 new indoor places): he sent the first stills back with "make sure the 3D background look with proper 3D lighting is there". Every room needs real sun through a real window (a patch on wall or floor, cast shadows), low fill light, and a camera standing 15-20 degrees to the side so a corner shows. A flat back wall seen straight on is rejected.
 - Before showing a room, render it with fill light off once: if no sun patch appears, a wall or the outside-view panel blocks it (`castShadow = false` on the panel, and check which way the window hole is mirrored).
 - Walls: `T.wallPaint` and `T.tiles`. The `plaster` texture looks like smoke stains up close, `tile` like dark planks. People take the room's light with `card: { vol: { a, dir, lit, sh } }` in a set's `tune`.
-- One place for nine shots gets dull even with new cameras: use two corners of the same set (X-ray wall, then the waiting bench at `WAIT`), and keep background people busy in it. Window panes on a wall: a `T.spot` with a `.map`.
+- One place for nine shots gets dull even with new cameras: use two corners of the same set and keep background people busy in it. Window panes on a wall: a `T.spot` with a `.map`.
 - 2026-12-26 license-card (first full talking reel on the 3D engine, 39.9 s, 21 shots, 6 places): put the word frames in one `KEY` table and time the acting, props, camera and sound from it. Moving one number moves everything.
-- Same spot, same framing, new light and older props = years passing. It is cheaper and clearer than a montage of places.
 - A paper in a hand goes beside the face, never in front of it; check the first still for covered eyes.
 - A change that is the joke (hair falling) needs about 0.8 s on screen before the cut. Start it on the word before.
-- Behind a glass counter people look washed out: `glass: false` in that shot.
 - Text is always planned at 1080x1920; the small previews (`?k=0.4`) now show it too.
 - `mix.py` caps the effects by their loudest peak: round off one hard thud (`soft()` in `example/license-card/audio.py`) or it silences the others.
 
@@ -57,7 +57,8 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 ## Places and light
 - Pick place and light from the lines before any code, build what is missing, show one still per place at phone size.
 - Weak first drafts are layout, not detail: signs outside ±1 m, a pole behind his head, no sunlight on the ground, a sun behind a post burning out the picture.
-- The same set in another light reads as a new place.
+- Behind a glass counter people look washed out: `glass: false` in that shot.
+- The same set in another light reads as a new place. Same framing, new light and older props = years passing.
 - Loose particles stay 2.2 m or more from the lens. A person beside a wall or counter stands 0.6 m in front of it, or the card cuts through.
 - Two faces of the same height flicker: offset stacked surfaces by 1-2 cm. Big ground planes sit well below any pit.
 - Time-lapse in one shot: blend whole looks by key frames, sweep the sun so shadows wheel, age one thing per beat.

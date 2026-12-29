@@ -2,6 +2,7 @@
 # New reel project:  bash tools/setup_reel.sh reels/<slug> [example]
 # Copies the scene engine (every place in engine/scene3d/sets), the character and the tools. The story files come from an example:
 #   license-card (a full talking reel: 21 shots, 6 places, other people, props, text) ·
+#   animals-angles (13 camera moves in 18 s, an animal in every place) ·
 #   places (default: six places in one clip, he walks through them) manche-lane (one place, a finished gag with falling pots) or expressions (faces and body moves).
 # Needs node 22.6+, python3 with numpy + Pillow, ffmpeg, Playwright Chromium. No network.
 set -e
