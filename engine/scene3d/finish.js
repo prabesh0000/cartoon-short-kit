@@ -8,8 +8,8 @@
 //   lines  hand-drawn focus lines behind the figure for one big reaction: export const fxAt = (f) => ({ lines: 0..1, at: [0.5, 0.6], c: [1.2, 1.1, 0.9] })
 // story.js:  import { FINISH } from "./finish.js"; export const STYLE = FINISH;   or { ...FINISH, paint: 0.6 }.  A look or a scene can change it: tune: { style: { gobo: "window", rimC: [1.6, 1.0, 0.5], expo: 1.1 } }
 /** light and shade on people for places that do not set their own */
-export const BODY = { a: 0.85, lit: [1.13, 1.07, 0.97], sh: [0.64, 0.61, 0.76] };
-export const FINISH = { rim: 1, paint: 1, pop: 1, gobo: "leaf", goboK: 0.7, ink: 1, dof: 0.62 };
+export const BODY = { a: 0.85, lit: [1.20, 1.13, 1.02], sh: [0.74, 0.70, 0.84] };
+export const FINISH = { rim: 1, paint: 0.8, pop: 0.5, sat: 1.07, con: 0.05, expo: 1.17, fill: 0.72, key: 1.25, gobo: "leaf", goboK: 0.7, ink: 1, dof: 0.62 };
 const GOBO = { none: 0, leaf: 1, cloud: 2, window: 3 };
 export const finish = ({ THREE, S, H, K, rt, noise }) => {
   const st = S.STYLE, V3 = (...a) => new THREE.Vector3(...a), px1 = H / 1920;
@@ -39,7 +39,7 @@ export const finish = ({ THREE, S, H, K, rt, noise }) => {
     float fig(vec2 p, float z){ float a=texture2D(tP,p).a*step(ld(dP,p),z*1.12), b=texture2D(tC,p).a*step(ld(dC,p),z*1.12); return max(a,b); }
     void main(){ vec3 c=texture2D(t,v).rgb; float z=lz(v), ap=texture2D(tP,v).a, zp=ld(dP,v), ac=texture2D(tC,v).a, zc=ld(dC,v); float person=step(.4,ap)*step(zp,z*1.0015+.004), beast=step(.4,ac)*step(zc,z*1.006+.006), figM=max(person,beast), zf=person>.5?zp:zc;
       float unit=1./(2.*tanY)/px.y; /* pixels per metre at one metre */
-      if(figM<.5){ float y=dot(c,vec3(.25,.6,.15)), far01=smoothstep(foc*1.05,foc*4.5,z); c=mix(c,vec3(y),.24*far01*popK); c=mix(c,air,.09*far01*popK); float s=texture2D(tS,v).r; c=mix(c,air*1.02,.17*popK*smoothstep(.05,.75,s)*smoothstep(foc*1.02,foc*1.5,z)); vec2 e=(v-.5)*vec2(1.,.8); c*=1.-.26*popK*(1.-smoothstep(.0,.45,s))*smoothstep(.16,.62,length(e)); }
+      if(figM<.5){ float y=dot(c,vec3(.25,.6,.15)), far01=smoothstep(foc*1.05,foc*4.5,z); c=mix(c,vec3(y),.18*far01*popK); c=mix(c,air,.07*far01*popK); float s=texture2D(tS,v).r; c=mix(c,air*1.02,.12*popK*smoothstep(.05,.75,s)*smoothstep(foc*1.02,foc*1.5,z)); vec2 e=(v-.5)*vec2(1.,.8); c*=1.-.26*popK*(1.-smoothstep(.0,.45,s))*smoothstep(.16,.62,length(e)); }
       if(lineK>0.&&figM<.5){ vec2 q=(v-lineP)*vec2(.5625,1.); float r=length(q), a=(atan(q.y,q.x)/6.28318+.5)*84., id=floor(a), h=fract(sin(id*12.9898+lineS*3.7)*43758.5), g=fract(sin(id*78.233+lineS*1.9)*12543.1); float w=(.10+.36*g)*smoothstep(.0,.34,r-.24-.24*h); float l=smoothstep(w,w*.72,abs(fract(a)-.5))*step(.30,h)*step(.001,w); c=mix(c,lineC,l*lineK*.86); }
       if(inkK>0.&&beast<.5&&texture2D(tS,v).r>.003){ float zn=1e4; for(int i=0;i<8;i++){ float a=float(i)*.7854; for(int j=1;j<3;j++){ vec2 u=v+vec2(cos(a),sin(a))*float(j)*6.*px1*px; if(texture2D(tC,u).a>.4) zn=min(zn,ld(dC,u)); } }
         if(zn<z*1.03+.02&&(person<.5||zn<zp*.99)){ float R=inkK*clamp(.020*unit/zn,2.2*px1,12.*px1), o=0.; for(int i=0;i<20;i++){ float a=float(i)*.31416; for(int j=1;j<4;j++){ vec2 u=v+vec2(cos(a),sin(a))*float(j)*.3333*R*px; o+=smoothstep(.15,.85,texture2D(tC,u).a)*step(ld(dC,u),zn*1.25); } } c=mix(c,inkC,smoothstep(.05,.17,o/60.)*(1.-smoothstep(.50,.72,o/60.))*(1.-smoothstep(2.5,7.,coc(zn)*px.y*1920.))*.95); } }

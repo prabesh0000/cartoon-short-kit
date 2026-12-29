@@ -9,13 +9,13 @@ export const STYLE = FINISH; // the film finish: rim light, painted distance, on
 const SHOTS = [
   [0, "square", "morning", { fly: 24, monkey: true }, (u) => orbit(O, u, { from: 66, to: -10, d: 3.5, h: 0.42, h1: 0.75, y: 0.95, fov: 46 })],                      // walk round him; the pigeons go up
   [48, "square", "morning", { fly: -400 }, (u) => from([-1.55, 0, -1.72], { a: L(30, 22, E.io(u)), d: L(2.6, 1.75, E.io(u)), h: 0.62, y: 0.66, fov: 38 })],       // the cow who will not move
-  [90, "square", "morning", { fly: -400 }, (u, t) => shake(crash([0.98, 0.56, -3.1], t - 8, { a: 8, d0: 3.4, d1: 1.05, y0: 0.45, y1: 0.50 }), t - 14, 0.4)],     // crash zoom on the monkey
+  [90, "square", "morning", { fly: -400 }, (u, t) => shake(crash([0.98, 0.56, -3.1], t - 8, { a: 8, d0: 3.6, d1: 1.42, y0: 0.40, y1: 0.36 }), t - 14, 0.4)],     // crash zoom on the monkey
   [128, "rooftop", "golden", {}, (u) => crane(O, u, { a: 26, a1: 4, d0: 2.6, d1: 6.8, h0: 0.95, h1: 3.7, y0: 1.05, y1: 0.75 })],                                   // up over the roof while he yawns
   [182, "rooftop", "golden", {}, (u) => from([-2.8, 0.59, -1.10], { a: L(27, 18, u), d: L(1.38, 1.06, E.io(u)), h: 0.47, y: 0.20, fov: 40 })],                         // the cat
   [216, "bridge", "day", { yak: false }, (u, t) => hand(over([-0.36, 0, 0], [0.02, 0, yakZ(t) + 0.4], { side: 1.35, back: 1.75, h: 1.36, y: 0.62 }), t / 30, 1.4)],                    // past his shoulder at the yak
   [258, "bridge", "day", { yak: false }, (u) => vertigo([0.10, 0, 0], u, { a: 0, d0: 4.6, d1: 1.45, size: 1.50 })],                                                               // he understands
   [294, "bus", "room", {}, (u, t) => hand(from([0.05, 0, -0.3], { a: L(-4, 4, u), d: L(3.75, 3.4, u), h: 1.02, y: 0.90 }), t / 30, 2.6)],                              // hand-held in the crowd
-  [340, "airport", "tube", {}, (u) => orbit([0, 0, -0.1], u, { from: -11, to: 9, d: 4.7, h: 1.0, y: 1.12 })],                                                         // half a circle in the hall
+  [340, "airport", "tube", {}, (u) => orbit([0, 0, -0.1], u, { from: -2, to: 9, d: 5.0, d1: 4.5, h: 1.0, y: 1.12 })],                                                         // half a circle in the hall
   [384, "brain", "room", { meter: 0.93 }, (u) => push(O, u, { a: 3, d0: 5.6, d1: 3.2, h0: 1.5, h1: 1.1, y0: 1.45, y1: 1.18 })],                                         // into the office in his head
   [426, "brain", "lamp", { alarm: true, meter: 1, label: "डर", lids: 0.1 }, (u, t) => dutch(shake(from([0.15, 0, -0.2], { a: L(-16, -8, u), d: L(3.1, 2.5, u), h: 0.7, y: 1.1, fov: 46 }), t - 14, 1.2), 9)], // alarm, tilted
   [462, "shop", "room", {}, (u, t) => whip(from([0.45, 0.16, -1.72], { a: 4, d: 2.35, h: 1.1, y: 1.06 }), from([1.60, 1.80, -0.28], { a: -24, d: 1.95, h: 0.10, y: 0.27 }), (t - 18) / 9)],   // whip from her to the rooster
@@ -24,7 +24,7 @@ const SHOTS = [
 export const TOTAL = 550, SCENES = SHOTS.map(([a, set, look, opts], i) => ({ from: a, to: (SHOTS[i + 1]?.[0] ?? TOTAL) - 1, set, look, opts }));
 const film = shots(SHOTS.map((s) => [s[0], s[4]]), TOTAL); export const camAt = film.camAt, sameShot = film.sameShot;
 const at = (f) => { const i = film.at(f); return [i, f - SHOTS[i][0], (f - SHOTS[i][0]) / 30]; };
-const ME = [cut([[0, moves.idle], [0.75, moves.take]]), (t) => moves.shoo(t), null, cut([[0, moves.yawn], [2.5, moves.idle]]), null, (t) => moves.idle(t), cut([[0, moves.idle], [0.35, (u) => moves.scared(u)]]), (t) => moves.hang(t), (t) => moves.shrug(Math.max(0, t - 0.25)), null, (t) => (t < 0.45 ? moves.panicRun(t) : moves.zap(t - 0.45)), null, (t) => moves.pet(t, { dy: 26 })];
+const ME = [cut([[0, (u) => moves.idle(u, { arms: "pocket", seed: 1, first: 0.05 })], [0.75, moves.take]]), (t) => moves.shoo(t), null, moves.yawn, null, (t) => moves.idle(t, { first: 0.1 }), cut([[0, (u) => moves.idle(u, { first: 0.02, f: MOODS.shock })], [0.30, (u) => moves.scared(u)]]), (t) => moves.hang(t), cut([[0, (u) => moves.idle(u, { arms: "pockets", seed: 4, first: 0.02 })], [0.50, moves.shrug]]), null, (t) => (t < 0.45 ? moves.panicRun(t) : moves.zap(t - 0.45)), null, (t) => moves.pet(t, { dy: 26 })];
 export const cardsAt = (f, c, look) => { const [i, s, t] = at(f), lens = c.position, who = (id, w, act, p, o = {}) => person(id, act, t, { at: p, look, who: w, c: lens, ...o }), me = (p, o) => who("manche", undefined, ME[i], p, o);
   switch (i) {
     case 0: return [me(O, { dir: 8 })];

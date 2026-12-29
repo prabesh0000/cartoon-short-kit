@@ -18,7 +18,8 @@ person("manche", (t) => say(moves.talk(t), MOUTH, t + start), t, { ... })       
 | Getting around | `walk` `run` `panicRun` `sneak` `jump` `spin` |
 | Big reactions | `take` (eyes fly out) `faint` `slip` `scared` `sneeze` `facepalm` `doze` (falls asleep, jumps awake) |
 | Feelings | `laugh` `cry` `rage` `love` `celebrate` `sick` `dance` `money` |
-| Presenting | `idle` `talk` `think` `roast` (hands on hips, eyebrows dance) `wave` `clap` `lecture` (Kaka) `beckon` (Khalasi) `shrug` `namaste` |
+| Standing | `idle` (changes legs every 2 s, glances, breathes; `arms: "easy" \| "pocket" \| "pockets" \| "hip" \| "hips" \| "fold"`, `seed` another rhythm for each person, `first` seconds until he first moves, `look: 0` eyes stay on the lens) `wait` (arms folded, tapping foot, eyes to the sky) `scratch` (back of the head, no idea) |
+| Presenting | `talk` `think` `roast` (hands on hips, eyebrows dance) `wave` `clap` `lecture` (Kaka) `beckon` (Khalasi) `shrug` `namaste` |
 | Everyday | `sit` (`hy` 112-118) `hang` (bus strap) `squeeze` (crowd) `phone` `write` (credit book) `carry` `skip` (child) `pet` `shoo` `yawn` `zap` (electric shock) |
 
 ## Faces (`MOODS`)
@@ -46,4 +47,5 @@ Also in `who`: `hair: "bun" | "none"`, `glasses: 1 | "low" | "up"`, `ear`, `lash
 - Eyelids rest at 0 (wide open) or from 0.27 up. Between them the lid is only a thin dash, fine in a blink, odd in a hold.
 - Hands stay below the chin or beside the head. A hand at the mouth can read as smoking, a single raised finger as rude.
 - Falls (`faint`, `slip`) need about 1.5 m of free floor: `faint` falls to screen right, `slip` to screen left. Start him on the other side and pull the camera back 0.4 m.
+- **Never open a shot on a man standing straight with his arms down.** Start the move on the first frame (`yawn` droops at once), or give him a stance: `idle` with a hand in the pocket and `first: 0.05`, `wait`, `scratch`. Two people side by side get different `arms` and `seed`. Pockets need the jacket, so only for him.
 - A new move goes into `manche_moves.js` (key poses in `K`, loops in `RAW`), so every later reel has it. Check it as a strip of 10 small frames before using it.

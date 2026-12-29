@@ -1,10 +1,10 @@
 // The roof (छत): washing line, water tank, plant tins, parapet with a crow, a cat asleep in the sun, the whole city and the snow mountains behind. Built all the way round, so the camera can circle.
 // He stands at the origin. The parapet is at x ±2.7, z -2.5 and z 3.1. Looks: golden (default), day, morning, night, overcast.
 // opts: { wash: false, cat: false, crow: false, kites: false }
-export default { look: "golden", stage: [0, 0, 0], shadow: 7, tune: { golden: { sun: { dir: [-0.46, 0.30, -0.84], i: 5.4 }, wet: 0, card: { contact: 0.35 } } }, style: { gobo: "cloud", goboK: 0.5, goboHi: 1.13, expo: 1.23 }, build: (T) => {
+export default { look: "golden", stage: [0, 0, 0], shadow: 7, tune: { golden: { sun: { dir: [-0.58, 0.46, -0.67], i: 5.6 }, wet: 0, card: { contact: 0.35 } } }, style: { gobo: "cloud", goboK: 0.5, goboHi: 1.13, expo: 1.23 }, build: (T) => {
   const { M, put, bx, cyl, ball, rbox, rnd, paint, wallPaint, tone, hue, look, opts, TEX, THREE } = T, n = look.night, con = paint("concrete", 0xe2cdb4), pla = paint("plaster", 0xe8a978);
   // our house under us, then the roof slab
-  put(bx(5.6, 9, 5.8, 1.8), pla, 0, -4.56, 0.3); T.floor(paint("concrete", 0xfffffe, { color: new THREE.Color(1.22, 1.08, 0.94) }), { w: 5.6, d: 5.8, x: 0, z: 0.3, uv: 2.2 });
+  put(bx(5.6, 9, 5.8, 1.8), pla, 0, -4.56, 0.3); T.floor(paint("screed", 0xfffffe, { color: new THREE.Color(1.34, 1.16, 0.98) }), { w: 5.6, d: 5.8, x: 0, z: 0.3, uv: 2.6 });
   for (const [w, d, x, z] of [[5.8, 0.16, 0, -2.55], [5.8, 0.16, 0, 3.15], [0.16, 5.8, -2.8, 0.3], [0.16, 5.8, 2.8, 0.3]]) { put(bx(w, 0.52, d, 1.6), paint("brick", 0xe29a7a), x, 0.26, z); put(bx(w + 0.08, 0.07, d + 0.10), con, x, 0.555, z); }
   // steel rods waiting for the next floor, tied with a flag
   for (const [x, z] of [[-2.55, -2.35], [2.55, -2.35], [2.55, 2.95], [-2.55, 2.95]]) { put(bx(0.26, 0.86, 0.26), con, x, 0.43, z); for (const a of [-0.08, 0.08]) for (const b of [-0.08, 0.08]) put(cyl(0.010, 0.75, 6), paint("tin", 0xb0683a), x + a, 1.2, z + b, 0, 0.05 * a * 10, 0.4 * b); }

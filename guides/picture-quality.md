@@ -1,16 +1,19 @@
 # Picture quality: the finish, and the check before every long render
 
 ## The finish (one line in `story.js`)
-`import { FINISH } from "./finish.js"; export const STYLE = FINISH;` New reels use it. Without the line old reels look as before (checked on license-card: only the marigolds are rounder). `?style=0` in `HASH` shows the same frame without it.
+`import { FINISH } from "./finish.js"; export const STYLE = FINISH;` New reels use it. Without the line old reels look as before (checked on license-card: only the marigolds are rounder; since 2026-12-29 windows are dark by day and `idle` moves more). `?style=0` in `HASH` shows the same frame without it.
 
 | Part | What it does | Change it when |
 |---|---|---|
 | `rim` 1 | thin warm edge on the sun side of people and animals, cool edge on the other, inside the ink line | 0.6 in fog or flat grey light; `style: { rimC: [r, g, b] }` for a coloured lamp |
 | body light | light and shade on people in places without their own `card.vol` (`BODY` in `finish.js`) | give the place its own `vol` when the lamp is not the sun |
 | `ink` 1 | animals get the same dark outline as the people | 0 for a realistic animal in the distance |
-| `paint` 1 | small texture in the background melts into brush-size patches, more with distance | 0.5 when a far detail must be readable |
-| `pop` 1 | distance loses a little colour, the air behind a figure is lighter, empty corners are darker | 0.5 in a dark scene that should stay dark |
+| `paint` 0.8 | small texture in the background melts into brush-size patches, more with distance | 0.5 when a far detail must be readable |
+| `pop` 0.5 | distance loses a little colour, the air behind a figure is lighter, empty corners are darker | 0.9 when a busy background still fights with the face |
 | `gobo` | light pattern on the set: `leaf` `cloud` `window` `none`, set per place with `style: { gobo, goboK (strength), goboHi (brightest spot) }`. It switches itself off without sun | `none` in rooms with lamps only |
+| `fill` 0.72, `key` 1.25 | in sunny looks the sky gives less light and the sun more, so shadows can be seen. Nothing changes in grey or night looks | `fill` 0.55 for drama, 0.9 for a soft comedy room |
+| shadows | every person throws a full shadow, whatever side the sun is on, and has a dark spot under each boot | `contact: 0` on a card that does not touch the ground |
+| `sat` 1.07, `con` 0.05, `expo` 1.17 | keeps the opening frame as strong as before the finish | compare frame 0 with `?style=0` at phone size |
 | `dof` 0.62 | less blur than before, because the painting already calms the background | |
 | `style: { expo }` | brighter or darker for one place | if faces look dull at phone size |
 
@@ -28,7 +31,8 @@
 7. **Quiet background.** The most colourful thing in the frame is the figure or the joke.
 8. **Clean edges.** No pole out of a head, no sign cut in half, no lit windows at noon.
 9. **Colour per beat.** The scenes on the sheet have clearly different colours, and the punchline has the strongest one.
-10. **Moving proof.** Twenty frames in a row at the biggest move: no flicker, no popping.
+10. **Alive.** Nobody holds one pose for more than a third of a second. A standing person changes legs, glances, breathes; a big move is prepared before it happens.
+11. **Moving proof.** Twenty frames in a row at the biggest move: no flicker, no popping.
 
 ## What we took from films, and what we left
 - Lighting drawn figures in separate layers (key, shade, rim, bounce) comes from hand-drawn features made in 3D light. That is `vol` + `rim` here.

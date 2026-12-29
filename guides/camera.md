@@ -27,7 +27,7 @@ On top of any of them: `hand` (somebody holds the camera; 1 calm, 3 running), `s
 - Over a shoulder: near person 1.7 m from the lens and 0.4 m off the line, or he hides what he looks at.
 
 ## 2. Animals (`engine/scene3d/critters.js`)
-Real 3D with fur, bones, cartoon eyes and a jaw, so any angle works. `dog cow goat cat yak monkey crow rooster pigeon`
+Real 3D with fur, bones, cartoon eyes and a jaw, so any angle works. `dog cow goat cat yak monkey crow rooster pigeon`. The monkey takes `opts: { hold: "banana" }` when it sits, and eats.
 ```js
 export const animalsAt = (f) => [{ kind: "goat", at: [0.5, 0, 0.3], ry: 0.4, act: "stand", t: f / 30, face: "shock", s: 0.8 }];   // in story.js
 T.animal("cow", { at: [-2, 0, -2], ry: 0.7, act: "lie", face: "chew" });                                                          // in a set
