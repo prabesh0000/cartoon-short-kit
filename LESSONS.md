@@ -4,16 +4,18 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 **After each reel:** add 2-6 bullets under "Newest" (only what is new and general, no diary). At 12 bullets, fold them into the sections below and move the detail to the archive. Keep this file under 16 KB.
 
 ## Newest
-- himal, third round ("the background should look 3D"): thick even fog and a weak sun flatten everything. Keep fog 0.03-0.05, a strong low side sun, and check that houses or trees do not put the whole stage in shade. The look key `air` makes haze that real objects cut into shafts; at night light the far end of the street and the windows, not only him.
-- himal, his second round: show the thing itself, not a photo of it (the real peak vanishing beat a framed picture); if a line says "I followed X", X must be on screen in front of him; every talking object needs a mouth you can see from a phone, so check it open in a close-up still.
-- Long talking shots of one object: cut to a half-second reaction of him in the voice pause, and punch in on the last phrase.
-- 2026-12-29 himal (55 s, 18 shots): objects can act. A bus, a chimney and smoke got 3D faces with lids, eyes and a mouth driven by the voice (`engine/scene3d/suspects.js`); show their sheet first.
-- Background people carry small running jokes: neighbours rise over the wall one by one, a plate loses momo scene by scene, the policeman dozes. He asked for them ("some npc characters in bg").
-- Openverse without a key gives 10 searches a day; `|` between words finds nothing. Search one plain phrase per need, music first, and save full results with ids at once. Downloads are not limited but can be slow.
-- One real song can score a whole reel: measure its bar, cut on bar lines, let a big section start on the discovery and its own last hit on the last word.
-- Before mixing, let earshot rank 5-8 takes of a doubtful effect (`rank "an old engine cranking" files`): the right take scored z 5.5, the first pick had no match.
-- 2026-12-29 the film finish (`guides/picture-quality.md`): add `export const STYLE = FINISH` to every new reel and score the stills sheet with the ten checks there. The biggest gains were light on the people (they were flat next to a lit world), the same ink line on animals, and a prop on every empty third. Test every new effect on a finished reel too: on the demo it looked right, on license-card it smeared the text on his card.
-- 2026-12-29 nine animals, 15 moves, `camera.js`, nine places, six people (`guides/camera.md`): a shape you build yourself can be inside out and still look half right, so look at one frame very close first. A seated card goes on the **front edge** of the seat, about 0.24 m in front of the cushion's middle (exact spots are in each set's header).
+- 2026-12-30 train (53.6 s, 21 shots). First preview sent back: "movements not smooth enough", "the hook is bad". The final one was approved.
+- **Smooth acting:** wrap every pose in `soft()` (`engine/scene3d/acting.js`). Head leads, hands trail, feet and mouth stay exact. Between shots in one place, let camera and pose glide over 14-22 frames.
+- **Hook:** frame 0 needs danger already on top of him (a train ploughing through the jam), not him holding a prop. The surprise is only that it was a toy.
+- **Transitions:** match the same object across the cut (toy train to toy train), or carry one swing through it (9-18 degrees; more pushes him out of frame).
+- Things thrown past the lens pop in for one frame: look at every frame of the hook, not every third.
+- Measure masking per phrase (300 Hz-4 kHz) and lower music and effects just there, most of all under the hook line.
+- Objects can act (`suspects.js`, show their sheet first), with a mouth you can see on a phone. Show the thing itself, not a photo of it. Background people carry small running jokes.
+- Thick even fog and a weak sun flatten everything: fog 0.03-0.05, strong low side sun, stage not in shade. At night light the far end of the street too.
+- Long talking shots of one object: cut to his half-second reaction in the pause, punch in on the last phrase.
+- Openverse without a key gives 10 searches a day: one plain phrase per need, music first, save results with ids. Use an honest client name; when it throttles, use the local library.
+- One real song can score a reel: cut on its bar lines. Let earshot rank 5-8 takes of a doubtful effect.
+- `export const STYLE = FINISH` in every reel, ten checks in `guides/picture-quality.md`. Look at self-built shapes very close. A seated card goes on the front edge of the seat.
 
 ## What the user decided (the latest instruction always wins; flag a conflict once)
 - **Character:** the Curious Manche in `engine/manche.js`: natural skin, messy dark hair, green jacket. No dhaka topi, no white face, no gimmicks. Crazy cartoon faces are wanted, on the punchlines.
@@ -64,7 +66,6 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 - Pick place and light from the lines before any code, build what is missing, show one still per place at phone size.
 - Weak first drafts are layout, not detail: signs outside ±1 m, a pole behind his head, no sunlight on the ground, a sun behind a post burning out the picture.
 - Behind a glass counter people look washed out: `glass: false` in that shot.
-- The same set in another light reads as a new place. Same framing, new light and older props = years passing.
 - Loose particles stay 2.2 m or more from the lens. A person beside a wall or counter stands 0.6 m in front of it, or the card cuts through.
 - Two faces of the same height flicker: offset stacked surfaces by 1-2 cm. Big ground planes sit well below any pit.
 - Time-lapse in one shot: blend whole looks by key frames, sweep the sun so shadows wheel, age one thing per beat.
@@ -93,7 +94,6 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 
 ## Cards and drawing
 - A paper in a hand goes beside the face, never in front of it; check the first still for covered eyes.
-- Behind a glass counter people look washed out: `glass: false` in that shot.
 - A card is redrawn only when its `key` changes: put the whole pose in it. Every card id is unique in a frame.
 - Keep effects and stretched poses inside the drawing area (`TALL`, `SOLE`, `WIDE`), or they are cut off in a straight line.
 - Close-up faces: both eyes alike and looking at the viewer. One half-shut eye with a side glance looked weird.

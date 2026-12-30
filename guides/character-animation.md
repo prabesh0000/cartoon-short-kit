@@ -47,3 +47,6 @@ Also in `who`: `hair: "bun" | "none"`, `glasses: 1 | "low" | "up"`, `ear`, `lash
 - Hands stay below the chin or beside the head. A hand at the mouth can read as smoking, a single raised finger as rude.
 - Falls (`faint`, `slip`) need about 1.5 m of free floor: `faint` falls to screen right, `slip` to screen left. Start him on the other side and pull the camera back 0.4 m.
 - A new move goes into `manche_moves.js` (key poses in `K`, loops in `RAW`), so every later reel has it. Check it as a strip of 10 small frames before using it.
+
+## Smooth acting (default since the train reel)
+Wrap every pose: `import { soft } from "./acting.js"`, then `act: soft((t) => pose)`. It averages 11 frames, so nothing starts or flips in one frame; feet and mouth stay exact. It calls the pose 34 times a frame, so keep the pose a pure function of `t`.

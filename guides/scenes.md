@@ -41,6 +41,8 @@ In `web/story.js`: `SCENES = [{ from: 0, to: 89, set: "road", look: "rainNight",
 | `rooftop_peak` | flat roof with brick parapet, flower pots, washing line, water tank, next roofs and one big invented peak (`peak.js`) | "the mountain is gone", morning, neighbours | the peak shows only in clear looks |
 | `jam` | narrow street packed with cars, exhaust in the sun, shops on the right, mountains at the end; looks `morning`, `day`, `golden` | traffic, waiting, late for the office | `parked: true` (forgotten cars with cobwebs and creepers), `queue: false` |
 | `chowk` | four roads, small island with an umbrella, zebra crossings, corner shops; empty, the reel drives the vehicles in (`exhaustAt` gives their smoke) | blame, chaos, crossing, seen from above | none |
+| `cityair` | a dense brick city in a green valley from the air, toy scale; roads flip to gravel, track drops in, trains land and drive off, all from one clock `cityAt(f)`; look `golden` | plans, "what if" ideas, seen from above | none (`roofAt` puts him on the front train) |
+| `station` | invented railway station: brick forecourt with arches, clock, track above and an empty bus stop, or the platform; looks `day`, `morning`, `golden` | trains, arriving, no onward transport | `side: "out"` or `"platform"`, `far`, `name`, `ride` |
 | `interrogation` | dark room, height lines on the wall, one swinging lamp (`lampAt(f)` in the reel gives `swing` and `on`) | suspects, questions, confessions | talking objects in `suspects.js`: `bus()`, `kiln()`, `smoke()` with `act({ lid, gx, gy, open, t })` |
 | `_blank` | plain coloured studio | explainers, giant objects, inside an idea | `color`, `floor` |
 
