@@ -12,7 +12,7 @@ command -v ffmpeg >/dev/null || { echo "ffmpeg missing"; exit 1; }
 [ -e "$P/web/story.js" ] && { echo "$P already has a story.js; not overwriting"; exit 1; }
 mkdir -p "$P/web" "$P/work" "$P/stills" "$P/out"
 cp -R "$KIT/engine/scene3d/." "$P/web/"; cp -R "$E/web/." "$P/web/"; cp "$KIT"/engine/manche*.js "$KIT"/engine/people.js "$P/web/"; mkdir -p "$P/web/three"; cp -R "$KIT/vendor/three-0.188/." "$P/web/three/"
-cp "$KIT"/tools/*.mjs "$KIT"/tools/*.py "$KIT"/tools/textlayer.js "$KIT"/tools/post.js "$KIT"/tools/finish.sh "$P/"; [ -f "$E/audio.py" ] && cp "$E/audio.py" "$P/"; [ -d "$E/work" ] && cp -R "$E/work/." "$P/work/"; true
+cp "$KIT"/tools/*.mjs "$KIT"/tools/*.py "$KIT"/tools/textlayer.js "$KIT"/tools/post.js "$KIT"/tools/finish.sh "$KIT"/tools/openings.sh "$P/"; [ -f "$E/audio.py" ] && cp "$E/audio.py" "$P/"; [ -d "$E/work" ] && cp -R "$E/work/." "$P/work/"; true
 # this engine has its own bloom and motion blur, so the old post layer starts empty
 [ -f "$P/work/post.json" ] || echo '{"blur": [], "glow": []}' > "$P/work/post.json"
 mkdir -p "$P/node_modules"; [ -e "$P/node_modules/playwright" ] || ln -sf "$(npm root -g)/playwright" "$P/node_modules/playwright"

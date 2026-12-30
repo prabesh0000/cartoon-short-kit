@@ -1,4 +1,27 @@
-{"overlays": [
- {"id": "hook", "kind": "hook", "from": -8, "to": 66, "text": "कार्ड: आउँदैछ… (वर्ष ३)", "accent": "आउँदैछ…", "y": 350, "size": 84, "lock": true, "plate": true},
- {"id": "twist", "kind": "beat", "from": 1067, "to": 1100, "text": "अर्को कागज!", "accent": "कागज!", "y": 1410, "size": 100, "lock": true}
-]}
+{
+ "overlays": [
+  {
+   "id": "hook",
+   "kind": "hook",
+   "from": 26,
+   "to": 62,
+   "text": "कार्ड: आउँदैछ… (वर्ष ३)",
+   "accent": "आउँदैछ…",
+   "y": 350,
+   "size": 84,
+   "lock": true,
+   "plate": true
+  },
+  {
+   "id": "twist",
+   "kind": "beat",
+   "from": 1067,
+   "to": 1100,
+   "text": "अर्को कागज!",
+   "accent": "कागज!",
+   "y": 1410,
+   "size": 100,
+   "lock": true
+  }
+ ]
+}

@@ -77,11 +77,42 @@ def room(x,g):
     y=x.copy()
     for d,k in ((.031,.20),(.053,.14),(.089,.10),(.137,.06)): n=int(d*SR); y[n:]+=x[:-n][:,::-1]*k*g
     return y
+def warm(x,fc=6500):
+    """takes the sharp edge off: gentle low-pass, 12 dB an octave above fc"""
+    n=len(x); F=np.fft.rfft(x,n+SR//10,axis=0); f=np.fft.rfftfreq(n+SR//10,1/SR); return np.fft.irfft(F/np.sqrt(1+(f/fc)**4)[:,None],axis=0)[:n]
+def _ir(kind):
+    """how a place answers a short sound: a few early echoes, then a soft tail (length in seconds, share of the direct sound)"""
+    rt,wet,taps={'out':(.16,.05,((.043,.10),(.071,.06))),'street':(.42,.09,((.031,.18),(.053,.12),(.089,.09),(.137,.06))),'room':(.30,.16,((.007,.30),(.013,.24),(.021,.17),(.032,.12))),'hall':(.75,.20,((.011,.26),(.019,.22),(.033,.17),(.052,.13),(.078,.09)))}[kind]
+    n=int(rt*1.3*SR); r=np.random.default_rng(7); t=np.arange(n)/SR; y=r.standard_normal((n,2))*np.exp(-6.9*t/rt)[:,None]*np.minimum(1,t/.018)[:,None]; y=warm(y,2600); y*=wet/np.sqrt((y**2).sum(0).mean())
+    for i,(d,k) in enumerate(taps): y[int(d*SR),i%2]+=k; y[int(d*SR*1.13),1-i%2]+=k*.8
+    y[0]+=1; return y
+def _conv(x,h): n=len(x)+len(h); N=1<<int(np.ceil(np.log2(n))); return np.fft.irfft(np.fft.rfft(x,N,axis=0)*np.fft.rfft(h,N,axis=0),axis=0)[:len(x)]
+# which ground is under his feet and how the place sounds, per set
+GROUND={'trial':'Dirt','village':'Dirt','home':'Dirt','bridge':'Wood','livingroom':'Wood','bedroom':'Wood','stairs':'Wood','classroom':'Wood'}
+SPACE={'road':'street','lane':'street','jam':'street','square':'street','chowk':'street','trial':'out','village':'out','home':'out','bridge':'out','rooftop':'out','rooftop_peak':'out','cityair':'out','office':'hall','hospital':'hall','airport':'hall','station':'hall','wedding':'hall','interrogation':'hall','livingroom':'room','bedroom':'room','classroom':'room','shop':'room','teashop':'room','bus':'room','stairs':'room'}
+def steps(R,path=None,g=1.0,skip=()):
+    """footsteps, landings and cloth from work/steps.json (node steps.mjs), on the right ground, quiet. skip = frames to leave out: [(from, to)]. Several shots in a row differ a little, never the same file twice"""
+    hook=os.environ.get('HOOK','a'); path=path or ('work/steps.json' if hook=='a' else f'work/steps_{hook}.json'); n=0
+    for i,q in enumerate(json.load(open(path))):
+        if any(a<=q['f']<=b for a,b in skip): continue
+        gr=GROUND.get(q['set'],'Concrete')
+        if q['kind']=='cloth': fs=fx_all('CLOTHMvmt_ClothingMovement'); x=env(raw(fs[i%len(fs)]),.02,.12,.45); k=.10
+        elif q['kind']=='land': fs=fx_all(f'FEETHmn_Shoe{gr}Land'); x=env(raw(fs[i%len(fs)]),.003,.12,.40); k=.34
+        else: fs=fx_all(f'FEETHmn_Shoe{gr}{"Run" if q["k"]>.9 else "Walk"}'); x=env(raw(fs[i%len(fs)]),.004,.08,.28); k=.26
+        put(R.sfx,q['f'],rate(x,.94+.12*((i*7)%5)/4),g*k*(.45+.55*q['k']),q['x']*.5,q['kind']); n+=1
+    return n
 class Session:
-    """three stereo buses: mus, sfx, amb. write() saves music.wav and sfx.wav for mix.py, and mix.wav for a clip without a voice"""
-    def __init__(s,frames): s.N=int(frames/FPS*SR); s.mus,s.sfx,s.amb=(np.zeros((s.N+SR*3,2)) for _ in range(3))
+    """three stereo buses: mus, sfx, amb. write() saves music.wav and sfx.wav for mix.py, and mix.wav for a clip without a voice. space(from, to, "office") puts the effects of those frames into that place (SPACE: street, out, room, hall)"""
+    def __init__(s,frames): s.N=int(frames/FPS*SR); s.mus,s.sfx,s.amb=(np.zeros((s.N+SR*3,2)) for _ in range(3)); s.sp=[]
+    def space(s,a,b,name): s.sp.append((a,b,SPACE.get(name,name)))
+    def _placed(s):
+        """every effect sounds like the place it happens in; a tail may ring over the cut"""
+        if not s.sp: return room(s.sfx,1)
+        o=np.zeros_like(s.sfx); done=np.zeros(len(o))
+        for a,b,k in s.sp: i,j=int(a/FPS*SR),min(len(o),int(b/FPS*SR)); w=np.zeros(len(o)); w[i:j]=1; done[i:j]=1; e=min(len(o),j+SR); o[i:e]+=_conv((s.sfx*w[:,None])[i:e],_ir(k))
+        return o+s.sfx*(1-done)[:,None]
     def write(s,fade=.22,sfx_level=.105):  # lower sfx_level when the effects are mostly short taps (footsteps), so they stay soft
-        N=s.N; sfx=room(s.sfx,1); mus=room(s.mus,.9); rms=lambda x:np.sqrt((x[:N]**2).mean())+1e-9; mus*=.115/rms(mus); sfx*=sfx_level/rms(sfx)
+        N=s.N; sfx=s._placed(); sfx=warm(sfx,s.soft) if getattr(s,"soft",0) else sfx; mus=room(s.mus,.9); rms=lambda x:np.sqrt((x[:N]**2).mean())+1e-9; mus*=.115/rms(mus); sfx*=sfx_level/rms(sfx)
         # effects lead: the score steps back up to 3 dB under loud hits
         e=np.abs(sfx).max(1); k=int(.03*SR); e=np.convolve(e,np.ones(k)/k,'same'); duck=1-.32*np.clip(e/.25,0,1); mus*=np.convolve(duck,np.ones(k)/k,'same')[:,None]
         mix=(mus+sfx+s.amb*.8)[:N]; n=int(fade*SR); mix[-n:]*=np.linspace(1,0,n)[:,None]**.7

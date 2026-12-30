@@ -36,7 +36,7 @@ Leaves in the `leaf` pattern have the shape of leaves since this date; before, t
 
 ## Scorecard: look at the stills sheet, 0-2 points each, fix every 0 before the long render
 1. **Phone test.** At 200 px wide, is it clear in one second who it is and what he feels?
-2. **Grey test.** Turn the sheet grey (`ImageOps.grayscale`). The face must differ from what is right behind it. If not: move the camera, not the brightness.
+2. **Grey test.** Turn the sheet grey (`ImageOps.grayscale`). The face must differ from what is right behind it. If not: move the camera, not the brightness. **As a number:** render the same stills with and without `&nocast=1`, then `python3 standout.py stills/on stills/off`; 70 and up reads at a glance, under 55 he gets lost. What helps, in this order: another camera height (low = sky behind him), a lighter or darker wall behind him (`counter` in `office`), fewer props (`pole: false, goods: false, parked: 0` in `road`, `tidy: true` in `village`). Turning `pop` up hardly changes it.
 3. **One light.** The sun patch, the shadow and the lit side of the face all agree, and he has a lit side and a shaded side.
 4. **One style.** Nothing in the frame looks as if it came from another cartoon.
 5. **Three depths.** Something near, the figure, something far.
@@ -54,3 +54,8 @@ Leaves in the `leaf` pattern have the shape of leaves since this date; before, t
 - **Not taken:** choppy "on twos" movement for people. It suits fights, and he asked for smooth, natural movement.
 - **Not taken:** 60 frames a second. Instagram and TikTok accept it, but it doubles the render time and some viewers get 30 anyway. Smoothness comes from soft starts and motion blur.
 - **Not taken:** faster cutting. Measured explainer channels change shot every 2.5-3.5 s; our reels already cut faster than that.
+
+## The file that goes out (`tools/finish.sh`, 2026-12-30)
+- **HD colour.** The files used to carry the old SD colour matrix; phones read them as HD and shifted strong reds and greens a little. Now converted and labelled bt709.
+- **At most 20 Mbit/s**, under the 25 that Instagram takes. More is thrown away by the app.
+- In the app: Settings, "Upload at highest quality" on. 1080x1920, 30 fps. Not worth it: 4K, 60 fps, removing the grain (tested: no visible difference after compression).

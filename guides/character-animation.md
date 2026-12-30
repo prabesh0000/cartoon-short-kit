@@ -38,7 +38,18 @@ Every value is a number that blends: `{ ...MOODS.shock, hu: 1, sweat: 1 }`. The 
 ```
 python3 timing.py voice.mp3 work/script.txt --out work && python3 mouth.py voice.mp3 work/words.json && cp work/mouth.json web/
 ```
-In `story.js`: `const MOUTH = await (await fetch("./mouth.json")).json();`. Loudness opens the mouth, the letters shape it (आ open, ई wide, उ/ओ round, प फ ब भ म closed; English too). `say()` keeps the mood, so he can talk angry, crying or smug.
+In `story.js`: `const MOUTH = await (await fetch("./mouth.json")).json();`. Loudness opens the mouth, the letters shape it. `say()` keeps the mood, so he can talk angry, crying or smug.
+
+| Sound | Mouth (since 2026-12-30) |
+|---|---|
+| आ अ | tall and open, teeth on top, tongue below |
+| ई ए | wide, lower lids rise a little |
+| उ ओ | a real oval, no teeth |
+| प फ ब भ म | lips pressed, always at least two frames |
+| English f v | upper teeth on the lower lip (व only a hint of it) |
+| ल न त थ द ध ट ड र | tongue up behind the teeth |
+
+The lips run two frames ahead of the sound, and every voice uses the whole range from closed to wide open, quiet recordings too. A `mouth.json` from before this date still works, without tongue and f/v; run `mouth.py` again to get them. Check: `node tools/peoplesheet.mjs` on 48 frames in a row, sound off, and read the lips.
 
 **`speak(act, MOUTH, start, { hands, gestures, seed })` is the normal way to let him talk.** It finds the stressed words in the voice by itself (`accents(MOUTH)`): the head dips and the brows jump on each of them, and on the bigger ones a hand lands two frames early, waits up there while he goes on, and sinks after a pause.
 - `hands: "A"` / `"B"` when the other hand holds something or rests on the hip, `"none"` in a car or behind a counter.
@@ -68,5 +79,5 @@ Also in `who`: `hair: "bun" | "none"`, `glasses: 1 | "low" | "up"`, `ear`, `lash
 - **Never open a shot on a man standing straight with his arms down.** Start the move on the first frame (`yawn` droops at once), or give him a stance: `idle` with a hand in the pocket and `first: 0.05`, `wait`, `scratch`. Two people side by side get different `arms` and `seed`. Pockets need the jacket, so only for him.
 - A new move goes into `manche_moves.js` (key poses in `K`, loops in `RAW`), so every later reel has it. Check it as a strip of 10 small frames before using it.
 
-## Smooth acting (default since the train reel)
-Wrap every pose: `import { soft } from "./acting.js"`, then `act: soft((t) => pose)`. It averages 11 frames, so nothing starts or flips in one frame; feet and mouth stay exact. It calls the pose 34 times a frame, so keep the pose a pure function of `t`.
+## Smooth acting: one of two ways, never both on the same pose
+**New acting and talking:** `keys()` and `speak()` in `manche_moves.js`; every body part arrives on its own already. **A pose written by hand, or a finished reel:** wrap it: `import { soft } from "./acting.js"`, then `act: soft((t) => pose)`. It averages 11 frames, so nothing starts or flips in one frame; feet and mouth stay exact. It calls the pose 34 times a frame, so keep the pose a pure function of `t`.

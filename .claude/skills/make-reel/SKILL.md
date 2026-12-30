@@ -42,7 +42,7 @@ TOTAL frames = round(duration x 30). English also: `python3 captions.py work/wor
 **4.3 Build** (structure to copy: `example/license-card/web/`: `shots.js` = one row per shot with place, light, acting, people and props; `story.js` = camera; `props.js` = 3D objects)
 - **Places:** `SCENES` in `web/story.js`. Missing place: copy `sets/_blank.js`, build it in the kit's `engine/scene3d/sets/` and copy it into the reel.
 - **Props he touches or that get hit:** real 3D in `web/props.js`.
-- **People:** one card each in `cardsAt(f)` through `person()`. Moves from `manche_moves.js`, faces from `MOODS`, talking with `say(moves.talk(t), MOUTH, t)`. Other people are in `engine/people.js`; for a new one ask him how they should look, then show a sheet. Anything in a hand is 3D and placed with `hold()`.
+- **People:** one card each in `cardsAt(f)` through `person()`. Moves from `manche_moves.js`, faces from `MOODS`, talking with `speak(act, MOUTH, start)`. Other people are in `engine/people.js`; for a new one ask him how they should look, then show a sheet. Anything in a hand is 3D and placed with `hold()`.
 - **Camera:** `camAt(f)`, always moving a little, snap zooms on the hits.
 - **Text:** `work/text.json` (`guides/caption-style.md`), `protect: true` on faces and hero props.
 
@@ -51,13 +51,14 @@ TOTAL frames = round(duration x 30). English also: `python3 captions.py work/wor
 HASH="?k=0.4&places=road:day:hole,office:tube" node render.mjs stills/places "0-1"
 HASH="?k=0.4" node render.mjs stills/a "<frames>" && python3 sheet.py stills/a stills/a.jpg
 ```
-Fix first what you can see yourself (camera inside a wall, face hidden, feet off the ground, cut-off signs, text flags). Show the sheet with one line per shot and wait for his OK.
+Then the squint test: `HASH="?k=0.3"` and `HASH="?k=0.3&nocast=1"` on the same frames, `python3 standout.py stills/on stills/off`; under 55 he gets lost, fix the staging. Fix first what you can see yourself (camera inside a wall, face hidden, feet off the ground, cut-off signs, text flags). Show the sheet with one line per shot and wait for his OK.
 
 **4.5 Movement check.** `HASH="?k=0.4" node render.mjs stills/lo "0-<N-1>"`, watch it as a small video with the voice, fix stiff or sliding moves.
 
 **4.6 Sound.** Write `audio.py` from the template (`example/manche-lane/audio.py`, `example/places/audio.py` for changing places): the score follows the beats and the places, the bed runs under the whole voice, and it opens up at the twist.
 - Festival: bells, flute, frame drum. War or legend: drums, brass, choir. History: strings, slow pulse. News: tense pulse, ticks. Facts: plucks, airy pads, a sting. Comedy: sly pizzicato with rests under the punchlines.
 ```
+node steps.mjs                               # his footsteps, landings and cloth, for steps(R) in audio.py
 python3 audio.py && python3 mix.py voice.mp3 music.wav sfx.wav && python3 sfx_check.py && python3 audit.py
 ```
 **4.7 Render and finish.** `caffeinate -i` in a second tab.
@@ -65,6 +66,7 @@ python3 audio.py && python3 mix.py voice.mp3 music.wav sfx.wav && python3 sfx_ch
 node render.mjs frames "0-<N-1>"            # RESUME=1 continues after an interruption
 python3 framediff.py frames --planned "<cuts and fast moves>"
 bash finish.sh "Title"                      # out/Title.mp4 + out/qa_sheet.jpg
+bash openings.sh "b c" 123 "Title"          # the same reel with two other openings, to compare the skip rate
 ```
 Run the "Final check" list in `LESSONS.md`, open `out/`, and offer tweaks or the next idea.
 

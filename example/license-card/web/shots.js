@@ -4,6 +4,7 @@ import { pose, over, mix, MOODS, FACE } from "./manche.js";
 import { moves, cut, keys, follow, say, WALK } from "./manche_moves.js";
 import { PEOPLE } from "./people.js";
 import { ease, FPS, U } from "./cast.js";
+import { openings, HIT, HOOK } from "./openings.js";
 export const MOUTH = await (await fetch("./mouth.json")).json();
 const S = Math.sin, C = Math.cos, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), L = (a, b, t) => a + (b - a) * t, ss = (a, b, v) => { const t = cl((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 export const TOTAL = 1197;
@@ -11,27 +12,27 @@ export const TOTAL = 1197;
 export const KEY = { stamp: 75, ding: [284, 328, 372, 506, 1153], mirror: 431, hair: 452, stop: 549, letters: 592, bill: 680, glow: 753, limp: 896, blow: 924, twist: 1079 };
 // ---------- shots ----------
 export const SHOTS = [
-  { id: "hook", from: 0, set: "road", look: "day", opts: { parked: 2 } },
+  { id: "hook", from: 0, set: "road", look: "day", opts: { parked: 0, goods: false, pole: false } },
   { id: "ride", from: 124, set: "trial", look: "day" },
   { id: "passed", from: 157, set: "trial", look: "day" },
-  { id: "ask", from: 190, set: "office", look: "tube", opts: { note: "कार्ड\nआउँदैछ", note2: "भोलि\nआउनु", token: "९९९", glass: false }, tune: { sun: { i: 4.5 }, expo: 0.80 } },
-  { id: "officer", from: 233, set: "office", look: "tube", opts: { note: "कार्ड\nआउँदैछ", note2: "भोलि\nआउनु", token: "९९९", glass: false }, tune: { sun: { i: 4.5 }, expo: 0.80 } },
-  { id: "year1", from: 300, set: "home", look: "morning" },
-  { id: "year2", from: 344, set: "home", look: "rain" },
-  { id: "year3", from: 396, set: "home", look: "overcast", opts: { dry: true } },
-  { id: "hair", from: 447, set: "home", look: "overcast", opts: { dry: true } },
-  { id: "still", from: 479, set: "home", look: "overcast", opts: { dry: true } },
-  { id: "stop", from: 524, set: "road", look: "golden", opts: { parked: 0, goods: false } },
-  { id: "letters", from: 586, set: "road", look: "golden", opts: { parked: 0, goods: false } },
-  { id: "cop", from: 630, set: "road", look: "golden", opts: { parked: 0, goods: false } },
-  { id: "arrive", from: 703, set: "home", look: "golden" },
-  { id: "tremble", from: 766, set: "home", look: "golden" },
-  { id: "touch", from: 822, set: "home", look: "golden" },
-  { id: "sus", from: 860, set: "home", look: "golden" },
-  { id: "chase", from: 942, set: "village", look: "day" },
+  { id: "ask", from: 190, set: "office", look: "tube", opts: { note: "कार्ड\nआउँदैछ", note2: "भोलि\nआउनु", token: "९९९", glass: false, counter: 0xe8dcb4 }, tune: { sun: { i: 4.5 }, expo: 0.80 } },
+  { id: "officer", from: 233, set: "office", look: "tube", opts: { note: "कार्ड\nआउँदैछ", note2: "भोलि\nआउनु", token: "९९९", glass: false, counter: 0xe8dcb4 }, tune: { sun: { i: 4.5 }, expo: 0.80 } },
+  { id: "year1", from: 300, set: "home", look: "morning", opts: { wall: 0xf8dcae, dado: 0xeecb9c } },
+  { id: "year2", from: 344, set: "home", look: "rain", opts: { wall: 0xf8dcae, dado: 0xeecb9c }, tune: { style: { expo: 1.30 } } },
+  { id: "year3", from: 396, set: "home", look: "overcast", opts: { dry: true, wall: 0xf8dcae, dado: 0xeecb9c }, tune: { style: { expo: 1.16 } } },
+  { id: "hair", from: 447, set: "home", look: "overcast", opts: { dry: true, wall: 0xf8dcae, dado: 0xeecb9c }, tune: { style: { expo: 1.16 } } },
+  { id: "still", from: 479, set: "home", look: "overcast", opts: { dry: true, wall: 0xf8dcae, dado: 0xeecb9c }, tune: { style: { expo: 1.16 } } },
+  { id: "stop", from: 524, set: "road", look: "golden", opts: { parked: 0, goods: false, pole: false } },
+  { id: "letters", from: 586, set: "road", look: "golden", opts: { parked: 0, goods: false, pole: false } },
+  { id: "cop", from: 630, set: "road", look: "golden", opts: { parked: 0, goods: false, pole: false } },
+  { id: "arrive", from: 703, set: "home", look: "golden", opts: { wall: 0xf8dcae, dado: 0xeecb9c } },
+  { id: "tremble", from: 766, set: "home", look: "golden", opts: { wall: 0xf8dcae, dado: 0xeecb9c } },
+  { id: "touch", from: 822, set: "home", look: "golden", opts: { wall: 0xf8dcae, dado: 0xeecb9c } },
+  { id: "sus", from: 860, set: "home", look: "golden", opts: { wall: 0xf8dcae, dado: 0xeecb9c } },
+  { id: "chase", from: 942, set: "village", look: "day", opts: { tidy: true } },
   { id: "compare", from: 974, set: "teashop", look: "rain" },
   { id: "another", from: 1064, set: "teashop", look: "rain" },
-  { id: "loop", from: 1101, set: "road", look: "day", opts: { parked: 2 } },
+  { id: "loop", from: 1101, set: "road", look: "day", opts: { parked: 0, goods: false, pole: false } },
 ];
 SHOTS.forEach((s, i) => { s.to = (SHOTS[i + 1]?.from ?? TOTAL) - 1; });
 export const SCENES = SHOTS.map(({ from, to, set, look, opts, tune }) => ({ from, to, set, look, opts, tune }));
@@ -46,7 +47,8 @@ const down = { A: { x: -100, y: 146, b: 1, h: "relax", z: 0, s: 1, r: 0 }, B: { 
 // reaching for the card on the snail: he strains to the left, both arms out, nearly falling
 const REACH = { yaw: -44, lean: -15, hy: 158, nk: 8, hd: { y: -36, p: 4, r: -7 }, f: { ...MOODS.panic, gx: -0.55, gy: 0.25, es: 1.2, sweat: 1, bA: 1.2, bB: 1.4 }, A: { x: -186, y: 62, b: -1, h: "open", s: 1.30, z: 0.4 }, B: { x: -128, y: 28, b: -1, h: "open", s: 1.24, z: 0.7 }, lA: { x: -96, y: 0, t: -0.95, r: 0, b: 1 }, lB: { x: 66, y: 0, t: -0.85, r: -26, b: 1 } };
 const reach = (t) => { const w = S(t * 15), p = follow(() => pose({ ...REACH }), { live: 0 })(t); return over(p, { x: 2.4 * w, lean: -15 - 2.2 * S(t * 2.6), A: { x: -186 - 9 * S(t * 11), y: 62 + 4 * w, r: 7 * S(t * 17) }, B: { x: -128 - 12 * S(t * 11 + 1.6), y: 28 - 4 * w, r: -7 * S(t * 15) }, hd: { r: -7 + 1.6 * w } }); };
-const hookAct = cut([[0, reach], [KEY.stamp / FPS + 0.03, K([[0, 0.01, "lin", { ...REACH }], [0.02, 0.10, "out", { ...STAND, yaw: -14, lean: 6, hy: 196, sq: 1.10, air: 46, nk: 34, hd: { y: -20, p: -6, r: 6 }, f: { ...MOODS.eyePop, gx: -0.4 }, A: { x: -146, y: -14, b: -1, h: "open", s: 1, z: 0.4 }, B: { x: 146, y: -18, b: 1, h: "open", s: 1, z: 0.4 }, lA: { x: -62, y: 20, t: -0.5, r: 0, b: 1 }, lB: { x: 60, y: 26, t: 0.6, r: 0, b: -1 } }], [0.16, 0.12, "in", { air: 0, hy: 186, sq: 1.02, lA: { x: -46, y: 0 }, lB: { x: 44, y: 0 } }], [0.92, 0.16, "back", { yaw: 4, lean: 0, sq: 1, nk: -8, hd: { y: 0, p: 7, r: -5 }, f: { ...MOODS.fedup, lidA: 0.5, lidB: 0.5, sweat: 0.6 }, ...down }]], { seed: 2 })]], 0.06);
+const HERO = [0.50, 0, 0.25]; // where he stands in the hook and the loop
+export const OPEN = openings({ MOUTH, KEY, STAND, REACH, reach, down, HERO, SK: 0.84, cardOnSnail: (f) => cardOnSnail(f) });
 // on the bike: hips at seat height, hands on the bar
 const rideAct = (t) => { const w = S(t * 21); return follow(() => pose({ air: 172 + 2 * w, hy: 178, yaw: 62, lean: 12, nk: 2, hd: { y: 40, p: -6, r: 3 + 2 * S(t * 5) }, f: { ...MOODS.laugh, mo: 0.6, mw: 24 }, A: { x: 128, y: 92, b: 1, h: "fist", z: 0.2, s: 1.12 }, B: { x: 146, y: 88, b: 1, h: "fist", z: 0.8, s: 1.12 }, lA: { x: 66, y: 44, t: 0.98, r: 8, b: -1 }, lB: { x: 62, y: 40, t: 1, r: 8, b: -1 } }))(t); };
 const passAct = cut([[0, (t) => moves.celebrate(t + 0.05)], [0.62, K([[0, 0.12, "back", { ...STAND, yaw: 30, lean: 8, nk: 8, hd: { y: 34, p: -6, r: -8 }, f: { ...MOODS.awe, pt: "dot", shine: 0.9, pu: 1.25, mo: 0.5 }, A: { x: -36, y: 92, b: 1, h: "flat", r: -30, z: 0.9 }, B: { x: 30, y: 88, b: -1, h: "flat", r: 30, z: 1 } }]])]], 0.12);
@@ -82,12 +84,11 @@ const loopAct = cut([[0, talk(K([[0, 0.01, "lin", { ...STAND, yaw: 14, hd: { y: 
 // ---------- people in each shot: [id, act, place, who] ----------
 const HELM = { hat: "helmet", beard: 0.72, col: { hat: "#c43a2c", hat2: "#f3e7c8" } };
 const old = (bald, fall, web = 0) => ({ beard: 1.05, bald, ...(fall === undefined ? {} : { fall: Math.round(fall * 60) / 60 }), web });
-const HERO = [0.50, 0, 0.25]; // where he stands in the hook and the loop
 const HX = 0.30; // where he waits, bike on his left
 /** the three years fall off him in the golden light */
 const reborn = (f) => { const u = ss(KEY.glow - 3, KEY.glow + 5, f); return u >= 1 ? undefined : { beard: 1.05 * (1 - u), bald: 1 - u, web: 0.9 * (1 - u) }; };
 export const actorsAt = (f) => { const s = shotAt(f), t = (f - s.from) / FPS, a = (id, act, at, o = {}) => ({ id, act, t, at, ...o }); switch (s.id) {
-  case "hook": return [a("manche", talk(hookAct, 0, { power: f < KEY.stamp ? 0.9 : 0.6 }), HERO)];
+  case "hook": return [a("manche", OPEN.act, OPEN.place(f), { res: 1.8, ...(HOOK === "b" && f < 30 ? { dir: 14, blur: true } : {}) })];
   case "loop": return [a("manche", loopAct, HERO)];
   case "ride": return [a("manche", rideAct, [rideX(f), 0, -0.86], { res: 1.4 })];
   case "passed": return [a("manche", passAct, [0, 0, 0])];
@@ -115,17 +116,17 @@ export const bikeAt = (f) => { const s = shotAt(f).id; if (s === "ride") return 
 /** the snail: at the kerb in the hook, on the wall in year three, and off again with somebody else's card at the end */
 const SK = 0.84;
 const snailX = (f) => -0.17 - 0.00075 * (f < 600 ? f : f - TOTAL);
-export const snailAt = (f) => { const s = shotAt(f).id; if (s === "hook" || s === "loop") { const h = f - KEY.stamp, q = f < 600 && h >= 0 && h < 16 ? 1 - 0.42 * Math.exp(-h * 0.30) * C(h * 0.9) : 1, off = s === "loop" ? 0.10 * (1 - ss(1101, 1190, f)) : 0; return { k: SK, pos: [snailX(f) + off, 0.012, 0.95], sq: q, pop: f < 600 && h >= 0 ? Math.exp(-h * 0.10) : 0, lid: f < 600 && h >= 0 && h < 26 ? -0.5 : 0.62, stalk: f < 600 && h >= 0 && h < 12 ? 0.5 * Math.exp(-h * 0.25) : 0 }; } if (s === "still") return { pos: [-0.60 - 0.0022 * (f - 479), 2.36, -1.12], k: 0.84, lid: 0.7, noTrail: true }; /* on the tin canopy, passing his house */ };
+export const snailAt = (f) => { const s = shotAt(f).id; if (s === "hook" && HOOK !== "a") return; if (s === "hook" || s === "loop") { const h = f - HIT, q = f < 600 && h >= 0 && h < 16 ? 1 - 0.42 * Math.exp(-h * 0.30) * C(h * 0.9) : 1, off = s === "loop" ? 0.10 * (1 - ss(1101, 1190, f)) : 0; return { k: SK, pos: [snailX(f) + off, 0.012, 0.95], sq: q, pop: f < 600 && h >= 0 ? Math.exp(-h * 0.10) : 0, lid: f < 600 && h >= 0 && h < 26 ? -0.5 : 0.62, stalk: f < 600 && h >= 0 && h < 12 ? 0.5 * Math.exp(-h * 0.25) : 0 }; } if (s === "still") return { pos: [-0.60 - 0.0022 * (f - 479), 2.36, -1.12], k: 0.84, lid: 0.7, noTrail: true }; /* on the tin canopy, passing his house */ };
 /** stamp: hangs over the card, winds up, slams on एक्सपायर, lifts off */
 const cardOnSnail = (f) => { const s = snailAt(f); if (!s) return; const tilt = -0.42, k = s.k || 1, y = (0.735 * k) * (s.sq ?? 1); return { pos: [s.pos[0] + 0.05, s.pos[1] + y + 0.06, s.pos[2] + 0.02], rx: tilt, yaw: 0, s: 1.12 * k, rz: 0.02 * S(f * 0.11) }; };
-export const stampAt = (f) => { const u = f >= 600 ? f - TOTAL : f; if (!(u >= -34 && u < 104)) return; const s = snailAt(f); if (!s) return; const c = cardOnSnail(f), n = [0, C(c.rx + Math.PI / 2) * -1, S(c.rx + Math.PI / 2)], up = u < 0 ? L(1.5, 0.50, ease.out((u + 34) / 34)) : u < 52 ? 0.50 + 0.030 * S(u * 0.16) : u < 68 ? L(0.50, 0.72, ease.io((u - 52) / 16)) : u < KEY.stamp ? L(0.72, 0.0, ((u - 68) / 7) ** 2.2) : u < 78 ? 0 : L(0, 1.9, ease.io((u - 78) / 18)), a = 0.62; /* it comes down along a slanted line, handle towards us */ return { pos: [c.pos[0] + 0.02 - 0.10 * up, c.pos[1] + 0.02 + up * C(a) * 0.9, c.pos[2] + 0.03 + up * S(a) * 0.75], rx: L(Math.PI / 2 - 0.42, 0.42, cl(up / 0.55)), rz: L(0, 0.16 + 0.10 * S(u * 0.13), cl(up / 0.3)), s: 1.0 }; };
+export const stampAt = (f) => { const u = f >= 600 ? f - TOTAL : f; if (shotAt(f).id === "hook") return OPEN.stamp(f); if (!(u >= -34 && u < 0)) return; const s = snailAt(f); if (!s) return; const c = cardOnSnail(f), n = [0, C(c.rx + Math.PI / 2) * -1, S(c.rx + Math.PI / 2)], up = u < 0 ? L(1.9, 0.60, ease.out((u + 34) / 34)) : u < 52 ? 0.50 + 0.030 * S(u * 0.16) : u < 68 ? L(0.50, 0.72, ease.io((u - 52) / 16)) : u < KEY.stamp ? L(0.72, 0.0, ((u - 68) / 7) ** 2.2) : u < 78 ? 0 : L(0, 1.9, ease.io((u - 78) / 18)), a = 0.62; /* it comes down along a slanted line, handle towards us */ return { pos: [c.pos[0] + 0.02 - 0.10 * up, c.pos[1] + 0.02 + up * C(a) * 0.9, c.pos[2] + 0.03 + up * S(a) * 0.75], rx: L(Math.PI / 2 - 0.42, 0.42, cl(up / 0.55)), rz: L(0, 0.16 + 0.10 * S(u * 0.13), cl(up / 0.3)), s: 1.45 }; };
 export const yearAt = (f) => { const s = shotAt(f).id; if (!["year1", "year2", "year3", "hair", "still"].includes(s)) return; const u = (f0) => { const x = (f - f0) / 9; return x <= 0 ? 0 : x >= 1 ? 1 : x * x; }; return { pos: [0.16, 2.46, -1.52], v: u(344) + u(396) }; };
 export const beamAt = (f) => { const s = shotAt(f).id; return s === "arrive" ? ss(712, 728, f) : s === "tremble" ? 0.55 * (1 - ss(808, 822, f)) + 0 : 0; };
 /** where every paper is. hand(id, "A" | "B") gives the world point of a hand */
 export const papersAt = (f, hand, c) => { const s = shotAt(f), id = s.id, t = (f - s.from) / FPS, T = f / FPS;
   const inHand = (h, o = {}) => ({ pos: [h.pos[0] + (o.dx || 0), h.pos[1] + (o.dy ?? 0.10), h.pos[2] + (o.dz || 0)], yaw: h.yaw, rz: o.rz || 0, rx: o.rx || 0, s: o.s, bend: o.bend });
   switch (id) {
-    case "hook": return { card: [{ ...cardOnSnail(f), bend: { map: f >= KEY.stamp ? 1 : 0, wave: f >= KEY.stamp ? 0.02 * Math.exp(-(f - KEY.stamp) * 0.12) : 0, t: T } }] };
+    case "hook": return { card: [OPEN.paper(f, c)] };
     case "loop": return { card: [{ ...cardOnSnail(f), bend: { map: 0 } }] };
     case "still": return { card: [{ ...cardOnSnail(f), bend: { map: 0 } }], rec: [inHand(hand("manche", "B"), { dx: 0.02, dy: 0.13, rz: -0.10, bend: { map: 2, droop: 0.9, wave: 0.004, t: T } })] };
     case "officer": { const u = ease.io(cl((f - 241) / 10)), v = ease.io(cl((f - 252) / 14)), w = ease.io(cl((f - 268) / 30)); return { rec: [{ pos: [0.02 + 0.10 * v, L(1.028, 1.30, v) + 0.03 * S(T * 3) * v, L(-1.50, -0.92, u) + 0.42 * v + 0.10 * w], rx: L(-Math.PI / 2 + 0.02, -0.12, v), rz: 0.10 * (1 - v) - 0.08 * v, yaw: 0, s: 0.92, bend: { map: 0, wave: 0.006 * v, t: T, gy: 1 } }] }; }

@@ -18,11 +18,11 @@ In `web/story.js`: `SCENES = [{ from: 0, to: 89, set: "road", look: "rainNight",
 
 | Set | What it is | Good for | Options |
 |---|---|---|---|
-| `road` | city street with footpath, shops, bikes, cables, traffic | footpath, traffic, bus, "हैन यो नेपालमा" rants | `hole`, `goods: false`, `parked: 0-8`, `traffic: false`, `broken: false` |
-| `office` | government counter, files, tube light, token board | licence, passport, tax, "भोलि आउनु" | `counters`, `token`, `note`, `note2` (Nepali text), `glass: false` when somebody talks behind the counter |
+| `road` | city street with footpath, shops, bikes, cables, traffic | footpath, traffic, bus, "हैन यो नेपालमा" rants | `hole`, `goods: false`, `parked: 0-8`, `traffic: false`, `broken: false`, `pole: false` (nothing grows out of his head) |
+| `office` | government counter, files, tube light, token board | licence, passport, tax, "भोलि आउनु" | `counters`, `token`, `note`, `note2` (Nepali text), `glass: false` when somebody talks behind the counter, `counter: 0xe8dcb4` light paint, for dark clothes in front of it |
 | `teashop` | roadside tea shop, tin roof, kettle, bulbs | gossip, friends, money, news | `name`, `menu` |
 | `bedroom` | his room: bed, laptop, posters, fairy lights | phone, sleep, exams, plans that fail | `wall`, `blanket`, `curtain` |
-| `village` | mud house, stone yard, pipal tree, terraces, snow mountains | village, festivals, legends, going home | `house`, `snow: false` |
+| `village` | mud house, stone yard, pipal tree, terraces, snow mountains | village, festivals, legends, going home | `house`, `snow: false`, `tidy: true` (no pots beside the path) |
 | `home` | in front of his house: blue door, letter box, tin canopy, compound wall; free wall above his head | waiting, post, neighbours, time passing | `wall`, `door`, `dry: true` |
 | `trial` | driving-test ground: painted figure eight, cones, striped gate with a board | licence, exams, "I passed" | `board` |
 | `lane` | old-town brick lane, flags, temple | legends, old Kathmandu, festivals | none; he stands at z = 3.6 |
@@ -58,7 +58,7 @@ In `web/story.js`: `SCENES = [{ from: 0, to: 89, set: "road", look: "rainNight",
 
 **Smoke:** `T.smoke([{ at, dir, k }], { n, h, a })` for exhaust, stoves and dust: sunlit puffs that glow when the sun is behind them. Moving things: `T.smoke((S, birthFrame, i) => ..., { m })`. **Vehicles that move:** `vehicles(toolkit)` in `engine/scene3d/vehicles.js` (`car`, `bike`, `hero()` with a real inside, `bus()` with open door and windows).
 
-`home` takes `yard: true` (open yard with a gate and a low wall neighbours can look over), `road` takes `post: true` (a wooden pole for notices).
+`home` takes `wall` and `dado` (upper and lower wall colour; light ones when he stands in front of it for long) and `yard: true` (open yard with a gate and a low wall neighbours can look over), `road` takes `post: true` (a wooden pole for notices).
 
 Outdoor sets take the outdoor looks, rooms take `room`, `tube` or `lamp`. Change one value for one scene with `tune: { sun: { i: 4 }, expo: 0.9 }` in that `SCENES` line. The same set in a second light counts as a new place (`road` by day, then in the rain).
 

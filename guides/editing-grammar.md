@@ -9,6 +9,8 @@ Learned from three top-performing cartoon shorts Mr. P gave as the target (`../r
 
 ## Story shape
 1. **Frame 0 = the action and the paradox at once.** No intro. A hook card sits on this action image, never on a blank card.
+   - **The big moment lands in the first half second** (frame 8-15), not in second 3: small channels lose about 65 % of the plays in the first three seconds. Frame 0 already shows the danger coming down on him; a second, bigger blow lands on the key word of the hook line, and the viewer sees it coming before he does.
+   - **Two or three openings per reel** cost little: only the first 4 seconds are drawn again. `example/license-card/web/openings.js` has three (the stamp hits his card, a stamp as big as a house behind him, the stamp hits the lens). `bash openings.sh "b c" 123 "Title"` makes one video each. Compare the **skip rate** in the insights, not the likes.
 2. A doubter or an authority laughs, forbids or mocks.
 3. False calm, then the payoff.
 4. The mechanism as a cutaway: the camera goes inside the object, the object is the star (explainers).
@@ -34,10 +36,13 @@ Present tense, short sentences, characters speak their own lines.
 The 3D scene engine does its own: camera blur, shutter blur on the character, bloom. `work/post.json` starts empty there. In the older look (`tools/setup.sh`), every whip gets a blur range: `{"blur": [{"from": 121, "to": 129, "n": 16, "shutter": 0.9, "lo": 110, "hi": 140}]}`; `lo` and `hi` are the first and last frame of the shot, so blur never crosses a cut.
 
 ## Sound
-Rhythmic, full range and bright: low hits on beats instead of a constant low pad, a melody in the middle, light percussion on top, the bed 5-8 dB under the voice in the gaps. At the twist the music drops to a low tone and one hit, not to silence.
+Rhythmic and full range, but round, not sharp: low hits on beats instead of a constant low pad, a melody in the middle, light percussion on top, the bed 5-8 dB under the voice in the gaps. At the twist the music drops to a low tone and one hit, not to silence.
+- **Fewer and softer effects:** one sound per picture event that matters, none for camera pushes. `R.soft = 6200` takes the edge off all effects, `warm(x, 2500)` off one; attacks of 10 ms on thuds.
+- **His own body makes sound:** `node steps.mjs` finds every footstep, landing and quick arm move in the acting (`work/steps.json`), `steps(R)` in `audio.py` plays them on the right ground.
+- **The place answers:** `R.space(from, to, "office")` for every shot (street, open air, small room, hall). Street noise only where the vehicles are the subject; elsewhere wind and birds, very low.
 
 ## Check
-- [ ] Frame 0 is action and paradox · [ ] a new framing every 1.5-2.5 s · [ ] 3+ carried moves
+- [ ] Frame 0 is action and paradox, big moment by frame 15 · [ ] a new framing every 1.5-2.5 s · [ ] 3+ carried moves
 - [ ] one hero insert, one cutaway for explainers, a crowd if the story has a group
 - [ ] light changes with the story · [ ] `framediff.py` clean · [ ] no gaps in the bed
 - [ ] English: captions on, `captions.blocked` empty

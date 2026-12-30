@@ -1,8 +1,8 @@
 // In front of his house: plastered wall, blue door, window with flowers, a parking spot, compound wall, trees and hills. For waiting, post, neighbours, "every morning the same".
-// He stands at the origin; free space on the left (x -0.8) for a bike or a guest, free wall above his head for a board. opts: { wall: 0xf0b27a, door: 0x2f6f9a, dry: true (dead plants) }
+// He stands at the origin; free space on the left (x -0.8) for a bike or a guest, free wall above his head for a board. opts: { wall: 0xf0b27a, dado: 0xc4684a (the lower metre of the wall, right behind his jacket: lighter = he stands out), door: 0x2f6f9a, dry: true (dead plants) }
 export default { look: "morning", stage: [0, 0, 0], shadow: 7, tune: { golden: { sun: { dir: [0.52, 0.42, 0.62], i: 4.6 }, expo: 0.92 }, morning: { sun: { dir: [0.62, 0.50, 0.52], i: 4.4 } }, smog: { sun: { dir: [0.60, 0.60, 0.42], i: 5.8 }, expo: 1.10 }, day: { sun: { dir: [0.46, 0.80, 0.50] } }, night: { sun: { dir: [0.5, 0.6, 0.5] } } }, build: (T) => {
   const { M, put, bx, cyl, ball, rbox, rnd, paint, tone, look, opts, TEX, THREE } = T, n = look.night, wet = look.wet, Z = -1.55;
-  const up = paint("plaster", opts.wall ?? 0xf2bd84), lo = paint("plaster", 0xc4684a), trim = paint("plaster", 0xf6ead2), wood = tone(opts.door ?? 0x2f6f9a, { roughness: 0.55 });
+  const up = paint("plaster", opts.wall ?? 0xf2bd84), lo = paint("plaster", opts.dado ?? 0xc4684a), trim = paint("plaster", 0xf6ead2), wood = tone(opts.door ?? 0x2f6f9a, { roughness: 0.55 });
   // ground: swept concrete yard, a strip of soil by the wall
   if (wet) T.wetGround(TEX.concrete, { w: 30, d: 40, z: -8, uv: 3.0, pud: [[0.5, 0.7, 1.0, 0.24], [-0.9, 0.5, 0.8, 0.24], [1.6, -1.2, 0.8, 0.2]], rain: look.raining, level: 0.02 }); else T.floor(new THREE.MeshStandardMaterial({ ...TEX.concrete, roughness: 1, color: 0xf6e8d2 }), { w: 30, d: 40, z: -8, uv: 3.0 });
   for (let i = 0; i < 6; i++) put(bx(4, 0.006, 0.012), tone(0x8f8574, { roughness: 1 }), 0, 0.004, 2.6 - i * 0.9);

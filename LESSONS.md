@@ -4,19 +4,21 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 **After each reel:** add 2-6 bullets under "Newest" (only what is new and general, no diary). At 12 bullets, fold them into the sections below and move the detail to the archive. Keep this file under 16 KB.
 
 ## Newest
-- 2026-12-30 train (53.6 s, 21 shots). First preview sent back: "movements not smooth enough", "the hook is bad". The final one was approved.
+- 2026-12-30 licence remake, he said "do these" to six points (`example/license-card/`, the model for talking reels):
+  - **The big moment at frame 8-15**, before it was in second 3. A second blow lands on the key word and we see it coming before he does. Three openings, only 4 seconds each to draw (`openings.js`, `openings.sh`).
+  - **Mouth:** 64 % of his talking time was one shape. Now pressed lips, a real O, f/v and the tongue, and quiet voices use the whole range. Look at 48 frames in a row, not at single shapes.
+  - **`standout.py` found three weak shots I had not seen** (his jacket and the wall had the same grey). Change the wall or the camera height, not the brightness.
+  - **Sound:** 28 effects instead of 46, half the treble, footsteps from his own feet (`steps.mjs`), every place answers differently (`R.space`).
+- 2026-12-30 train: first preview sent back ("movements not smooth enough", "the hook is bad"), the final one approved.
 - **Smooth acting, two ways, never both on one pose:** `keys()` and `speak()` in `manche_moves.js` for new acting and talking (each body part arrives on its own); `soft()` in `acting.js` around a pose written by hand or a finished reel. Between shots in one place, let camera and pose glide over 14-22 frames.
 - **Hook:** frame 0 needs danger already on top of him (a train ploughing through the jam), not him holding a prop. The surprise is only that it was a toy.
 - **Transitions:** match the same object across the cut (toy train to toy train), or carry one swing through it (9-18 degrees; more pushes him out of frame).
-- Things thrown past the lens pop in for one frame: look at every frame of the hook, not every third.
 - Measure masking per phrase (300 Hz-4 kHz) and lower music and effects just there, most of all under the hook line.
 - Objects can act (`suspects.js`, show their sheet first), with a mouth you can see on a phone. Show the thing itself, not a photo of it. Background people carry small running jokes.
 - Thick even fog and a weak sun flatten everything: fog 0.03-0.05, strong low side sun, stage not in shade. At night light the far end of the street too.
 - Long talking shots of one object: cut to his half-second reaction in the pause, punch in on the last phrase.
-- Openverse without a key gives 10 searches a day: one plain phrase per need, music first, save results with ids. Use an honest client name; when it throttles, use the local library.
-- One real song can score a reel: cut on its bar lines. Let earshot rank 5-8 takes of a doubtful effect.
 - `export const STYLE = FINISH` in every reel: it switches on the film finish **and the lighting crew** (`light.js`, since 2026-12-30). Score the stills sheet with the checks in `guides/picture-quality.md`. Look at self-built shapes very close. A seated card goes on the front edge of the seat.
-- Dull picture: look at where the sun stands before touching colours (it always stood behind the scene). A missing shadow was too much fill light. Read the console of a test render: three.js r188 dropped `LightProbe` and only prints a warning.
+- Dull picture: look at where the sun stands before touching colours (it always stood behind the scene). A missing shadow was too much fill light. Read the console of a test render: some errors are only a warning there.
 - Awkward hands in the talking test (4-6 s): draw every new arm pose **large, for both hands**, before rendering (`tools/sheets/gestures.js`).
 
 ## What the user decided (the latest instruction always wins; flag a conflict once)
@@ -28,12 +30,13 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 - **Movement decides whether a drawing works.** Show one character moving in the real scene, not a sheet of options.
 - **Music and effects are real recordings** where the library has them. Music is cinematic, changes with the story, never a happy loop. Effects are soft. No dead air. No ambience made from noise ("really horrible"), no low plucked synth strings ("loose string").
 - English (YouTube): word captions, no hook title, frame 0 is pure action. Nepali: key-phrase overlays; the hook can be a designed title card over the action.
+- 2026-12-30: big moment in second 1 with 2-3 openings per reel; fewer, softer effects with footsteps and room sound; calm backgrounds behind him.
 - Propose 3-4 concrete visual ideas tied to script lines before building; he picks.
 - When he overrides a guide or a brief, follow it. There is no sensitive-topics guide (removed 2026-11-26).
 - Real people in news: every claim from 2+ sources, "आरोप छ" and "दोष प्रमाणित भएको छैन". Legends: never call them false; confirm what science confirms and hedge the rest ("सम्भवतः"). Money: no buy or sell advice, "Not financial advice".
 
 ## Workflow and machine
-- 2026-12-26 license-card (first full talking reel on the 3D engine, 39.9 s, 21 shots, 6 places): put the word frames in one `KEY` table and time the acting, props, camera and sound from it. Moving one number moves everything.
+- Put the word frames in one `KEY` table and time the acting, props, camera and sound from it. Moving one number moves everything.
 - `git pull` first; check new remote branches for the brief too. Never rebuild the engine from memory.
 - The voice file rarely has the brief's name. Match it to the script, and time what was said, not what was written.
 - Stills sheet and `text_report.json` before every long render. Look at the sheet yourself first.
@@ -74,6 +77,7 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 - Night warm and cool: short warm lights (about 6 m), a blue fill, glow kept low.
 
 ## Staging and camera (9:16)
+- Things thrown past the lens pop in for one frame: look at every frame of the hook.
 - The frame is narrow: about 0.41 x the distance at fov 40. A two-shot needs 3.5-4 m. Stage in depth. First cameras are usually too close: start 30 % further back.
 - One place jump = a cut on an action, or a whip that starts and lands with a person in frame (yaw about 13°). Never blend a camera between two far-apart places.
 - Talking shots move: wide, a 7-frame push to the face on the key phrase, a short hold, pull back. People in every wide shot.
@@ -115,6 +119,7 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 - The effects stem is normalised as a whole: one loud thud buries the rest, and lowering one cue raises the others. Peak-normalise each cue first; fewer cues under dense narration. `sfx_check.py` takes the same level as `mix.py --sfx`.
 - Mostly short taps (footsteps): `R.write(sfx_level=.046)`. Whooshes line up by their peak (`sync=peak(x)`).
 - Same sound for the same joke every time (a motif).
+- Openverse without a key: 10 searches a day, one plain phrase per need, save results with ids. One real song can score a reel: cut on its bar lines.
 - Loop endings: wrap the stems onto the start, no fade, and the last camera lands on the first one.
 
 ## From "जाम" (2026-12-30)
