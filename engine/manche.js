@@ -29,6 +29,8 @@ const ik = (a, b, l1, l2, dir) => { let dx = b[0] - a[0], dy = b[1] - a[1], d = 
 const tube = (a, e, b, r = 0.42) => { const p = [L(a[0], e[0], 1 - r), L(a[1], e[1], 1 - r)], q = [L(e[0], b[0], r), L(e[1], b[1], r)]; return [a, ...quad(p, e, q, 12), b]; };
 const shift = (P, k) => P.map((p, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [p[0] - dy / l * k, p[1] + dx / l * k]; });
 const LW = 6.5;
+/** which way the drawn shadows fall: x = where the light stands (-1 screen left .. 1 screen right), k = how dark (0 = none, the look before 2026-12-30). main.js sets it for every shot */
+export const LAMP = { x: 0.3, k: 0 };
 
 /** light of the golden-hour lane: warm from above right, cool at the feet (pass as draw(..., { light: LIGHT })) */
 export const LIGHT = [{ a: [0, -640], b: [0, 0], c0: "rgba(255,206,140,.05)", c1: "rgba(50,20,70,.13)" }, { a: [-150, -300], b: [150, -340], c0: "rgba(90,50,110,.09)", c1: "rgba(255,186,96,.11)" }];
@@ -241,7 +243,8 @@ const figure = (g, p) => { const TL = 196, yaw = p.yaw * D, le = p.lean * D, hip
     const G = g.createRadialGradient(sh[0] + ix * 3, sh[1] + iy * 3, 8, sh[0] + ix * 3, sh[1] + iy * 3, 38), c1 = rgbOf(coat); G.addColorStop(0, rgba(c1, 1)); G.addColorStop(0.80, rgba(c1, 1)); G.addColorStop(1, rgba(c1, 0)); g.fillStyle = G; g.beginPath(); g.arc(sh[0] + ix * 3, sh[1] + iy * 3, 38, 0, 7); g.fill();
     if (a.z < -0.12) { blob(Q, 0, 0, 10); g.fillStyle = coat; g.fill(); } else for (const sg of [-1, 1]) { const A = [], B = []; for (let i = 3; i <= 15; i++) { const p0 = Q[i - 1], p1 = Q[i + 1], l = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) || 1, nx = -(p1[1] - p0[1]) / l * sg, ny = (p1[0] - p0[0]) / l * sg, wd = LW * ss(3, 13, i), R = Q[i][2]; A.push([Q[i][0] + nx * R, Q[i][1] + ny * R]); B.unshift([Q[i][0] + nx * (R + wd), Q[i][1] + ny * (R + wd)]); } fill(g, A.concat(B), INK); }
     g.restore(); if (a.z >= -0.12) arm(a, true); const A = []; for (let i = 0; i <= 12; i++) { const an = Math.atan2(iy, ix) + (i / 12 - 0.5) * 1.7; A.push([sh[0] + C(an) * 27, sh[1] + S(an) * 27]); } g.save(); poly(g, O); g.closePath(); g.clip(); ink(g, A, 3, "rgba(30,38,28,.42)", 0.9); g.restore(); g.restore(); };
-  farA.forEach(join); nearA.forEach((a) => { arm(a); join(a); });
+  /* cast shadows inside the drawing: they fall only on what is already there */ const atop = (fn) => { if (!(LAMP.k > 0)) return; g.save(); g.globalCompositeOperation = "source-atop"; fn(); g.restore(); };
+  farA.forEach(join); nearA.forEach((a) => { atop(() => { const P = a.Q.slice(5).map((v) => [v[0] - LAMP.x * 13, v[1] + 13]); stroke(g, P, 40, `rgba(30,14,44,${0.20 * LAMP.k})`); stroke(g, P, 30, `rgba(30,14,44,${0.18 * LAMP.k})`); }); arm(a); join(a); });
   // neck
   { const hc = [neck[0] + S(p.hd.r * D) * 8, neck[1] - 26]; stroke(g, [[neck[0], neck[1] + 14], hc], 42 + LW * 1.6, INK); stroke(g, [[neck[0], neck[1] + 14], hc], 42, COL.skinS); { const Q = []; for (let i = 0; i <= 10; i++) Q.push(T(L(-30, 30, i / 10), 0.035 + 0.05 * (1 - ((i / 5 - 1) ** 2)))); ink(g, Q, 5, INK, 0.3); } }
   // collar flaps
@@ -249,6 +252,8 @@ const figure = (g, p) => { const TL = 196, yaw = p.yaw * D, le = p.lean * D, hip
   if (vis(180) > 0.05) { const Q = [], R2 = []; for (let i = 0; i <= 14; i++) { const l = L(92, 268, i / 14); if (vis(l) > -0.02) { Q.push(T(l, -0.06, 1.55)); R2.unshift(T(l, 0.085, 1.0)); } } const Z = Q.concat(R2); stroke(g, Z, LW * 1.8, INK, true); fill(g, Z, COL.collar); for (let i = 1; i < 18; i++) { const l = L(96, 264, i / 18); if (vis(l) > 0.1) stroke(g, [T(l, -0.05, 1.5), T(l, 0.075, 1.0)], 2, i % 2 ? "rgba(40,18,10,.35)" : "rgba(214,160,110,.28)"); } }
   for (const s of [-1, 1]) shawlSide(s, true);
   if (W.steth && vis(0) > 0.1) { const Q = smooth([T(-62, -0.02, 1.5), T(-34, 0.16, 1.05), T(-22, 0.36), T(4, 0.46), T(26, 0.34), T(36, 0.16, 1.05), T(62, -0.02, 1.5)], 7), d = T(4, 0.60); stroke(g, Q, 11, INK); stroke(g, Q, 5.5, W.steth); stroke(g, [T(4, 0.46), d], 11, INK); stroke(g, [T(4, 0.46), d], 5.5, W.steth); g.beginPath(); g.arc(d[0], d[1], 13, 0, 7); g.fillStyle = INK; g.fill(); g.beginPath(); g.arc(d[0], d[1], 9, 0, 7); g.fillStyle = "#d5dade"; g.fill(); }
+  // the head's own shadow on collar, chest and shoulders: it is what makes him sit in the light
+  atop(() => { const jaw = (p.f?.jaw || 0) * 80, x = neck[0] + S(p.hd.r * D) * 22 - LAMP.x * 30, y = neck[1] - 98 - p.nk + 36 + jaw * 0.5, G = g.createRadialGradient(0, 0, 0, 0, 0, 1); G.addColorStop(0, `rgba(32,14,46,${0.46 * LAMP.k})`); G.addColorStop(0.93, `rgba(32,14,46,${0.44 * LAMP.k})`); G.addColorStop(1, "rgba(32,14,46,0)"); g.translate(x, y); g.scale(RX * 1.02, RY * 1.06 + jaw * 0.5); g.fillStyle = G; g.fillRect(-1, -1, 2, 2); });
   // head
   g.save(); g.translate(neck[0] + S(p.hd.r * D) * 22 + S(p.hd.y * D) * 5, neck[1] - 98 - p.nk); g.rotate(p.hd.r * D); { const q = p.f.hq ?? 1; g.translate(0, 104); g.scale(1 / Math.sqrt(q), q); g.translate(0, -104); } head(g, p.hd, { ...FACE, ...p.f }, p.hs, p.t || 0); g.restore();
   if (W.brace) { const b = [neck[0], neck[1] + 4], y0 = b[1] - 24, Q = [...quad([b[0] - 66, y0 + 4], [b[0], y0 + 34], [b[0] + 66, y0 + 4], 12), ...quad([b[0] + 60, y0 + 36], [b[0], y0 + 72], [b[0] - 60, y0 + 36], 12)]; stroke(g, Q, LW * 2, INK, true); fill(g, Q, "#f5f0e6"); ink(g, quad([b[0] - 60, y0 + 22], [b[0], y0 + 54], [b[0] + 60, y0 + 22], 12), 3.4, "rgba(120,112,120,.7)", 0.6); }

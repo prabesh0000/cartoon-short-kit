@@ -1,6 +1,7 @@
 // Quick look at places before animating. No story needed:
 //   HASH="?k=0.4&places=road:rainNight,village:golden,road:day:hole+traffic" node render.mjs stills/places "0-2" && python3 sheet.py stills/places stills/places.jpg
 // One frame per entry: set:look:options that are switched on. Leave the look out to get the set's own.
+import { FINISH } from "./finish.js"; export const STYLE = FINISH; // &style=0 shows the place without the film finish
 import { person, cam } from "./cast.js"; import { pose, MOODS } from "./manche.js";
 const L = (new URLSearchParams(location.search).get("places") || "road:day").split(",").map((s) => { const [set, look, o] = s.split(":"); return { set, look: look || undefined, opts: Object.fromEntries((o || "").split("+").filter(Boolean).map((k) => [k, true])) }; });
 export const SCENES = L.map((l, i) => ({ from: i, to: i, ...l })), TOTAL = L.length;

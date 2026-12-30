@@ -9,15 +9,17 @@
 // story.js:  import { FINISH } from "./finish.js"; export const STYLE = FINISH;   or { ...FINISH, paint: 0.6 }.  A look or a scene can change it: tune: { style: { gobo: "window", rimC: [1.6, 1.0, 0.5], expo: 1.1 } }
 /** light and shade on people for places that do not set their own */
 export const BODY = { a: 0.85, lit: [1.20, 1.13, 1.02], sh: [0.74, 0.70, 0.84] };
-export const FINISH = { rim: 1, paint: 0.8, pop: 0.5, sat: 1.07, con: 0.05, expo: 1.17, fill: 0.72, key: 1.25, gobo: "leaf", goboK: 0.7, ink: 1, dof: 0.62 };
+export const FINISH = { rim: 1, paint: 0.8, pop: 0.5, sat: 1.07, con: 0.05, expo: 1.17, fill: 0.72, key: 1.5, gobo: "leaf", goboK: 0.62, ink: 1, dof: 0.62 };
 const GOBO = { none: 0, leaf: 1, cloud: 2, window: 3 };
 export const finish = ({ THREE, S, H, K, rt, noise }) => {
   const st = S.STYLE, V3 = (...a) => new THREE.Vector3(...a), px1 = H / 1920;
   const mk = () => { const m = rt(1, { depthBuffer: true }); m.depthTexture = new THREE.DepthTexture(m.width, m.height); m.depthTexture.type = THREE.UnsignedIntType; return m; }, mP = mk(), mA = mk(), mK = mk(), P = rt(1), C = rt(1), s1 = rt(0.125), s2 = rt(0.125), black = new THREE.Color(0);
   const goboU = { tP: mP.texture, tC: mA.texture, camW: new THREE.Matrix4(), gd: V3(-0.4, 0.8, 0.4), gk: 0, gm: 0, gt: 0, gh: 1.13, gs: V3(0.62, 0.60, 0.80), foc: 3 };
   const goboGLSL = `uniform sampler2D tP,tC; uniform mat4 camW; uniform vec3 gd,gs; uniform float gk,gm,gt,foc,gh; ${noise}
+  /* leaves with a shape: one shadow leaf per cell, turned and shifted, thinned out by a slow noise so they hang in bunches */
+  float leaves(vec2 p){ vec2 id=floor(p), q=fract(p); float s=0.; for(int j=-1;j<2;j++) for(int i=-1;i<2;i++){ vec2 o=vec2(float(i),float(j)), c=id+o; float h=h21(c+3.7), a=h*6.283; vec2 v=o+.5+.42*(vec2(h21(c+7.1),h21(c+13.3))*2.-1.)-q; v=vec2(cos(a)*v.x+sin(a)*v.y,cos(a)*v.y-sin(a)*v.x); float w=.34*(1.-1.05*v.x*v.x/.42); s=max(s,(1.-smoothstep(w*.55,w*1.15,abs(v.y)))*(1.-smoothstep(.50,.66,abs(v.x)))*step(.16,h)); } return s; }
   vec3 gobo(vec3 c, vec2 u, float z){ if(gk<=0.||z>60.) return c; vec3 w=(camW*vec4(vp(u,z),1.)).xyz; vec2 q=w.xz-gd.xz/max(gd.y,.25)*w.y; float g;
-    if(gm<1.5){ vec2 s=vec2(sin(gt*.021+q.x*.5),cos(gt*.017+q.y*.4))*.05; float a=fbm(q*.95+s+3.), b=fbm(q*2.6-s*1.7+9.); g=smoothstep(.44,.55,a*.62+b*.38); }
+    if(gm<1.5){ vec2 sw=vec2(sin(gt*.021+q.x*.5),cos(gt*.017+q.y*.4))*.05; float bunch=smoothstep(.46,.60,fbm(q*.55+3.)), l=max(leaves(q*4.6+sw*3.),leaves(q*3.3+9.-sw*2.)*.92); g=1.-l*bunch; }
     else if(gm<2.5){ g=smoothstep(.36,.62,fbm(q*.16+vec2(gt*.0016,0.))); }
     else { vec2 p=vec2(q.x*.92+q.y*.40,q.y*.92-q.x*.40); vec2 e=abs(fract(p/vec2(.62,.78))-.5); vec2 big=abs(p-vec2(-.1,-.5)); g=(1.-smoothstep(.40,.46,e.x))*(1.-smoothstep(.41,.46,e.y))*(1.-smoothstep(1.0,1.16,big.x))*(1.-smoothstep(1.35,1.55,big.y)); }
     float ch=max(texture2D(tP,u).a,texture2D(tC,u).a), k=gk*mix(1.,.34,ch)*(1.-smoothstep(foc*2.6,foc*7.,z)); return c*mix(vec3(1.),mix(gs,vec3(gh,gh*.965,gh*.90),g),k); }`;

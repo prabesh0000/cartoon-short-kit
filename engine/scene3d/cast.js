@@ -1,5 +1,5 @@
 // Puts a drawn person into a 3D set: card size, shutter blur, light of the current look. Plus three camera helpers.
-import { draw, wrist, WIDE, TALL, SOLE } from "./manche.js";
+import { draw, wrist, WIDE, TALL, SOLE, LAMP } from "./manche.js";
 export const FPS = 30, U = 0.00225; // metres per drawing unit: he is about 1.46 m tall
 const DES0 = [620, TALL], shut = 0.55 / FPS;
 /** how far he travels while the shutter is open; above 9 the frame is averaged from several poses */
@@ -13,7 +13,7 @@ const tmp = {}, layer = (k, w, h) => { const c = (tmp[k] ||= document.createElem
 export const person = (id, act0, t, { at = [0, 0, 0], look, res = 1.25, blur = true, size = 1, extra, who, dir, c: lens, ...o } = {}) => {
   const off = dir === undefined || !lens ? 0 : (((dir - Math.atan2((lens.x ?? lens[0]) - at[0], (lens.z ?? lens[2]) - at[2]) * 57.2958) % 360) + 540) % 360 - 180, act = off ? (u) => turned(act0(u), off) : act0;
   const p = act(t), wide = Math.abs(p.tip || 0) > 1, DES = wide ? [WIDE, TALL] : DES0, cx = DES[0] / 2, v = blur ? speed(p, act(t + shut)) : 0, n = v < 9 ? 1 : Math.min(20, 3 + Math.round(v / 7)), u = U * size;
-  return { id: wide ? id + "_wide" : id, design: DES, sole: SOLE, h: DES[1] * u, pos: [at[0] + p.x * u, at[1] + Math.max(0, p.air || 0) * u, at[2]], floor: at[1], res, shadow: true, soft: n > 1, key: id + n + (look?.expo ?? "") + JSON.stringify(p) + (who ? JSON.stringify(who) : ""), protect: [cx - 140, SOLE - 696, 280, 330], ...o,
+  return { id: wide ? id + "_wide" : id, design: DES, sole: SOLE, h: DES[1] * u, pos: [at[0] + p.x * u, at[1] + Math.max(0, p.air || 0) * u, at[2]], floor: at[1], res, shadow: true, soft: n > 1, key: id + n + LAMP.x.toFixed(2) + LAMP.k + (look?.expo ?? "") + JSON.stringify(p) + (who ? JSON.stringify(who) : ""), protect: [cx - 140, SOLE - 696, 280, 330], ...o,
     draw: (g, r) => { const w = Math.round(DES[0] * r), h = Math.round(DES[1] * r), light = look?.card.ink; g.setTransform(1, 0, 0, 1, 0, 0); const one = (q, pp) => draw(q, { ...pp, x: 0 }, cx * r + (pp.x - p.x) * r, SOLE * r - ((pp.air || 0) - (p.air || 0)) * r, r, { light, wide, who }); if (n === 1) one(g, p); else { const S = layer("sum", w, h), sq = S.getContext("2d"); for (let j = 0; j < n; j++) { const c = layer("one", w, h); one(c.getContext("2d"), act(t + shut * j / (n - 1))); sq.globalCompositeOperation = "lighter"; sq.globalAlpha = 1 / n; sq.drawImage(c, 0, 0); } g.drawImage(S, 0, 0); } if (extra) { g.setTransform(r, 0, 0, r, 0, 0); extra(g, p); } } }; };
 /** framings around a standing person at [x, y, z]: wide = head to toe with room, mid = waist up, close = face, low = hero angle */
 export const FRAMES = { wide: { d: 4.75, y: 0.85, ly: 0.98, fov: 40 }, full: { d: 3.7, y: 0.9, ly: 0.86, fov: 40 }, mid: { d: 2.7, y: 1.05, ly: 1.02, fov: 40 }, close: { d: 1.75, y: 1.12, ly: 1.10, fov: 38 }, low: { d: 3.6, y: 0.22, ly: 1.02, fov: 44 }, high: { d: 4.2, y: 2.5, ly: 0.7, fov: 42 } };
