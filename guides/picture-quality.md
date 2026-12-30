@@ -31,6 +31,7 @@ It works by itself in every reel with `STYLE = FINISH`. For every shot:
 
 Change it for one place with `tune: { style: { ... } }`: `gaffer: 0` (leave the sun alone) · `keyK` (sun on him) · `fillK` (his shade side) · `placeTint` 0.36 (how much of the room's colour he takes) · `bounce` 0.9 · `air` 1 · `meter` 0.75 (0 = no automatic exposure) · `soft` 0.25. A story can place the sun itself: `export const sunAt = (f) => [x, y, z]`.
 **Try values without editing:** `HASH='?k=0.4&st={"air":0}'` (URL-encoded), and `&light=log` prints which sun was chosen and what the exposure did.
+**Edges** (`edge: 0` switches it off): the last step smooths stair-stepped outlines. The rim light starts inside the black outline; on the outline it looks like a second line.
 Leaves in the `leaf` pattern have the shape of leaves since this date; before, the pattern looked like dirt on a wall. The stains in the plaster texture are gone for the same reason.
 
 ## Scorecard: look at the stills sheet, 0-2 points each, fix every 0 before the long render

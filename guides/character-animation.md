@@ -45,6 +45,11 @@ In `story.js`: `const MOUTH = await (await fetch("./mouth.json")).json();`. Loud
 - `gestures: ["up", "chop"]` in the order of the big stresses: `offer` (here you are) `chop` (this is the point) `up` (wait, listen) `chest` (me?) `toss` (forget it) `frame` `open` (both hands). Without the list it picks by `seed`.
 - `act` is any pose or move: `moves.idle(t, { arms: "hip" })`, `moves.sit`, your own keys. `moves.talk` is the old way (both hands floating in circles): not in new reels.
 
+**A new gesture or arm pose: look at it for both hands before using it** (`node tools/peoplesheet.mjs tools/sheets/gestures.js out.png` draws them all). Three rules, or the arm looks broken:
+1. The elbow stays at his side, never folded over the chest. B hand pointing out: `b: 1` with `x` 128 or more. Hand in front of the body: `b: -1`, elbow out.
+2. The hand goes on in the line of the forearm. `r` bends it 30 degrees at most (for B minus = up, for A plus = up).
+3. When the forearm points inwards the thumb must be on top: `fl: -1` for B, `fl: 1` for A.
+
 ## Other people, and changes to him
 `engine/people.js` holds people drawn by the same hand: `person("cop", act, t, { who: PEOPLE.traffic, at, look })`. They use every move, face and the talking mouth. A new one is a few colours plus `hair: "short"`, `shut: 1` (buttoned uniform), `tie`, `badge`, `moustache`, `glasses`, `hat: "cap" | "helmet"`. Ask Mr. P how a new person should look, then show a sheet.
 Also in `who`: `hair: "bun" | "none"`, `glasses: 1 | "low" | "up"`, `ear`, `lash`, `kurta`, `shawl`, `long` (coat), `steth`, `shoe: "slipper"`, `bare: "lA" | "lB"`, `cast: "lA" | "lB"`, `castArm`, `brace`, `glint` (shiny head). Ready people: `aama`, `buba`, `doctor`, `patientArm`, `patientLeg`, `patientNeck` (approved 2026-12-27). New on 2026-12-29, looks not approved yet: `sathi` (late friend), `kaka` (knows everything), `sahuni` (shopkeeper), `khalasi` (bus conductor), `miss` (teacher), `bhai` (school kid, `size: 0.78`). Aama's move is `moves.point(t, { side, dy, look })`. Check looks with `node tools/peoplesheet.mjs <layout.js> <out.png>`. Hand props: `T.phone("smart" | "button")`, `T.crutch()`.
