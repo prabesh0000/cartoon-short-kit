@@ -673,3 +673,15 @@ Bullets that name `toon.js`, `cast.html`, bean-heads, white heads, `BUILD`, `dra
 - Levels stay locked: music at -6.0 dB vs the voice (gated RMS), SFX at or below that with peaks of at most
   0.7x the voice peak, one anti-clip gain, then -14 LUFS and a -1 dBFS limiter in finish.sh.
 - Offer a voice-plus-SFX-only export when the user wants to add trending or licensed music inside Instagram or TikTok.
+
+## Moved from LESSONS.md on 2026-12-30 (himal and film finish, full wording)
+- himal, third round ("the background should look 3D"): thick even fog and a weak sun flatten everything. Keep fog 0.03-0.05, a strong low side sun, and check that houses or trees do not put the whole stage in shade. The look key `air` makes haze that real objects cut into shafts; at night light the far end of the street and the windows, not only him.
+- himal, his second round: show the thing itself, not a photo of it (the real peak vanishing beat a framed picture); if a line says "I followed X", X must be on screen in front of him; every talking object needs a mouth you can see from a phone, so check it open in a close-up still.
+- Long talking shots of one object: cut to a half-second reaction of him in the voice pause, and punch in on the last phrase.
+- 2026-12-29 himal (55 s, 18 shots): objects can act. A bus, a chimney and smoke got 3D faces with lids, eyes and a mouth driven by the voice (`engine/scene3d/suspects.js`); show their sheet first.
+- Background people carry small running jokes: neighbours rise over the wall one by one, a plate loses momo scene by scene, the policeman dozes. He asked for them ("some npc characters in bg").
+- Openverse without a key gives 10 searches a day; `|` between words finds nothing. Search one plain phrase per need, music first, and save full results with ids at once. Downloads are not limited but can be slow.
+- One real song can score a whole reel: measure its bar, cut on bar lines, let a big section start on the discovery and its own last hit on the last word.
+- Before mixing, let earshot rank 5-8 takes of a doubtful effect (`rank "an old engine cranking" files`): the right take scored z 5.5, the first pick had no match.
+- 2026-12-29 the film finish (`guides/picture-quality.md`): add `export const STYLE = FINISH` to every new reel and score the stills sheet with the ten checks there. The biggest gains were light on the people (they were flat next to a lit world), the same ink line on animals, and a prop on every empty third. Test every new effect on a finished reel too: on the demo it looked right, on license-card it smeared the text on his card.
+- 2026-12-29 nine animals, 15 moves, `camera.js`, nine places, six people (`guides/camera.md`): a shape you build yourself can be inside out and still look half right, so look at one frame very close first. A seated card goes on the **front edge** of the seat, about 0.24 m in front of the cushion's middle (exact spots are in each set's header).

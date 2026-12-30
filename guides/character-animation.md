@@ -67,3 +67,6 @@ Also in `who`: `hair: "bun" | "none"`, `glasses: 1 | "low" | "up"`, `ear`, `lash
 - Falls (`faint`, `slip`) need about 1.5 m of free floor: `faint` falls to screen right, `slip` to screen left. Start him on the other side and pull the camera back 0.4 m.
 - **Never open a shot on a man standing straight with his arms down.** Start the move on the first frame (`yawn` droops at once), or give him a stance: `idle` with a hand in the pocket and `first: 0.05`, `wait`, `scratch`. Two people side by side get different `arms` and `seed`. Pockets need the jacket, so only for him.
 - A new move goes into `manche_moves.js` (key poses in `K`, loops in `RAW`), so every later reel has it. Check it as a strip of 10 small frames before using it.
+
+## Smooth acting (default since the train reel)
+Wrap every pose: `import { soft } from "./acting.js"`, then `act: soft((t) => pose)`. It averages 11 frames, so nothing starts or flips in one frame; feet and mouth stay exact. It calls the pose 34 times a frame, so keep the pose a pure function of `t`.

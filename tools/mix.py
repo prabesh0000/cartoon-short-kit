@@ -56,6 +56,8 @@ def main():
     ap.add_argument("--music", dest="music_lvl", type=float, default=0.5, help="music level as a fraction of the voice (0.5 = -6 dB)")
     ap.add_argument("--sfx", dest="sfx_lvl", type=float, default=0.25, help="sfx level as a fraction of the voice")
     ap.add_argument("--sfx-peak", type=float, default=0.4, help="max sfx peak as a fraction of the voice peak")
+    ap.add_argument("--bed", help="optional street / room layer (see street.py in a reel): quiet, on top of the locked music and sfx")
+    ap.add_argument("--bed-lvl", type=float, default=0.10, help="bed level as a fraction of the voice (0.10 = -20 dB)")
     a = ap.parse_args()
 
     v = load(a.voice); N = len(v)
@@ -73,6 +75,9 @@ def main():
         gs = a.sfx_peak * Pv / Ps; capped = True
 
     mix = v[None, :] + gm * m2 + gs * s2
+    if a.bed:
+        b2 = fit(load(a.bed, 2), N); Rb = gated_rms(b2.mean(0)); gb = a.bed_lvl * Rv / Rb if Rb > 0 else 0.0; mix += gb * b2
+        print(f"bed    {db(gb * Rb / Rv):+5.1f} dB vs voice   peak {db(gb * float(np.abs(b2).max()) / Pv):+5.1f} dB vs voice peak")
     pk = float(np.abs(mix).max()); g = 0.98 / pk if pk > 0.98 else 1.0   # one linear gain, ratios unchanged
     mix *= g
     write_wav(a.out, mix)
