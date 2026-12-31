@@ -9,7 +9,9 @@ Emotion: <one emotion, start → end>. Twist: <one line>. Loop ending: <yes/no, 
 - <anything Claude Code must or must not do for this specific video>
 
 ## Hook layers (0:00)
-- **First frame:** <mid-action image that works on mute>
+- **First frame:** <mid-action image that works on mute: the danger is already on its way>
+- **Big moment (by frame 15):** <what hits him in the first half second>
+- **Second opening:** <another first 4 seconds to test against it (`openings.sh`)>
 - **Spoken line:** line 1
 - **Overlay:** <Nepali: 2-5 Devanagari words carrying the other half of the question / English: none, the word captions carry the hook>
 - **Beat overlays:** <words> (line n), <words> (line n)
@@ -17,6 +19,10 @@ Emotion: <one emotion, start → end>. Twist: <one line>. Loop ending: <yes/no, 
 ## Hook options considered
 1. <chosen, with the reason>
 2-5. <alternatives>
+
+## The line people send (`guides/comedy-style.md` §4b)
+- **Send line:** <the last line before the goodbye: one person everybody knows, copied exactly from the narration>
+- **Sent to:** <the friend who gets it, e.g. the one who always says "five minutes">
 
 ## Comedy check (`guides/comedy-style.md` §8; Instagram/TikTok/Facebook)
 - Format: <A/B> · beats: <label / image / number / twist per line> · callback: <hook word that returns> · Goodbye word: <अर्को ____मा> · CTA: <one comment question; Nepali: in the pinned comment>
@@ -43,6 +49,8 @@ Recording: <delivery, tricky words, pauses, how the last word should sound>
 - Text: style A from `guides/caption-style.md` (accent word for each overlay listed under Hook layers); inside the safe area.
 - Captions: <English: word-by-word captions, no hook overlay (default) / Nepali: style A key-phrase overlays only (default)>
 - Ending: <Nepali: flat stare + goodbye / English: outro or loop, last frame matches frame 0>
+- **Must be seen:** <the things the joke does not work without, e.g. the car jack under the yard; each becomes one line in `MUST` in story.js>
+- Loop: <no / yes: `loop()`, `loopCam()`, `Session(TOTAL, loop=True)`>
 - Cover frame: <which frame + cover text>
 - Cover and ending text: <material, colour and movement of the big word, taken from this scene>
 

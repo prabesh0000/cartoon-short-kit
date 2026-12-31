@@ -102,8 +102,8 @@ def steps(R,path=None,g=1.0,skip=()):
         put(R.sfx,q['f'],rate(x,.94+.12*((i*7)%5)/4),g*k*(.45+.55*q['k']),q['x']*.5,q['kind']); n+=1
     return n
 class Session:
-    """three stereo buses: mus, sfx, amb. write() saves music.wav and sfx.wav for mix.py, and mix.wav for a clip without a voice. space(from, to, "office") puts the effects of those frames into that place (SPACE: street, out, room, hall)"""
-    def __init__(s,frames): s.N=int(frames/FPS*SR); s.mus,s.sfx,s.amb=(np.zeros((s.N+SR*3,2)) for _ in range(3)); s.sp=[]
+    """three stereo buses: mus, sfx, amb. write() saves music.wav and sfx.wav for mix.py, and mix.wav for a clip without a voice. loop=True: for a clip that repeats, every tail rings on over the join into the beginning, no fade. space(from, to, "office") puts the effects of those frames into that place (SPACE: street, out, room, hall)"""
+    def __init__(s,frames,loop=False): s.N=int(round(frames/FPS*SR)); s.loop=loop; s.mus,s.sfx,s.amb=(np.zeros((s.N+SR*3,2)) for _ in range(3)); s.sp=[]
     def space(s,a,b,name): s.sp.append((a,b,SPACE.get(name,name)))
     def _placed(s):
         """every effect sounds like the place it happens in; a tail may ring over the cut"""
@@ -112,9 +112,15 @@ class Session:
         for a,b,k in s.sp: i,j=int(a/FPS*SR),min(len(o),int(b/FPS*SR)); w=np.zeros(len(o)); w[i:j]=1; done[i:j]=1; e=min(len(o),j+SR); o[i:e]+=_conv((s.sfx*w[:,None])[i:e],_ir(k))
         return o+s.sfx*(1-done)[:,None]
     def write(s,fade=.22,sfx_level=.105):  # lower sfx_level when the effects are mostly short taps (footsteps), so they stay soft
-        N=s.N; sfx=s._placed(); sfx=warm(sfx,s.soft) if getattr(s,"soft",0) else sfx; mus=room(s.mus,.9); rms=lambda x:np.sqrt((x[:N]**2).mean())+1e-9; mus*=.115/rms(mus); sfx*=sfx_level/rms(sfx)
+        N=s.N; sfx=s._placed(); sfx=warm(sfx,s.soft) if getattr(s,"soft",0) else sfx; mus=room(s.mus,.9); amb=s.amb.copy()
+        if s.loop:  # what rings past the end is laid over the start, as if the clip had just played
+            def fold(x): y=np.zeros((N,2)); [np.add(y[:len(p)],p,out=y[:len(p)]) for p in (x[i:i+N] for i in range(0,len(x),N))]; return y
+            sfx,mus,amb=fold(sfx),fold(mus),fold(amb); fade=0
+        smooth=lambda e,k:np.convolve(np.pad(e,k,mode='wrap' if s.loop else 'constant'),np.ones(k)/k,'same')[k:-k]
+        rms=lambda x:np.sqrt((x[:N]**2).mean())+1e-9; mus*=.115/rms(mus); sfx*=sfx_level/rms(sfx)
         # effects lead: the score steps back up to 3 dB under loud hits
-        e=np.abs(sfx).max(1); k=int(.03*SR); e=np.convolve(e,np.ones(k)/k,'same'); duck=1-.32*np.clip(e/.25,0,1); mus*=np.convolve(duck,np.ones(k)/k,'same')[:,None]
-        mix=(mus+sfx+s.amb*.8)[:N]; n=int(fade*SR); mix[-n:]*=np.linspace(1,0,n)[:,None]**.7
-        for name,x in (('mix',mix),('music',(mus+s.amb*.8)[:N]),('sfx',sfx[:N])): subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_f32le',f'{name}.wav'],input=x.astype(np.float32).tobytes(),check=True)
+        e=np.abs(sfx).max(1); k=int(.03*SR); e=smooth(e,k); duck=1-.32*np.clip(e/.25,0,1); mus*=smooth(duck,k)[:,None]
+        mix=(mus+sfx+amb*.8)[:N]; n=int(fade*SR)
+        if n: mix[-n:]*=np.linspace(1,0,n)[:,None]**.7
+        for name,x in (('mix',mix),('music',(mus+amb*.8)[:N]),('sfx',sfx[:N])): subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_f32le',f'{name}.wav'],input=x.astype(np.float32).tobytes(),check=True)
         json.dump(sorted(set(cues)),open('cues.json','w')); os.makedirs('work',exist_ok=True); json.dump([[n,round(f/FPS,3),round(f)] for f,n in sorted(set(cues))],open('work/sfx_cues.json','w')); print('wrote music.wav, sfx.wav, mix.wav,',len(set(cues)),'effect cues')

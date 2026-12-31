@@ -38,6 +38,8 @@ In `web/story.js`: `SCENES = [{ from: 0, to: 89, set: "road", look: "rainNight",
 | `bridge` | hanging bridge over a gorge with flags, river, tea house and a yak; `deckY(z)` gives the height; looks `day`, `morning` | trekking, fear, "no way back", meeting halfway | `yak: false`, `flags: false` |
 | `airport` | departure hall: board, counters, plane, overloaded trolley; looks `tube` (evening), `room` (day) | leaving, coming home, विदेश, delays | `board: [[time, city, status]]`, `trolley: false` |
 | `brain` | a tired government office inside his head: eye windows, meter, files, red button; looks `room`, `lamp` | every "why does my body do that?" reel | `meter: 0..1`, `label`, `lids: 0..1`, `alarm`, `button`, `files1`, `files2` |
+| `stomach` | inside his stomach, run like an office: "पेट कार्यालय", one counter, rice pouring from above; look `body` | food, sleep after rice, acidity, hunger | `token`, `note`, `sign`, `rice` (height), `pour: false` |
+| `vein` | blood vessel as a highway with a green road sign, red cells carrying O₂ bottles in a jam; look `body` | blood, breath, tired, cold hands | `jam: false` (they flow), `sign`, `board` |
 | `rooftop_peak` | flat roof with brick parapet, flower pots, washing line, water tank, next roofs and one big invented peak (`peak.js`) | "the mountain is gone", morning, neighbours | the peak shows only in clear looks |
 | `jam` | narrow street packed with cars, exhaust in the sun, shops on the right, mountains at the end; looks `morning`, `day`, `golden` | traffic, waiting, late for the office | `parked: true` (forgotten cars with cobwebs and creepers), `queue: false` |
 | `chowk` | four roads, small island with an umbrella, zebra crossings, corner shops; empty, the reel drives the vehicles in (`exhaustAt` gives their smoke) | blame, chaos, crossing, seen from above | none |
@@ -52,6 +54,7 @@ In `web/story.js`: `SCENES = [{ from: 0, to: 89, set: "road", look: "rainNight",
 | `day` | plain daily life | `rain` | tired, stuck |
 | `morning` | fresh start | `rainNight` | drama, trouble (the most cinematic) |
 | `overcast` | dull, bad news | `room` / `tube` / `lamp` | indoors: daylight / office tubes / one warm lamp at night |
+| `body` | inside a body: warm light through the walls, never bloody | | |
 | `smog` | winter smog by day, no sky, no hills | `smogNight` | the same after dark |
 
 **Light in the air:** a look with `air: { a, c, h, far }` (strength, colour, height it thins over, metres) glows where the sun gets in and stays dark behind houses, trees and poles; `a` 0.15-0.25, more washes the picture out. `T.glowLamp(x, y, z, { c, i, r, w, a })` is a lit lamp with halo and cone for night sets. `card.vol` shades the people from the same side as the sun.

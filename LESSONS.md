@@ -4,19 +4,23 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 **After each reel:** add 2-6 bullets under "Newest" (only what is new and general, no diary). At 12 bullets, fold them into the sections below and move the detail to the archive. Keep this file under 16 KB.
 
 ## Newest
+- 2026-12-31, he said "make sure we check these things, the intro should always be catchy":
+  - **`node check.mjs` before every long render** (hook, face, must, colour; `guides/picture-quality.md`). Nothing under FIX may stay. It found three covered or cut-off faces in the licence reel that the stills sheet had not shown me.
+  - **Name what the joke needs:** `MUST` in `story.js`. The tilted yard is only funny if the car jack is in the picture.
+  - **Colours against him first:** his jacket is green, so no green counter or wall right behind it; the thing that matters never has the colour of the wall.
+  - **Every intro is catchy, loops too:** the big moment by frame 15, in the brief as `Big moment`. A loop starts just before its big moment, not in its calm part.
+  - **The last line before the goodbye is one people send to a friend:** it describes one person everybody knows (`guides/comedy-style.md` §4b). Never "ट्याग गर" or "सेयर गर": Facebook shows such reels to fewer people.
+  - **Clean loop:** `loop()`, `loopCam()`, `Session(TOTAL, loop=True)`, then `loopcheck.py` (`example/token-loop/`). He wants to talk about loops as a format later.
 - 2026-12-30 licence remake, he said "do these" to six points (`example/license-card/`, the model for talking reels):
   - **The big moment at frame 8-15**, before it was in second 3. A second blow lands on the key word and we see it coming before he does. Three openings, only 4 seconds each to draw (`openings.js`, `openings.sh`).
   - **Mouth:** 64 % of his talking time was one shape. Now pressed lips, a real O, f/v and the tongue, and quiet voices use the whole range. Look at 48 frames in a row, not at single shapes.
   - **`standout.py` found three weak shots I had not seen** (his jacket and the wall had the same grey). Change the wall or the camera height, not the brightness.
   - **Sound:** 28 effects instead of 46, half the treble, footsteps from his own feet (`steps.mjs`), every place answers differently (`R.space`).
-- 2026-12-30 train: first preview sent back ("movements not smooth enough", "the hook is bad"), the final one approved.
 - **Smooth acting, two ways, never both on one pose:** `keys()` and `speak()` in `manche_moves.js` for new acting and talking (each body part arrives on its own); `soft()` in `acting.js` around a pose written by hand or a finished reel. Between shots in one place, let camera and pose glide over 14-22 frames.
 - **Hook:** frame 0 needs danger already on top of him (a train ploughing through the jam), not him holding a prop. The surprise is only that it was a toy.
 - **Transitions:** match the same object across the cut (toy train to toy train), or carry one swing through it (9-18 degrees; more pushes him out of frame).
 - Measure masking per phrase (300 Hz-4 kHz) and lower music and effects just there, most of all under the hook line.
-- Objects can act (`suspects.js`, show their sheet first), with a mouth you can see on a phone. Show the thing itself, not a photo of it. Background people carry small running jokes.
 - Thick even fog and a weak sun flatten everything: fog 0.03-0.05, strong low side sun, stage not in shade. At night light the far end of the street too.
-- Long talking shots of one object: cut to his half-second reaction in the pause, punch in on the last phrase.
 - `export const STYLE = FINISH` in every reel: it switches on the film finish **and the lighting crew** (`light.js`, since 2026-12-30). Score the stills sheet with the checks in `guides/picture-quality.md`. Look at self-built shapes very close. A seated card goes on the front edge of the seat.
 - Dull picture: look at where the sun stands before touching colours (it always stood behind the scene). A missing shadow was too much fill light. Read the console of a test render: some errors are only a warning there.
 - Awkward hands in the talking test (4-6 s): draw every new arm pose **large, for both hands**, before rendering (`tools/sheets/gestures.js`).
@@ -55,7 +59,7 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 ## Script and content
 - One story with linking words, not a list of facts or jokes. Plant the twist early. Let characters speak. False calm before the payoff.
 - Check the logic of every quoted line ("पछाडि खाली छ", not "अगाडि खाली छ").
-- Hook: a question about something everyone knows, mid-action. End: callback to the hook and one specific comment question. No "part 2" without a real series.
+- Hook: a question about something everyone knows, mid-action. End: callback, the send line, the goodbye; the question goes in the pinned comment. No "part 2" without a real series.
 - Every spoken line needs a picture that proves it, cause and effect in one frame. Show abstract ideas literally. Don't show a number before it is said.
 - Frustration reels: escalate one visible thing per failure (his face, a stamp, the score).
 - A small background character with its own story (a snail, a cat) gives a thread and an easy loop.
@@ -63,9 +67,7 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 
 ## Places and light
 - 2026-12-27 aama-mobile (45 s, 17 shots, 3 new indoor places): he sent the first stills back with "make sure the 3D background look with proper 3D lighting is there". Every room needs real sun through a real window (a patch on wall or floor, cast shadows), low fill light, and a camera standing 15-20 degrees to the side so a corner shows. A flat back wall seen straight on is rejected.
-- Before showing a room, render it with fill light off once: if no sun patch appears, a wall or the outside-view panel blocks it (`castShadow = false` on the panel, and check which way the window hole is mirrored).
 - Walls: `T.wallPaint` and `T.tiles`. The `plaster` texture looks like smoke stains up close, `tile` like dark planks. People take the room's light with `card: { vol: { a, dir, lit, sh } }` in a set's `tune`.
-- One place for nine shots gets dull even with new cameras: use two corners of the same set (X-ray wall, then the waiting bench at `WAIT`), and keep background people busy in it. Window panes on a wall: a `T.spot` with a `.map`.
 - Same spot, same framing, new light and older props = years passing. It is cheaper and clearer than a montage of places.
 - A change that is the joke (hair falling) needs about 0.8 s on screen before the cut. Start it on the word before.
 - Pick place and light from the lines before any code, build what is missing, show one still per place at phone size.
@@ -99,7 +101,7 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 - Frame-diff spikes come from fast pans over dense detail, one-frame pose switches, things that appear in one frame, big zooms. Fix: blur range, slower, cut on a word, or fade in over 10 frames.
 
 ## Cards and drawing
-- A paper in a hand goes beside the face, never in front of it; check the first still for covered eyes.
+- A paper in a hand goes beside the face or under the chin, never in front of eyes or mouth.
 - A card is redrawn only when its `key` changes: put the whole pose in it. Every card id is unique in a frame.
 - Keep effects and stretched poses inside the drawing area (`TALL`, `SOLE`, `WIDE`), or they are cut off in a straight line.
 - Close-up faces: both eyes alike and looking at the viewer. One half-shut eye with a side glance looked weird.
@@ -120,16 +122,14 @@ Short on purpose. The full history is in `docs/lessons-archive.md`: never read i
 - Mostly short taps (footsteps): `R.write(sfx_level=.046)`. Whooshes line up by their peak (`sync=peak(x)`).
 - Same sound for the same joke every time (a motif).
 - Openverse without a key: 10 searches a day, one plain phrase per need, save results with ids. One real song can score a reel: cut on its bar lines.
-- Loop endings: wrap the stems onto the start, no fade, and the last camera lands on the first one.
 
 ## From "जाम" (2026-12-30)
-- A flat background was three things: sun from the camera side, too much fill light, a wall of equal blocks at the end of the street. Side sun, `hemi` about 1.0, `envI` .6, open sky with mountains, less `paint` and `dof`.
+- Flat background: side sun, less fill light, open sky with mountains at the end of the street. Every line gets its own camera idea, and the world moves without him.
+- Street sound only in scenes where the vehicles are the subject.
 - Check that the sun reaches the stage: vans and houses next to it shade it. Leave a gap in the row on the sun side.
 - Switching from walk to idle in one frame turns a person see-through (motion blur mixes both poses): `mix()` over about 10 frames.
 - Mirrors and posts of a car hide whoever stands at the window: look at every face at full size.
-- He sent v1 back for animation, light and camera: seven shots shared one front view and nothing else moved. Give every line its own camera idea, let the world move without him (creeping lanes, walkers, a passing bike), and look at a strip of 12 frames per shot, not at single stills.
-- He asked for horns, cars and buses in the background "but it should not distract": a separate `street.wav` from real recordings (`mix.py --bed street.wav --bed-lvl 0.15`), far horns, engines per shot. Then he corrected it: street sound ONLY in scenes where the vehicles are the subject, nothing under the others.
 - Several people blaming each other: put all of them in one place and whip the camera along the pointing arm, no cuts.
 
 ## Final check before showing anything
-`framediff.py` with the planned events · `flicker.py` · `audit.py` and `sfx_check.py` · `text_report.json` clean · every line has its picture · nothing cut by the frame edge or growing through something · `nb_read_frames` = TOTAL · no frozen span of 0.4 s, no black frame · about -14 LUFS, peak under -1 dBFS in the finished MP4 · one full-size look at every shot.
+`node check.mjs` nothing to fix · loops: `loopcheck.py` · `framediff.py` with the planned events · `flicker.py` · `audit.py` and `sfx_check.py` · `text_report.json` clean · every line has its picture · nothing cut by the frame edge or growing through something · `nb_read_frames` = TOTAL · no frozen span of 0.4 s, no black frame · about -14 LUFS, peak under -1 dBFS in the finished MP4 · one full-size look at every shot.

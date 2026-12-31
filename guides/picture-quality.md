@@ -47,6 +47,19 @@ Leaves in the `leaf` pattern have the shape of leaves since this date; before, t
 10. **Alive.** Nobody holds one pose for more than a third of a second. A standing person changes legs, glances, breathes; a big move is prepared before it happens.
 11. **Moving proof.** Twenty frames in a row at the biggest move: no flicker, no popping.
 
+## `node check.mjs` (2026-12-31): the engine looks before you do
+Run it on the stills and again before the long render; 40 s of film take about 3 minutes on the cloud machine. It prints FIX and LOOK lines and draws `stills/check.jpg` (red = fix, yellow = look). `node check.mjs 586-702` looks at one part. `finish.sh` warns when it was not run after the last change.
+
+| Line | It means | What helps |
+|---|---|---|
+| HOOK | little changes in the first 15 frames (under 6 = fix; the licence reel has 41, the token loop 31) or no title on frame 0 | start inside the danger; let something hit him; jump in with the camera |
+| FACE | a prop, another person or the frame edge covers eyes to mouth for 0.4 s or more | lower the prop under the chin, move the camera back, put people 0.7 m apart |
+| MUST | a thing the joke needs is outside, hidden, smaller than 7 % of the width, or shorter than 12 frames on screen | move the thing, not only the camera |
+| COLOUR | his jacket, or a MUST thing, melts into what is right behind it (over 55 % of its outline = fix) | another wall or counter colour, another camera height; never the brightness |
+
+In `story.js`: `export const MUST = [{ name: "car jack", from: 6, to: 59, obj: () => jackGroup }];` for everything the joke does not work without (`example/idea-scenes`). A gag that covers his face on purpose: `export const FACE_OK = [[from, to, "why"]];` (`example/license-card`).
+Tested on six scenes broken on purpose (all found) and on four good ones. It does not see: ugly hands, a dull joke, a wrong word.
+
 ## What we took from films, and what we left
 - Lighting drawn figures in separate layers (key, shade, rim, bounce) comes from hand-drawn features made in 3D light. That is `vol` + `rim` here.
 - Detail only where the eye should go: `paint` + `pop`.

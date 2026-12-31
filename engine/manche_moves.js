@@ -22,6 +22,9 @@ export const mixParts = (a, b, U) => { const o = {}; for (const k in a) { if (!(
   // a head that turns far dips on the way and closes its eyes for a moment
   if (a.hd && b.hd && U.hd > 0 && U.hd < 1) { const q = S(U.hd * PI), far = cl((Math.abs(b.hd.y - a.hd.y) - 14) / 40); o.hd.p += 7 * far * q; if (far > 0.35 && o.f && o.f.pt === "dot" && o.f.pop < 0.1 && b.f.es < 1.15) { const l = 0.85 * cl(far * 1.6) * S(cl(U.hd * 1.15) * PI) ** 2; o.f.lidA = Math.max(o.f.lidA, l); o.f.lidB = Math.max(o.f.lidB, l); } } return o; };
 const flat = (p) => (p.air || 0) < 1 && Math.abs(p.tip || 0) < 1;
+/** a clip that repeats without a jump: in the last b seconds the acting melts into its own beginning. T = length of the clip in seconds (TOTAL / 30).
+ *    const me = loop(ACT, TOTAL / 30);   person("manche", me, f / 30, ...)      camera: loopCam() in camera.js, sound: Session(frames, loop=True), check: loopcheck.py */
+export const loop = (act, T, b = 0.5) => (t) => { t = ((t % T) + T) % T; const u = cl((t - (T - b)) / b); return u ? mix(act(t), act(t - T), u * u * (3 - 2 * u)) : act(t); };
 /** key poses: [time, seconds to get there, ease, partial pose]. Each key keeps what it does not name.
  *  ease "back" (snaps past and settles), "out", "io" (calm): moved by springs, every part at its own time. "in", "lin", "bounce" (falling, hitting the ground): played exactly as written.
  *  A planted foot that has to go somewhere else takes a small step. wind: size of the wind-up before a move (0 = none) */

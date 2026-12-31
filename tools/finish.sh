@@ -6,6 +6,8 @@
 # the picture stays in sync.
 set -e; T="${1:-short}"; F="out/${T// /-}.mp4"; TARGET="${LUFS:--14}"
 mkdir -p out; FR="${FRAMES:-frames}"   # another picture folder: FRAMES=frames_b bash finish.sh "Title b"
+# the check of hook, faces, punchline objects and colours (check.mjs): was it run after the last change?
+if [ -f check.mjs ] && [ -f web/story.js ]; then if [ ! -f work/check.json ]; then echo "WARN: node check.mjs was never run"; elif [ -n "$(find web -maxdepth 1 -name '*.js' -newer work/check.json 2>/dev/null | head -1)" ]; then echo "WARN: the story changed after the last node check.mjs"; else python3 -c "import json;n=len(json.load(open('work/check.json'))['fix']);print('WARN: check.mjs still has',n,'to fix') if n else None"; fi; fi
 [ -f mix_raw.wav ] || { echo "mix_raw.wav missing: run audio.py then mix.py first"; exit 1; }
 I=$(ffmpeg -nostats -i mix_raw.wav -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1 | awk '{print $2}')
 G=$(python3 -c "print(round($TARGET - ($I), 2))")

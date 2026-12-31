@@ -1,0 +1,18 @@
+// The inside of his body as a place: soft warm walls with folds, never gore. Used by sets/stomach.js and sets/vein.js.
+import * as THREE from "three";
+import { rnd } from "./parts.js";
+const S = Math.sin, C = Math.cos, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+/** skin of the tunnel: shiny, a little see-through at the edges */
+export const wet = (o = {}) => new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.30, side: 2, ...o });
+/** a tunnel along z. rx, ry half width and height, cy middle height, folds = rings per metre, c = [groove, wall, ridge]; bend(z) moves it sideways, rise(z) up (a hill, so a queue can be seen); floor: height of a flat floor */
+export const tunnel = ({ z0 = -14, z1 = 7, rx = 2.4, ry = 2.2, cy = 1.5, folds = 1.1, deep = 0.13, c = [0x9c2f35, 0xe0726a, 0xffb8a0], bend = () => 0, rise = () => 0, wide = () => 1, floor = 0, seed = 1 } = {}) => {
+  const n = 220, m = 110, g = new THREE.BufferGeometry(), P = new Float32Array((n + 1) * (m + 1) * 3), K = new Float32Array(P.length), I = [], q = c.map((x) => new THREE.Color(x)), t = new THREE.Color(); let k = 0;
+  for (let i = 0; i <= n; i++) { const z = z0 + (z1 - z0) * i / n, b = bend(z), e = rise(z), w = wide(z); for (let j = 0; j <= m; j++) { const a = j / m * 6.2832, wob = 0.55 * S(a * 3 + z * 0.9 + seed) + 0.35 * S(a * 5 - z * 1.7 + seed * 2), f = 0.5 + 0.5 * S((z + 0.16 * wob) * folds * 6.2832), h = f ** 0.7, r = w * (1 - deep * h - 0.02 * S(a * 9 + z * 6)), y = cy + ry * r * S(a);
+    P[k] = b + rx * r * C(a); P[k + 1] = Math.max(y, floor - 0.02) + e; P[k + 2] = z; t.copy(q[0]).lerp(q[1], cl(h * 1.9)).lerp(q[2], cl((h - 0.62) * 2.1)); if (y < floor) t.copy(q[1]).lerp(q[0], 0.25); K[k] = t.r; K[k + 1] = t.g; K[k + 2] = t.b; k += 3; } }
+  for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const a = i * (m + 1) + j; I.push(a, a + m + 1, a + 1, a + 1, a + m + 1, a + m + 2); }
+  g.setAttribute("position", new THREE.BufferAttribute(P, 3)); g.setAttribute("color", new THREE.BufferAttribute(K, 3)); g.setIndex(I); g.computeVertexNormals(); return g; };
+/** a red blood cell: a soft disc with a dent, about 1 across */
+export const disc = (() => { let g; return () => (g ||= (() => { const p = []; for (let i = 0; i <= 26; i++) { const a = i / 26 * Math.PI, r = 0.5 * S(a); p.push(new THREE.Vector2(Math.max(0.0005, r), 0.17 * C(a) * (0.42 + 1.9 * (r / 0.5) ** 2 * (1 - 0.42 * (r / 0.5) ** 2)))); } return new THREE.LatheGeometry(p, 36); })()); })();
+/** a heap of something small (rice): instanced grains on a mound. at [x, y, z], r radius, h height */
+export const heap = (T, { at = [0, 0, 0], r = 0.8, h = 0.6, n = 5200, c = 0xfffdf4, len = 0.036 } = {}) => { const g = new THREE.CapsuleGeometry(len * 0.26, len, 3, 7), m = new THREE.InstancedMesh(g, new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.38, clearcoat: 0.3, sheen: 0.4 }), n), d = new THREE.Object3D(); for (let i = 0; i < n; i++) { const a = rnd(i * 1.7) * 6.2832, q = Math.sqrt(rnd(i * 3.1)), R = r * q, y = h * (1 - q ** 1.6) + 0.02 * rnd(i); d.position.set(at[0] + R * C(a), at[1] + y, at[2] + R * S(a)); d.rotation.set(rnd(i * 5) * 3, rnd(i * 7) * 6, rnd(i * 9) * 3); d.scale.setScalar(0.85 + 0.4 * rnd(i * 11)); d.updateMatrix(); m.setMatrixAt(i, d.matrix); }
+  const core = new THREE.Mesh(new THREE.LatheGeometry(Array.from({ length: 20 }, (_, i) => { const q = 1 - i / 19; return new THREE.Vector2(Math.max(0.0005, r * 0.97 * q), h * (1 - q ** 1.6) - 0.01); }), 32), new THREE.MeshStandardMaterial({ color: 0xe9e2cf, roughness: 0.9, side: 2 })); core.position.set(...at); for (const x of [m, core]) { x.castShadow = x.receiveShadow = true; T.scene.add(x); } return m; };

@@ -11,6 +11,8 @@ Voiceover in, finished vertical cartoon reel out. An inked 2D character in real 
 | `tools/` | project setup, timing, mouth, render, checks, mix, finish, recorded sounds |
 | `guides/` | places, acting, editing, comedy scripts, on-screen text |
 | `example/license-card` | a full talking reel on the current engine: the model for new reels |
+| `example/token-loop` | a six second loop without a voice: the model for loops |
+| `example/idea-scenes` | three jokes as single scenes, with a `MUST` list for `tools/check.mjs` |
 | `example/places`, `expressions`, `manche-lane` | short clips on the current engine |
 | `example/` (the rest) | older reels, for technique only |
 | `scripts/` | briefs waiting to be made; `done/` holds finished ones |

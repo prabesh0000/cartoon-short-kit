@@ -14,8 +14,15 @@ Learned from three top-performing cartoon shorts Mr. P gave as the target (`../r
 2. A doubter or an authority laughs, forbids or mocks.
 3. False calm, then the payoff.
 4. The mechanism as a cutaway: the camera goes inside the object, the object is the star (explainers).
-5. Callback and a big visual on the last word, or a loop into frame 0.
+5. Callback, the line people send to a friend (`guides/comedy-style.md` §4b), and a big visual on the last word, or a loop into frame 0.
 Present tense, short sentences, characters speak their own lines.
+
+## Loops (`example/token-loop/`, 6 seconds, no voice)
+1. **Acting:** `loop(ACT, TOTAL / 30)` melts the last half second into the first frame. **Camera:** `loopCam(film.camAt, TOTAL)`, or moves made of full waves. First and last shot in the same place.
+2. **Sound:** `Session(TOTAL, loop=True)`: every tail rings on over the join, no fade. A whole number of beats in the clip.
+3. **Choose the beginning.** A loop has no first frame, so start 8 frames before the big moment (`START`), not in the calm part.
+4. The best joke needs the repeat: something nearly happens and starts again.
+5. `python3 loopcheck.py frames mix_raw.wav` after the render: picture and sound over the join.
 
 ## Shots
 - **Carried moves, at least 3 per reel:**
@@ -42,6 +49,7 @@ Rhythmic and full range, but round, not sharp: low hits on beats instead of a co
 - **The place answers:** `R.space(from, to, "office")` for every shot (street, open air, small room, hall). Street noise only where the vehicles are the subject; elsewhere wind and birds, very low.
 
 ## Check
+- [ ] `node check.mjs`: nothing to fix (hook, face, must, colour)
 - [ ] Frame 0 is action and paradox, big moment by frame 15 · [ ] a new framing every 1.5-2.5 s · [ ] 3+ carried moves
 - [ ] one hero insert, one cutaway for explainers, a crowd if the story has a group
 - [ ] light changes with the story · [ ] `framediff.py` clean · [ ] no gaps in the bed

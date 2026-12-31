@@ -685,3 +685,13 @@ Bullets that name `toon.js`, `cast.html`, bean-heads, white heads, `BUILD`, `dra
 - Before mixing, let earshot rank 5-8 takes of a doubtful effect (`rank "an old engine cranking" files`): the right take scored z 5.5, the first pick had no match.
 - 2026-12-29 the film finish (`guides/picture-quality.md`): add `export const STYLE = FINISH` to every new reel and score the stills sheet with the ten checks there. The biggest gains were light on the people (they were flat next to a lit world), the same ink line on animals, and a prop on every empty third. Test every new effect on a finished reel too: on the demo it looked right, on license-card it smeared the text on his card.
 - 2026-12-29 nine animals, 15 moves, `camera.js`, nine places, six people (`guides/camera.md`): a shape you build yourself can be inside out and still look half right, so look at one frame very close first. A seated card goes on the **front edge** of the seat, about 0.24 m in front of the cushion's middle (exact spots are in each set's header).
+
+## Moved out of LESSONS.md on 2026-12-31 (still true)
+- Objects can act (`suspects.js`, show their sheet first), with a mouth you can see on a phone. Show the thing itself, not a photo of it. Background people carry small running jokes.
+- Long talking shots of one object: cut to his half-second reaction in the pause, punch in on the last phrase.
+- 2026-12-30 train: first preview sent back ("movements not smooth enough", "the hook is bad"), the final one approved.
+- He asked for horns, cars and buses in the background "but it should not distract": a separate `street.wav` from real recordings (`mix.py --bed street.wav --bed-lvl 0.15`), far horns, engines per shot. Then he corrected it: street sound ONLY in scenes where the vehicles are the subject, nothing under the others.
+- He sent v1 back for animation, light and camera: seven shots shared one front view and nothing else moved. Give every line its own camera idea, let the world move without him (creeping lanes, walkers, a passing bike), and look at a strip of 12 frames per shot, not at single stills.
+- A flat background was three things: sun from the camera side, too much fill light, a wall of equal blocks at the end of the street. Side sun, `hemi` about 1.0, `envI` .6, open sky with mountains, less `paint` and `dof`.
+- Before showing a room, render it with fill light off once: if no sun patch appears, a wall or the outside-view panel blocks it (`castShadow = false` on the panel, and check which way the window hole is mirrored).
+- One place for nine shots gets dull even with new cameras: use two corners of the same set (X-ray wall, then the waiting bench at `WAIT`), and keep background people busy in it. Window panes on a wall: a `T.spot` with a `.map`.

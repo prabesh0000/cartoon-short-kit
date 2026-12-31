@@ -34,10 +34,19 @@ A long roast video is a chain of 40-70 s bits. A reel is **one** bit, built tigh
 | 0-3 s | Hook: accusation, relatable line or startling claim that names the subject. No intro |
 | 3-8 s | Funny label and the first absurd image |
 | 8-22 s | 2-3 escalating beats |
-| 22-27 s | The personal twist |
-| 27-30 s | Callback, about a second of flat stare, then the goodbye (§0). The comment question goes in the pinned comment |
+| 22-26 s | The personal twist, often as the callback |
+| 26-30 s | **The send line** (§4b), about a second of flat stare, then the goodbye (§0). The comment question goes in the pinned comment |
 
 It is still **one story**: believe → enter → escalate → escape → realise → twist, every line bridged ("अनि", "किनकि", "अन्तमा"). A list of jokes felt disconnected. If a line can't be drawn, rewrite it.
+
+## 4b. The line people send (2026-12-31, every reel)
+A reel reaches new people when somebody sends it to a friend. So the last line before the goodbye describes **one person everybody knows**, so exactly that the viewer thinks of a name.
+- **Test:** who gets this reel? If the answer is "everyone", the line is too general. Write the answer in the brief (`Sent to:`).
+- **How to build it:** a person + the thing he always does + the detail that gives him away. "हरेक ग्रुपमा एउटा हुन्छ, जो 'बाटोमै छु' भन्छ, अनि पछाडि धाराको आवाज आउँछ।"
+- He can be the culprit (the late friend), the victim (who always pays the tea), or somebody at home (आमा, who finds it in ten seconds). Warm teasing: the friend must laugh too.
+- **Never ask for it.** No "साथीलाई ट्याग गर", "सेयर गर", "लाइक गर", spoken or written. Facebook calls it engagement bait and shows such reels to fewer people, since 2019 also when it is only said aloud.
+- No voice (loops): the line stands in the post caption.
+- `python3 tools/script_check.py scripts/<slug>.md` checks that hook, send line and goodbye are in place.
 
 ## 5. Daily-Nepal-problem rant (his own opener)
 - Open like a fed-up friend mid-rant: "हैन यो नेपालमा, …" and at once the problem as one drawable before and after.
@@ -74,6 +83,7 @@ Reworded jokes from others · punching down at the poor or vulnerable · regiona
 
 ## 8. Before locking the script
 - [ ] Every joke, image and character is ours · [ ] one format · [ ] the first line is the hook
+- [ ] the send line describes one person everybody knows, and nobody is asked to tag, share or like · [ ] `script_check.py` is clean
 - [ ] every line can be drawn · [ ] a laugh every 6-8 s · [ ] at least one exact number
 - [ ] a rule of three, a literal-logic joke or a flipped saying
 - [ ] every quoted line makes sense · [ ] nobody punched down, nothing crude

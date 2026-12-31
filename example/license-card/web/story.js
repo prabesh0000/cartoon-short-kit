@@ -25,10 +25,10 @@ export const camAt = (f) => { const s = shotAt(f), k = f - s.from, u = k / (s.to
     case "still": c = { ...YEAR, pos: [YEAR.pos[0], YEAR.pos[1], YEAR.pos[2] - 0.25 + 0.25 * u] }; break;
     case "stop": c = blend(V([0.10, 0.92, 4.6], [0.02, 0.92, 0], 40), V([-0.05, 1.02, 3.5], [-0.02, 0.98, 0], 40), ek(f, KEY.stop - 2, 9)); break;
     case "letters": c = V([0.1, 1.10, 1.78 + 0.22 * ease.io(cl((f - KEY.letters) / 34))], [0.1, 1.08 + 0.06 * ease.io(cl((f - KEY.letters - 6) / 30)), 0.05], 40); break;
-    case "cop": c = blend(V([-0.10, 0.98, 3.05], [-0.06, 1.12, 0], 38), blend(V([-0.06, 1.12, 2.65], [-0.02, 1.08, 0], 38), V([0.0, 1.16, 2.15], [0.04, 1.12, 0], 38), ek(f, KEY.bill, 8)), ek(f, 649, 8)); break;
+    case "cop": c = blend(V([-0.10, 0.98, 3.05], [-0.06, 1.12, 0], 38), blend(V([0.02, 1.12, 2.86], [0.05, 1.08, 0], 38), V([0.04, 1.14, 2.58], [0.06, 1.10, 0], 38), ek(f, KEY.bill, 8)), ek(f, 649, 8)); break;
     case "arrive": c = blend(V([0.10, 0.46, 3.7], [0.0, 1.32, 0], 44), V([0.0, 0.70, 3.05], [0, 1.24, 0], 42), ease.io(cl((f - 712) / 46))); break;
     case "tremble": c = V([0.0, 1.08, 2.15 - 0.22 * u], [0, 1.03, 0], 38); break;
-    case "touch": c = V([0.02, 1.34, 1.72 - 0.12 * u], [0.0, 1.06, 0.1], 38); break;
+    case "touch": c = V([0.02, 1.32, 1.80 - 0.12 * u], [0.0, 1.00, 0.1], 38); break;
     case "sus": c = blend(blend(V([0.10, 1.12, 2.25], [0.08, 1.06, 0], 38), V([0.05, 1.12, 1.95], [0.06, 1.08, 0], 38), ek(f, KEY.limp, 8)), V([0.30, 1.10, 2.70], [0.26, 1.08, 0], 40), ease.io(cl((f - 908) / 12))); break;
     case "chase": { const x = -1.7 + 3.1 * k / FPS; c = V([x * 0.72 + 0.45, 0.34, 4.2], [x * 0.92 + 0.42, 1.12, 0.2], 40, -0.02) /* low: his whole body stands against the bright valley, not against the stones */; break; }
     case "compare": c = blend(V([0.0, 1.00, 3.45 - 0.35 * u], [0, 0.98, 0], 40), V([0.05, 1.08, 2.45], [0.05, 1.04, 0], 40), ek(f, 1034, 8)); break;
@@ -42,3 +42,5 @@ export const dofAt = (f) => ({ focus: focus(f), amt: wide[shotAt(f).id] ?? 13, m
 export const sharpAt = (f) => [focus(f), 0.6];
 export const sameShot = (a, b) => b >= 0 && shotAt(a) === shotAt(b);
 export const splashAt = (f) => [];
+/** the letters fly off the receipt right past his eyes: that is the gag (tools/check.mjs) */
+export const FACE_OK = [[KEY.letters, 629, "the letters fly past his face"]];
